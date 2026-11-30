@@ -12,6 +12,7 @@ A helping tool for public awareness, **not a diagnostic tool**. It cannot tell v
 2. **Check** — one question per screen. Age → symptoms now?
    - **No symptoms** → contact with a diagnosed case? *No* → "no problem" (stops here). *Don't know* → "watch for the main symptoms" (stops here). *Yes* → the symptom checklist anyway → when was the contact (≤7 d / 8–14 d / >2 weeks) → type of meningitis and kind of contact → vaccine questions → governorate and sex.
    - **Symptoms** → danger signs (with "غير ما ذكر") → other symptoms (with "غير ما ذكر") → contact → (yes) when → contact details → vaccine questions → governorate and sex.
+   - Result: low / medium / high likelihood with a referral (stay home and watch / see a doctor today / emergency now, **ambulance 911**), plus whether a contact needs preventive antibiotics and which vaccines are advised (not shown on a high result, where the only message is go now).
    - Every result ends with a good-health wish and "check again whenever a symptom appears".
 3. **Admin numbers** (`admin.html`, not linked from the public site) — totals by level, day, governorate, age, symptom, and how many match the WHO suspected-case definition. Self-reported, not laboratory-confirmed. Opens only from the private admin link (`admin.html#k=<key>`); the public never logs in.
 
