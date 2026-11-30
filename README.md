@@ -25,3 +25,4 @@ Anonymous: no name, phone, IP or exact location is stored. The browser keeps uns
 - Full anonymous export for the ministry:
   `npx wrangler d1 execute meningitis-iq --remote --command "SELECT * FROM r" --json > answers.json`
 - Deploy API changes: `cd api && npx wrangler deploy`
+- Site changes: bump the `?v=` on `style.css` and `triage.js` in `index.html` and `admin.html`, so phones do not mix an old cached file with the new page.

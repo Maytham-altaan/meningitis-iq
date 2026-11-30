@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261130f">
 </head>
 <body>
 <div class="wrap">
@@ -70,6 +70,7 @@
         <label class="inf"><input type="checkbox" value="fontanelle">اليافوخ منتفخ (المنطقة الرخوة بالراس)</label>
         <label class="inf"><input type="checkbox" value="floppy">رخو وخامل، جسمه مرتخي</label>
         <label class="inf"><input type="checkbox" value="cry">بكاء غير طبيعي: حاد، أو ضعيف، أو مستمر ما يسكت</label>
+        <label class="other-opt"><input type="checkbox" value="other">غير ما ذكر: عنده أعراض ثانية مو من هذه</label>
       </div>
       <button type="button" class="next">التالي</button>
       <button type="button" class="ghost none">ماكو ولا وحدة</button>
@@ -86,7 +87,7 @@
         <label><input type="checkbox" value="vomit">تقيؤ (ترجيع)</label>
         <label class="inf"><input type="checkbox" value="feed">ما يرضع أو يرفض الأكل</label>
         <label class="inf"><input type="checkbox" value="irritable">متضايق ويبچي طول الوقت</label>
-        <label><input type="checkbox" value="other">أعراض ثانية مو مذكورة هنا (مثل الزكام، الكحة، الإسهال، أو ألم الجسم)</label>
+        <label class="other-opt"><input type="checkbox" value="other">غير ما ذكر: أعراض ثانية (مثل الزكام، الكحة، الإسهال، أو ألم الجسم)</label>
       </div>
       <button type="button" class="next">التالي</button>
       <button type="button" class="ghost none">ماكو ولا واحد</button>
@@ -327,7 +328,7 @@
 </footer>
 </div>
 
-<script src="triage.js"></script>
+<script src="triage.js?v=20261130f"></script>
 <script>
 const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://meningitis-iq-api.maytham-m-aljubori.workers.dev';
 const $ = s => document.querySelector(s);
@@ -398,7 +399,7 @@ function go(step, back = false) {
 }
 const nextOf = step => STEPS[STEPS.indexOf(step) + 1];
 const picked = step => [...document.querySelectorAll(`[data-step=${step}] input:checked`)].map(c => c.value);
-const dangerShown = () => { $('#danger-banner').hidden = !picked('danger').length || !$('#result').hidden; };
+const dangerShown = () => { $('#danger-banner').hidden = !picked('danger').filter(k => k !== 'other').length || !$('#result').hidden; };
 
 $('#back').onclick = () => { const p = hist.pop(); if (p) go(p, true); };
 
@@ -457,7 +458,7 @@ $('#finish').onclick = () => {
   const a = {
     id: crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2),
     gov, age: st.age, sex: st.sex, contact: st.contact || 'na',
-    sym: [...picked('danger'), ...picked('symptoms')],
+    sym: [...new Set([...picked('danger'), ...picked('symptoms')])],
     ...(st.contact === 'yes' ? { pathogen: st.pathogen || 'unknown', ctype: picked('contactx') } : {}),
     risk: picked('risk')
   };
