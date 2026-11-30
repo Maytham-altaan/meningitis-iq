@@ -2,8 +2,8 @@
 **Meningitis: learn and check symptoms (Iraqi Arabic)** · prepared for the Iraqi Ministry of Health
 
 - Site: https://maytham-altaan.github.io/meningitis-iq/
+- Idea: Dr. Ihab Mudher (د. إيهاب مضر)
 - Programming: Dr. Maytham Altaan (د. ميثم الطعّان)
-- Supervision: Assist. Prof. Dr. Ehab Mudher Mikhael (أ.م.د. إيهاب مضر ميخائيل)
 
 A helping tool for public awareness, **not a diagnostic tool**. It cannot tell viral from bacterial meningitis; the doctor decides.
 
