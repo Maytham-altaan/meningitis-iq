@@ -15,6 +15,7 @@ const AGES = ['<3m', '3-11m', '1-4', '5-14', '15-59', '60+'];
 const SEXES = ['m', 'f'];
 const CONTACT = ['yes', 'no', 'unsure', 'na'];   // na = skipped after a danger sign
 // contact details (asked only when contact = yes) and vaccine risk factors
+const WHEN = ['d7', 'd14', 'old'];                                     // last contact: within 7 days, 8-14 days, over 2 weeks
 const PATHOGENS = ['meningo', 'hib', 'pneumo', 'viral', 'unknown'];
 const CONTACT_DETAILS = ['home', 'kiss', 'nursery', 'hcw', 'casual', 'home_child'];   // home_child: under-4 not fully vaccinated, or immunocompromised, at home (Hib)
 const RISKS = ['unvax', 'hajj', 'spleen', 'immuno', 'chronic'];
@@ -45,7 +46,8 @@ function triage(a) {
   if (infant && has('fever')) orange.push('infant_fever');
   if (has('feed') || has('irritable')) orange.push('infant_signs');
   // Dr Ihab Mudher: anyone in contact with a diagnosed case goes to get checked, with or without symptoms
-  if (a.contact === 'yes') orange.push(s.size ? 'contact_sym' : 'contact');
+  // a contact over 2 weeks ago is past the incubation period and too late for prophylaxis
+  if (a.contact === 'yes' && a.when !== 'old') orange.push(s.size ? 'contact_sym' : 'contact');
   if (orange.length) return { level: 'orange', why: orange };
 
   return { level: 'green', why: [] };
@@ -56,6 +58,7 @@ function triage(a) {
 // immunocompromised member. Never for viral or pneumococcal meningitis. (CDC, NICE NG240, WHO 2025.)
 function prophylaxis(a) {
   if (a.contact !== 'yes') return null;
+  if (a.when === 'old') return 'no';                  // over 2 weeks: no longer useful
   if (!a.pathogen) return 'ask';                      // details not given: let the health centre decide
   const c = new Set(a.ctype || []);
   const close = c.has('home') || c.has('kiss') || c.has('hcw');
@@ -82,4 +85,4 @@ function whoSuspect(a) {
   return s.has('fever') && (s.has('neck') || s.has('drowsy') || s.has('fontanelle'));
 }
 
-if (typeof module === 'object') module.exports = { triage, whoSuspect, prophylaxis, vaccines, PATHOGENS, CONTACT_DETAILS, RISKS, isInfant, SYMPTOMS, DANGER, INFANT_DANGER, MAIN, INFANT_MAIN, INFANT_SIGNS, AGES, SEXES, CONTACT, GOVS };
+if (typeof module === 'object') module.exports = { triage, whoSuspect, prophylaxis, vaccines, WHEN, PATHOGENS, CONTACT_DETAILS, RISKS, isInfant, SYMPTOMS, DANGER, INFANT_DANGER, MAIN, INFANT_MAIN, INFANT_SIGNS, AGES, SEXES, CONTACT, GOVS };

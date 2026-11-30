@@ -68,6 +68,15 @@ assert.equal(L('15-59', ['other', 'fever', 'headache']), 'orange');
 assert.equal(C('viral', ['home'], ['other']), 'orange', 'symptoms after a contact, even unlisted ones');
 assert.equal(whoSuspect({ age: '15-59', sym: ['other', 'fever'] }), false);
 
+// contact timing
+const W = (when, sym = []) => triage({ age: '15-59', sym, contact: 'yes', when, pathogen: 'meningo', ctype: ['home'] }).level;
+assert.equal(W('d7'), 'orange');
+assert.equal(W('d14'), 'orange');
+assert.equal(W('old'), 'green', 'over 2 weeks, no symptoms: no problem');
+assert.equal(W('old', ['fever', 'headache']), 'orange', 'symptoms still judged on their own');
+assert.equal(prophylaxis({ contact: 'yes', when: 'old', pathogen: 'meningo', ctype: ['home'] }), 'no');
+assert.equal(prophylaxis({ contact: 'yes', when: 'd7', pathogen: 'meningo', ctype: ['home'] }), 'yes');
+
 // vaccines
 assert.deepEqual(vaccines({ age: '1-4', risk: ['unvax'] }), ['child_schedule']);
 assert.deepEqual(vaccines({ age: '15-59', risk: ['unvax'] }), [], 'child schedule only for children');

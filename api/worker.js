@@ -1,6 +1,6 @@
 // API for the meningitis check: POST /submit stores one anonymous answer (public, no login);
 // GET /stats returns the totals only with the secret admin key (the ADMIN_KEY secret, carried in the hidden admin link).
-import { triage, whoSuspect, prophylaxis, vaccines, isInfant, SYMPTOMS, INFANT_SIGNS, AGES, SEXES, CONTACT, GOVS, PATHOGENS, CONTACT_DETAILS, RISKS } from '../triage.js';
+import { triage, whoSuspect, prophylaxis, vaccines, isInfant, SYMPTOMS, INFANT_SIGNS, AGES, SEXES, CONTACT, GOVS, WHEN, PATHOGENS, CONTACT_DETAILS, RISKS } from '../triage.js';
 
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-allow-headers': 'content-type, authorization' };
 const json = (body, status = 200, extra = {}) =>
@@ -34,13 +34,14 @@ async function submit(req, env) {
   if (env.LIMIT && !(await env.LIMIT.limit({ key: req.headers.get('cf-connecting-ip') || '-' })).success) return json({ error: 'too many' }, 429);
   let b;
   try { b = await req.json(); } catch { return json({ error: 'bad json' }, 400); }
-  const ok = b && typeof b.id === 'string' && /^[\w-]{8,64}$/.test(b.id) && GOVS.includes(b.gov) && AGES.includes(b.age) &&
-    SEXES.includes(b.sex) && CONTACT.includes(b.contact) && Array.isArray(b.sym) && b.sym.length <= SYMPTOMS.length &&
+  const ok = b && typeof b.id === 'string' && /^[\w-]{8,64}$/.test(b.id) && (b.gov === '' || GOVS.includes(b.gov)) && AGES.includes(b.age) &&
+    (b.sex === '' || SEXES.includes(b.sex)) &&   // blank on the short no-symptom answers
+    CONTACT.includes(b.contact) && Array.isArray(b.sym) && b.sym.length <= SYMPTOMS.length &&
     b.sym.every(k => SYMPTOMS.includes(k)) &&
-    (b.pathogen === undefined || PATHOGENS.includes(b.pathogen)) && listOf(b.ctype, CONTACT_DETAILS) && listOf(b.risk, RISKS);
+    (b.when === undefined || WHEN.includes(b.when)) && (b.pathogen === undefined || PATHOGENS.includes(b.pathogen)) && listOf(b.ctype, CONTACT_DETAILS) && listOf(b.risk, RISKS);
   if (!ok) return json({ error: 'invalid' }, 400);
   const sym = [...new Set(b.sym)].filter(k => isInfant(b.age) || !INFANT_SIGNS.includes(k));
-  const a = { age: b.age, sym, contact: b.contact, pathogen: b.contact === 'yes' ? b.pathogen : undefined, ctype: b.ctype, risk: b.risk };
+  const a = { age: b.age, sym, contact: b.contact, when: b.when, pathogen: b.contact === 'yes' ? b.pathogen : undefined, ctype: b.ctype, risk: b.risk };
   const { level } = triage(a);   // level, prophylaxis and vaccines are recomputed here, never trusted from the browser
   await env.DB.prepare('INSERT OR IGNORE INTO r (id, gov, age, sex, contact, sym, level, pathogen, pep, vax) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
     .bind(b.id, b.gov, b.age, b.sex, b.contact, sym.join(','), level, a.pathogen || '', prophylaxis(a) || '', vaccines(a).join(',')).run();

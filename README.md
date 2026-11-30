@@ -9,7 +9,10 @@ A helping tool for public awareness, **not a diagnostic tool**. It cannot tell v
 
 ## What it does
 1. **Learn** — what meningitis is, viral vs bacterial, symptoms in adults and infants, danger signs, the glass test, spread, prevention, **who needs which vaccine** (`#learn/vaccines`: meningococcal ACWY for Hajj/Umrah and asplenia, pneumococcal, Hib, MMR, BCG; no vaccine for the common enteroviruses) and **who needs contact prophylaxis** (`#learn/pep`: close contacts of meningococcal disease within 7 days of onset, Hib households with an under-4 not fully vaccinated or an immunocompromised member; not for viral or pneumococcal).
-2. **Check** — one question per screen: age → symptoms now? (no → skip straight to contact and vaccine questions) → danger signs → other symptoms (with "other, not listed") → contact with a case → (if yes) type of meningitis and kind of contact → vaccine questions (Hajj/Umrah, spleen/sickle cell, weak immunity, chronic disease, incomplete child vaccines) → governorate and sex. Result: low / medium / high likelihood with a referral (stay home and watch / see a doctor today / emergency now, ambulance 911), plus whether a contact needs preventive antibiotics and which vaccines are advised (not shown on a high result, where the only message is go now).
+2. **Check** — one question per screen. Age → symptoms now?
+   - **No symptoms** → contact with a diagnosed case? *No* → "no problem" (stops here). *Don't know* → "watch for the main symptoms" (stops here). *Yes* → the symptom checklist anyway → when was the contact (≤7 d / 8–14 d / >2 weeks) → type of meningitis and kind of contact → vaccine questions → governorate and sex.
+   - **Symptoms** → danger signs (with "غير ما ذكر") → other symptoms (with "غير ما ذكر") → contact → (yes) when → contact details → vaccine questions → governorate and sex.
+   - Every result ends with a good-health wish and "check again whenever a symptom appears".
 3. **Admin numbers** (`admin.html`, not linked from the public site) — totals by level, day, governorate, age, symptom, and how many match the WHO suspected-case definition. Self-reported, not laboratory-confirmed. Opens only from the private admin link (`admin.html#k=<key>`); the public never logs in.
 
 ## Rules (`triage.js`, checked by `node triage.test.js`)

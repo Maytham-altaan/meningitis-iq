@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261130g">
+<link rel="stylesheet" href="style.css?v=20261130h">
 </head>
 <body>
 <div class="wrap">
@@ -31,6 +31,7 @@
 <!-- ===================== CHECK ===================== -->
 <section id="s-check">
   <p class="disclaimer"><span>ℹ️</span><span>هذه <b>أداة مساعدة</b> للتوعية، <b>مو أداة تشخيص</b>. تساعدك تعرف وين تروح، والتشخيص يحدده الطبيب بالفحص والتحاليل.</span></p>
+  <label class="consent top"><input type="checkbox" id="consent" checked>أوافق على إرسال إجاباتي بدون اسم أو رقم تلفون، حتى تُستخدم بالإحصائيات العامة لوزارة الصحة.</label>
 
   <div id="danger-banner" class="alarm" hidden><span class="ico">🚑</span><div><b>هذه علامة خطر.</b> روح للطوارئ هسه أو اتصل بالإسعاف <a href="tel:911">911</a>.
     <button type="button" class="ghost small" id="skip">شوف النتيجة هسه</button></div></div>
@@ -94,12 +95,21 @@
     </div>
 
     <div class="step" data-step="contact" hidden>
-      <h2>خالط شخص مشخّص بالتهاب السحايا خلال آخر أسبوعين؟</h2>
+      <h2>خالط شخص مشخّص بالتهاب السحايا؟</h2>
       <p class="note">بالبيت، المدرسة، الروضة، أو الشغل.</p>
       <div class="big three" data-name="contact">
         <button type="button" value="yes"><span class="em">✅</span>نعم</button>
         <button type="button" value="no"><span class="em">❌</span>لا</button>
         <button type="button" value="unsure"><span class="em">🤔</span>ما أعرف</button>
+      </div>
+    </div>
+
+    <div class="step" data-step="when" hidden>
+      <h2>إمتى آخر مرة خالطته؟</h2>
+      <div class="big rows" data-name="when">
+        <button type="button" value="d7"><span class="em">📅</span>خلال آخر 7 أيام</button>
+        <button type="button" value="d14"><span class="em">🗓️</span>قبل 8 إلى 14 يوم</button>
+        <button type="button" value="old"><span class="em">⏳</span>أكثر من أسبوعين</button>
       </div>
     </div>
 
@@ -148,7 +158,6 @@
       <fieldset><legend>جنس المريض</legend>
         <div class="big" data-name="sex"><button type="button" value="m"><span class="em">👨</span>ذكر</button><button type="button" value="f"><span class="em">👩</span>أنثى</button></div>
       </fieldset>
-      <label class="consent"><input type="checkbox" id="consent" checked>أوافق على إرسال إجاباتي بدون اسم أو رقم تلفون، حتى تُستخدم بالإحصائيات العامة لوزارة الصحة.</label>
       <p class="warn" id="place-msg" hidden>اختار المحافظة والجنس حتى تطلع النتيجة.</p>
       <button type="button" id="finish">شوف النتيجة</button>
     </div>
@@ -328,7 +337,7 @@
 </footer>
 </div>
 
-<script src="triage.js?v=20261130g"></script>
+<script src="triage.js?v=20261130h"></script>
 <script>
 const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://meningitis-iq-api.maytham-m-aljubori.workers.dev';
 const $ = s => document.querySelector(s);
@@ -361,11 +370,13 @@ const LEVEL = {
   contact: { title: 'لازم تروح تتشيك',
     body: '<p>ما عندك أعراض هسه، بس لأنك خالطت مريض مشخّص بالتهاب السحايا، <b>لازم تروح للمركز الصحي أو الطبيب اليوم تتشيك</b>. هناك يقررون إذا تحتاج علاج وقائي، والتفاصيل تحت.</p><p>راقب نفسك 10 أيام. إذا طلعت حرارة أو صداع أو أي عرض، راجع الطبيب فوراً.</p>' },
   well: { title: 'ما عندك مشكلة',
-    body: '<p>ما عندك أعراض، وما خالطت مريض سحايا، فما تحتاج تسوي شي هسه.</p><p>اغسل إيدك زين. وإذا ظهرت أعراض بعدين، افحص مرة ثانية.</p>' },
+    body: '<p>ما عندك أعراض، وما خالطت مريض سحايا، فما تحتاج تسوي شي هسه.</p><p>اغسل إيدك زين. وإذا ظهرت أعراض بعدين، افحص مرة ثانية.</p><p>إذا ناوي حج أو عمرة، أو عندك مرض مزمن أو مناعة ضعيفة، شوف <a href="#learn/vaccines">منو يحتاج لقاح</a>.</p>' },
+  late: { title: 'ما عندك مشكلة',
+    body: '<p>مرّت أكثر من أسبوعين على المخالطة وما ظهرت عندك أعراض، فالاحتمال قليل وما تحتاج علاج وقائي.</p><p>بس إذا ظهرت حرارة أو صداع قوي أو أي علامة خطر، راجع الطبيب.</p>' },
   watch: { title: 'انتبه لظهور الأعراض الأساسية',
     body: '<p>ما عندك أعراض هسه، بس ما تعرف إذا خالطت مريض سحايا. انتبه بالأيام الجاية لظهور أي من هذه:</p>' +
       '<ul><li>حرارة</li><li>صداع قوي</li><li>تيبّس الرقبة</li><li>تقيؤ أو انزعاج من الضوء</li><li>نعاس شديد أو تشوّش</li><li>طفح ما يختفي عند الضغط بالكلاص</li><li>عند الرضيع: يافوخ منتفخ، رخاوة، أو ما يرضع</li></ul>' +
-      '<p><b>إذا ظهر أي واحد منها، لازم تراجع الطبيب.</b> وإذا عرفت إنك خالطت مريض مشخّص، روح للمركز الصحي تتشيك.</p>' },
+      '<p><b>إذا ظهر أي واحد منها، لازم تراجع الطبيب</b>، وافحص نفسك هنا مرة ثانية. وإذا عرفت إنك خالطت مريض مشخّص، روح للمركز الصحي تتشيك.</p>' },
   green: { icon: '🟢', name: 'احتمال قليل', title: 'ما عندك أعراض خطرة: ابقَ تابع نفسك',
     body: '<p>ارتاح واشرب سوائل كافية. للحرارة: باراسيتامول حسب العمر والوزن. لا تعطي أسبرين للأطفال.</p><p>تابع نفسك خلال اليومين الجايات. <b>إذا ظهر أي من هذه، لازم تراجع:</b></p>' +
       '<ul><li>تيبّس الرقبة</li><li>صداع قوي ويا حرارة</li><li>تقيؤ أو انزعاج من الضوء</li><li>نعاس شديد أو تشوّش</li><li>طفح ما يختفي عند الضغط بالكلاص</li><li>اختلاج (تشنّج)</li></ul>' +
@@ -389,7 +400,7 @@ function route() {
 addEventListener('hashchange', route);
 
 /* ---------- step-by-step check: age -> danger signs -> symptoms -> contact -> governorate/sex -> result ---------- */
-const STEPS = ['age', 'has', 'danger', 'symptoms', 'contact', 'contactx', 'risk', 'place'];
+const STEPS = ['age', 'has', 'danger', 'symptoms', 'contact', 'when', 'contactx', 'risk', 'place'];
 let st = {}, hist = [], cur = null;
 $('#gov').insertAdjacentHTML('beforeend', GOVS.map(g => `<option>${g}</option>`).join(''));
 
@@ -404,7 +415,8 @@ function go(step, back = false) {
   $('#skip').hidden = step === 'place';
   if (hist.length || back) glideTo($('#danger-banner').hidden ? $('#wizard') : $('#danger-banner'));
 }
-const nextOf = step => STEPS[STEPS.indexOf(step) + 1];
+// a well person who reported contact goes through the symptom check, then straight on to 'when' (contact is already answered)
+const nextOf = step => step === 'symptoms' && st.has === 'no' ? 'when' : STEPS[STEPS.indexOf(step) + 1];
 const picked = step => [...document.querySelectorAll(`[data-step=${step}] input:checked`)].map(c => c.value);
 const dangerShown = () => { $('#danger-banner').hidden = !picked('danger').filter(k => k !== 'other').length || !$('#result').hidden; };
 
@@ -432,7 +444,11 @@ for (const g of document.querySelectorAll('.big')) g.addEventListener('click', e
     }
     go(b.value === 'yes' ? 'danger' : 'contact');
   }
-  if (g.dataset.name === 'contact') go(b.value === 'yes' ? 'contactx' : 'risk');
+  if (g.dataset.name === 'contact') {
+    if (st.has === 'no' && b.value !== 'yes') return finishShort();   // no symptoms, no / unknown contact: answer now
+    go(b.value === 'yes' ? (st.has === 'no' ? 'danger' : 'when') : 'risk');
+  }
+  if (g.dataset.name === 'when') go(b.value === 'old' ? 'risk' : 'contactx');
   if (g.dataset.name === 'pathogen') {
     $('#home-child').hidden = b.value !== 'hib';
     if (b.value !== 'hib') $('#home-child input').checked = false;
@@ -458,20 +474,30 @@ $('#cx-next').onclick = () => {
   go('risk');
 };
 
+const newId = () => crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
+function submitAndShow(a) {
+  showResult(triage(a), a);
+  if ($('#consent').checked) { queue(a); flush(); }
+}
+
 $('#finish').onclick = () => {
   const gov = $('#gov').value;
   $('#place-msg').hidden = !!(gov && st.sex);
   if (!gov || !st.sex) return;
-  const a = {
-    id: crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2),
-    gov, age: st.age, sex: st.sex, contact: st.contact || 'na',
+  const recent = st.contact === 'yes' && st.when !== 'old';
+  submitAndShow({
+    id: newId(), gov, age: st.age, sex: st.sex, contact: st.contact || 'na',
     sym: [...new Set([...picked('danger'), ...picked('symptoms')])],
-    ...(st.contact === 'yes' ? { pathogen: st.pathogen || 'unknown', ctype: picked('contactx') } : {}),
+    ...(st.contact === 'yes' ? { when: st.when || 'd7' } : {}),
+    ...(recent ? { pathogen: st.pathogen || 'unknown', ctype: picked('contactx') } : {}),
     risk: picked('risk')
-  };
-  showResult(triage(a), a);
-  if ($('#consent').checked) { queue(a); flush(); }
+  });
 };
+
+// no symptoms and no / unknown contact: nothing more to ask (governorate and sex are left blank)
+function finishShort() {
+  submitAndShow({ id: newId(), gov: '', age: st.age, sex: '', contact: st.contact, sym: [], risk: [] });
+}
 
 // risk gauge: three arcs (low / medium / high) and a needle that swings to the level
 const NEEDLE = { green: -60, orange: 0, red: 60 };
@@ -487,6 +513,7 @@ const PEP = {
   ask: ['💊 ممكن تحتاج علاج وقائي', 'راجع المركز الصحي <b>اليوم</b> وخذ وياك معلومات المريض اللي خالطته. الطبيب أو دائرة الصحة يقررون حسب نوع السحايا ونوع المخالطة. لا تاخذ مضاد حيوي من نفسك.'],
   viral: ['💊 ما تحتاج علاج وقائي', 'السحايا الفيروسي ما إله علاج وقائي. اغسل إيدك زين وراقب الأعراض 10 أيام.'],
   pneumo: ['💊 ما تحتاج علاج وقائي', 'المكورات الرئوية ما تنتقل بالمخالطة، فالمخالط ما يحتاج علاج وقائي. راقب الأعراض 10 أيام.'],
+  late: ['💊 ما تحتاج علاج وقائي', 'مرّت أكثر من أسبوعين على المخالطة، فالعلاج الوقائي ما يفيد هسه. راقب الأعراض بس.'],
   no: ['💊 ما تحتاج علاج وقائي', 'هذا النوع من المخالطة ما يحتاج علاج وقائي عادةً، إلا إذا دائرة الصحة قررت غير هيچ. راقب الأعراض 10 أيام.']
 };
 const VAX = {
@@ -499,7 +526,7 @@ const VAX = {
 function advice(r, a) {
   if (r.level === 'red') return '';
   const p = prophylaxis(a), v = vaccines(a);
-  const pk = p === 'no' ? (['viral', 'pneumo'].includes(a.pathogen) ? a.pathogen : 'no') : p;
+  const pk = p === 'no' ? (a.when === 'old' ? 'late' : ['viral', 'pneumo'].includes(a.pathogen) ? a.pathogen : 'no') : p;
   return (p ? `<div class="advice ${p}"><h3>${PEP[pk][0]}</h3><p>${PEP[pk][1]}</p><a href="#learn/pep">منو يحتاج العلاج الوقائي؟ ←</a></div>` : '') +
     (v.length ? `<div class="advice vax-advice"><h3>💉 لقاحات ينصح بيها</h3><ul>${v.map(k => `<li>${VAX[k]}</li>`).join('')}</ul><p class="note">اللقاح للوقاية، مو علاج للمرض الحالي.</p><a href="#learn/vaccines">منو يحتاج لقاح؟ ←</a></div>` : '');
 }
@@ -509,7 +536,7 @@ function showResult(r, a) {
   // no symptoms: not in contact -> no problem; don't know -> watch for the main symptoms
   const noSym = r.level === 'green' && !a.sym.length;
   const onlyOther = r.level === 'green' && a.sym.length === 1 && a.sym[0] === 'other';
-  const key = contactOnly ? 'contact' : noSym ? (a.contact === 'unsure' ? 'watch' : 'well') : null;
+  const key = contactOnly ? 'contact' : noSym ? ({ unsure: 'watch', yes: 'late' }[a.contact] || 'well') : null;
   const L = { ...LEVEL[r.level], ...(key ? LEVEL[key] : {}) };
   if (onlyOther) L.body = '<p>الأعراض اللي ذكرتها مو من علامات التهاب السحايا.</p>' + L.body;
   const box = $('#result');
@@ -519,6 +546,9 @@ function showResult(r, a) {
     `<p class="lvl">${LEVEL[r.level].icon} ${LEVEL[r.level].name}</p><h2>${L.title}</h2>${L.body}` +
     (r.why.length ? `<div class="why"><p><b>ليش هالنتيجة؟</b></p><ul>${r.why.map(k => `<li>${WHY[k]}</li>`).join('')}</ul></div>` : '') +
     advice(r, a) +
+    (r.level === 'red'
+      ? '<p class="wish">🤲 نتمنى له السلامة والشفاء العاجل.</p>'
+      : '<p class="wish">💚 نتمنى لك الصحة والعافية.<br>وإذا ظهر عندك أي عرض بأي وقت، ارجع افحص هنا مرة ثانية.</p>') +
     `<p class="disclaimer"><span>ℹ️</span><span>هذه <b>أداة مساعدة، مو تشخيص</b>. ما تكدر تفرّق بين الفيروسي والبكتيري، والقرار النهائي للطبيب. إذا تحس الحالة خطيرة روح للطوارئ حتى لو النتيجة غير هيچ.</span></p>` +
     `<button type="button" class="ghost" id="again">فحص شخص ثاني</button>`;
   $('#wizard').hidden = true;
@@ -552,7 +582,8 @@ async function flush() {
   if (flushing) return;
   flushing = true;
   try {
-    for (const a of pending()) {
+    // re-read the queue each round, so answers added while sending are sent too
+    for (let a; (a = pending()[0]);) {
       const res = await fetch(API + '/submit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(a) });
       if (res.status === 429 || res.status >= 500) { setTimeout(flush, 60000); break; }   // busy: retry in a minute, or next visit
       localStorage.setItem(QKEY, JSON.stringify(pending().filter(p => p.id !== a.id)));   // stored, or rejected for good
