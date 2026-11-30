@@ -85,14 +85,15 @@
       <h2>عنده أي علامة خطر من هذه؟</h2>
       <p class="note">اختار كل اللي موجود.</p>
       <div class="checks danger-list">
-        <label><input type="checkbox" value="rash"><span>طفح جلدي (نقط حمر أو بنفسجية) ما يختفي عند الضغط بالكلاص (اضغط بكلاص شفاف للتأكد، أو <a href="https://www.youtube.com/shorts/Sit70M5ot_g" target="_blank" rel="noopener noreferrer">شوف فيديو اختبار الكلاص</a> بالإنكليزي)</span></label>
-        <label><input type="checkbox" value="drowsy">نعاس شديد، تشوّش، أو صعب تگعّده وما يستجيب</label>
+        <label><input type="checkbox" value="drowsy"><span id="drowsy-label">نعاس شديد، تشوّش، أو صعب تگعّده وما يستجيب</span></label>
         <label><input type="checkbox" value="seizure">اختلاج (تشنّج): حركات لا إرادية بالجسم، وأثناءها يكون فاقد الوعي أو ما يرد عليك لو ناديته (مو الرجفة أو البرداية اللي تصير ويا السخونة)</label>
-        <label><input type="checkbox" value="focal">ضعف بجهة من الجسم، اعوجاج بالوجه، أو صعوبة بالكلام</label>
+        <label><input type="checkbox" value="focal"><span id="focal-label">ضعف بجهة من الجسم، اعوجاج بالوجه، أو صعوبة بالكلام</span></label>
         <label><input type="checkbox" value="breath"><span>صعوبة تنفس جديدة وشديدة: تنفس سريع جداً، أنين، أو يوقف تنفسه (مو انسداد الأنف من الزكام، ومو ضيق النفس المعتاد عند مريض الربو أو أمراض الرئة المزمنة)<br><small class="note" id="chronic-note" hidden>عنده مرض بالتنفس، فبعض أعراض التنفس ممكن تكون من مرضه. لكن إذا تنفسه صار أسوأ فجأة أو مختلف عن المعتاد، علّم عليها.</small></span></label>
         <label class="inf"><input type="checkbox" value="fontanelle">اليافوخ منتفخ (المنطقة الرخوة بالراس)</label>
         <label class="inf"><input type="checkbox" value="floppy">رخو وخامل، جسمه مرتخي</label>
         <label class="inf"><input type="checkbox" value="cry">بكاء غير طبيعي: حاد، أو ضعيف، أو مستمر ما يسكت</label>
+        <p class="note">طفح جلدي ما يختفي عند الضغط بالكلاص (نقط حمر أو بنفسجية)؟ اضغط بكلاص شفاف على الطفح، وإذا بقى واضح علّم عليه. <a href="https://www.youtube.com/shorts/Sit70M5ot_g" target="_blank" rel="noopener noreferrer">شوف فيديو اختبار الكلاص</a> (بالإنكليزي)</p>
+        <label><input type="checkbox" value="rash">طفح جلدي (نقط حمر أو بنفسجية) ما يختفي عند الضغط بالكلاص</label>
         <label class="other-opt"><input type="checkbox" value="other">غير ما ذكر: عنده أعراض ثانية مو من هذه</label>
       </div>
       <button type="button" class="next">التالي</button>
@@ -101,18 +102,18 @@
     <div class="step" data-step="symptoms" hidden>
       <h2>عنده أي عرض من هذه؟</h2>
       <p class="note">اختار كل اللي موجود.</p>
+      <p class="note" id="age-note" hidden></p>
       <div class="checks">
         <label><input type="checkbox" value="fever"><span id="fever-label">حرارة (سخونة)</span></label>
-        <label><input type="checkbox" value="headache">صداع قوي</label>
-        <label><input type="checkbox" value="neck">تيبّس أو ألم بالرقبة: ما يكدر ينزّل حنكه لصدره</label>
-        <label><input type="checkbox" value="light">يتضايق من الضوء</label>
+        <label class="adult"><input type="checkbox" value="headache">صداع قوي</label>
+        <label class="adult"><input type="checkbox" value="neck">تيبّس أو ألم بالرقبة: ما يكدر ينزّل حنكه لصدره</label>
+        <label class="adult"><input type="checkbox" value="light">يتضايق من الضوء</label>
         <label><input type="checkbox" value="vomit">تقيؤ (ترجيع)</label>
         <label class="inf"><input type="checkbox" value="feed">ما يرضع أو يرفض الأكل</label>
         <label class="inf"><input type="checkbox" value="irritable">متضايق ويبچي طول الوقت</label>
         <label class="other-opt"><input type="checkbox" value="other">غير ما ذكر: أعراض ثانية (مثل الزكام، الكحة، الإسهال، أو ألم الجسم)</label>
       </div>
       <button type="button" class="next">التالي</button>
-      <button type="button" class="ghost none" id="none-symptoms">ماكو ولا واحد</button>
     </div>
 
     <div class="step" data-step="contact" hidden>
@@ -440,11 +441,24 @@ function go(step, back = false) {
   $('#pfill').style.width = (STEPS.indexOf(step) + 1) / STEPS.length * 100 + '%';
   $('#wizard').classList.toggle('back', back);
   $('#back').hidden = !hist.length;
-  $('#none-symptoms').hidden = st.has === 'yes';   // already said there are symptoms; kept for the no-symptom + contact path
   if (hist.length || back) glideTo($('#danger-banner').hidden ? $('#wizard') : $('#danger-banner'));
 }
 // a well person who reported contact goes through the symptom check, then straight on to 'when' (contact is already answered)
 const nextOf = step => step === 'symptoms' && st.has === 'no' ? 'when' : STEPS[STEPS.indexOf(step) + 1];
+// symptoms and signs by age band (display only: the scoring in triage.js is unchanged and nothing here lowers a result)
+const AGE_NOTES = {
+  baby: 'الرضيع ممكن ما يطلع عنده تيبّس الرقبة أو الصداع، فلا تنتظرها. انتبه إذا جلده شاحب أو مبقّع، أو يرفض الرضاعة.',
+  toddler: 'الطفل الصغير ممكن ما يكدر يگول إذا عنده صداع أو تيبّس. إذا خامل، ما يأكل أو يشرب، يبچي ويرفض أحد يحمله، أو يتضايق من الضوء، لا تنتظر وراجع طبيب.',
+  older: 'عند كبار السن ممكن ما تطلع حرارة أو تيبّس رقبة. التشوّش الجديد لوحده كافي حتى تراجع طبيب.'
+};
+function applyAgeBand(age) {
+  const baby = isInfant(age), older = age === '60+';
+  for (const l of document.querySelectorAll('.adult')) { l.hidden = baby; if (baby) l.querySelector('input').checked = false; }
+  $('#drowsy-label').textContent = older ? 'نعاس شديد، تشوّش أو نسيان جديد، تغيّر بالسلوك، أو صعب تگعّده وما يستجيب' : 'نعاس شديد، تشوّش، أو صعب تگعّده وما يستجيب';
+  $('#focal-label').textContent = older ? 'ضعف جديد بجهة من الجسم، سقطة، اعوجاج بالوجه، أو صعوبة بالكلام' : 'ضعف بجهة من الجسم، اعوجاج بالوجه، أو صعوبة بالكلام';
+  const n = baby ? AGE_NOTES.baby : age === '1-4' ? AGE_NOTES.toddler : older ? AGE_NOTES.older : '';
+  $('#age-note').textContent = n; $('#age-note').hidden = !n;
+}
 const picked = step => [...document.querySelectorAll(`[data-step=${step}] input:checked`)].map(c => c.value);
 const dangerShown = () => { $('#danger-banner').hidden = !picked('danger').filter(k => k !== 'other').length || !$('#result').hidden; };
 
@@ -459,6 +473,7 @@ for (const g of document.querySelectorAll('.big')) g.addEventListener('click', e
     const inf = isInfant(b.value);
     for (const l of document.querySelectorAll('.inf')) { l.hidden = !inf; if (!inf) l.querySelector('input').checked = false; }
     $('#fever-label').textContent = inf ? 'حرارة، أو جسمه بارد بشكل غير طبيعي' : 'حرارة (سخونة)';
+    applyAgeBand(b.value);
     dangerShown();
     go('sex');
   }
