@@ -131,7 +131,7 @@
       <p class="note">حتى نعرف إذا ينصح بلقاح. اختار كل اللي ينطبق.</p>
       <div class="checks">
         <label class="kid"><input type="checkbox" value="unvax">لقاحات الطفل مو كاملة حسب الجدول، أو ما متأكدين</label>
-        <label><input type="checkbox" value="hajj">ناوي يروح حج أو عمرة</label>
+        <label class="no-infant"><input type="checkbox" value="hajj">ناوي يروح حج أو عمرة (لو ويا أهله)</label>
         <label><input type="checkbox" value="spleen">طحاله مشال أو ما يشتغل، أو عنده فقر الدم المنجلي</label>
         <label><input type="checkbox" value="immuno">مناعته ضعيفة: علاج كيمياوي، أدوية تثبط المناعة، أو نقص مناعة</label>
         <label><input type="checkbox" value="chronic">عنده مرض مزمن: قلب، رئة، كلى، كبد، أو سكري</label>
@@ -410,6 +410,7 @@ for (const g of document.querySelectorAll('.big')) g.addEventListener('click', e
   if (g.dataset.name === 'age') {
     const inf = isInfant(b.value);
     for (const l of document.querySelectorAll('.inf')) { l.hidden = !inf; if (!inf) l.querySelector('input').checked = false; }
+    for (const l of document.querySelectorAll('.no-infant')) { l.hidden = inf; if (inf) l.querySelector('input').checked = false; }
     const kid = CHILD_AGES.includes(b.value);
     for (const l of document.querySelectorAll('.kid')) { l.hidden = !kid; if (!kid) l.querySelector('input').checked = false; }
     $('#fever-label').textContent = inf ? 'حرارة، أو جسمه بارد بشكل غير طبيعي' : 'حرارة (سخونة)';

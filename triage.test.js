@@ -71,6 +71,8 @@ assert.equal(whoSuspect({ age: '15-59', sym: ['other', 'fever'] }), false);
 assert.deepEqual(vaccines({ age: '1-4', risk: ['unvax'] }), ['child_schedule']);
 assert.deepEqual(vaccines({ age: '15-59', risk: ['unvax'] }), [], 'child schedule only for children');
 assert.deepEqual(vaccines({ age: '15-59', risk: ['hajj'] }), ['menacwy_hajj']);
+assert.deepEqual(vaccines({ age: '1-4', risk: ['hajj'] }), ['menacwy_hajj'], 'children 1 year and over going with family');
+assert.deepEqual(vaccines({ age: '3-11m', risk: ['hajj'] }), [], 'no Hajj question for babies under 1 year');
 assert.deepEqual(vaccines({ age: '15-59', risk: ['spleen'] }), ['menacwy_risk', 'pcv']);
 assert.deepEqual(vaccines({ age: '15-59', risk: ['chronic'] }), ['pcv']);
 assert.deepEqual(vaccines({ age: '60+', risk: [] }), ['pcv']);

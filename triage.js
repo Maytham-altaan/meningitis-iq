@@ -71,7 +71,7 @@ function prophylaxis(a) {
 function vaccines(a) {
   const r = new Set(a.risk || []), out = [];
   if (CHILD_AGES.includes(a.age) && r.has('unvax')) out.push('child_schedule');   // Hib, pneumococcal, MMR, BCG
-  if (r.has('hajj')) out.push('menacwy_hajj');
+  if (r.has('hajj') && !isInfant(a.age)) out.push('menacwy_hajj');   // Saudi rule: pilgrims aged 1 year and over
   if (r.has('spleen') || r.has('immuno')) out.push('menacwy_risk');
   if (r.has('spleen') || r.has('immuno') || r.has('chronic') || a.age === '60+') out.push('pcv');
   return out;
