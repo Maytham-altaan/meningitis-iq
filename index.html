@@ -20,7 +20,7 @@
   </div>
 </header>
 
-<div class="alarm" role="note"><span class="ico">🚑</span><div><b>طفح ما يختفي بالضغط، نعاس شديد أو تشوّش، أو اختلاج؟</b> روح للطوارئ فوراً أو اتصل بالإسعاف <a href="tel:122">122</a></div></div>
+<div class="alarm" role="note"><span class="ico">🚑</span><div><b>طفح ما يختفي بالضغط، نعاس شديد أو تشوّش، أو اختلاج؟</b> روح للطوارئ فوراً أو اتصل بالإسعاف <a href="tel:911">911</a></div></div>
 
 <nav class="tabs" id="tabs">
   <a href="#check">🩺 افحص نفسك</a>
@@ -32,7 +32,7 @@
 <section id="s-check">
   <p class="disclaimer"><span>ℹ️</span><span>هذه <b>أداة مساعدة</b> للتوعية، <b>مو أداة تشخيص</b>. تساعدك تعرف وين تروح، والتشخيص يحدده الطبيب بالفحص والتحاليل.</span></p>
 
-  <div id="danger-banner" class="alarm" hidden><span class="ico">🚑</span><div><b>هذه علامة خطر.</b> روح للطوارئ هسه أو اتصل بالإسعاف <a href="tel:122">122</a>.
+  <div id="danger-banner" class="alarm" hidden><span class="ico">🚑</span><div><b>هذه علامة خطر.</b> روح للطوارئ هسه أو اتصل بالإسعاف <a href="tel:911">911</a>.
     <button type="button" class="ghost small" id="skip">شوف النتيجة هسه</button></div></div>
 
   <div id="wizard">
@@ -207,7 +207,7 @@
       <li>طفل عمره أقل من 3 أشهر عنده حرارة، أو جسمه بارد بشكل غير طبيعي</li>
       <li>رضيع يافوخه منتفخ، أو رخو، أو بكاؤه حاد أو ضعيف أو مستمر</li>
     </ul>
-    <p>اتصل بالإسعاف <a class="tel" href="tel:122">122</a> أو روح لأقرب طوارئ. <b>لا تنتظر للصبح.</b></p>
+    <p>اتصل بالإسعاف <a class="tel" href="tel:911">911</a> أو روح لأقرب طوارئ. <b>لا تنتظر للصبح.</b></p>
   </details>
 
   <details>
@@ -354,7 +354,7 @@ const WHY = {
 };
 const LEVEL = {
   red: { icon: '🔴', name: 'احتمال عالي', title: 'روح للطوارئ هسه',
-    body: '<p><b>لا تنتظر.</b> روح لأقرب طوارئ مستشفى فوراً، أو اتصل بالإسعاف. خلي أحد يرافق المريض، ولا تضيّع وقت بتجربة علاج بالبيت.</p><a class="cta call" href="tel:122">📞 اتصل بالإسعاف 122</a>' },
+    body: '<p><b>لا تنتظر.</b> روح لأقرب طوارئ مستشفى فوراً، أو اتصل بالإسعاف. خلي أحد يرافق المريض، ولا تضيّع وقت بتجربة علاج بالبيت.</p><a class="cta call" href="tel:911">📞 اتصل بالإسعاف 911</a>' },
   orange: { icon: '🟠', name: 'احتمال متوسط', title: 'راجع الطبيب اليوم',
     body: '<p>راجع طبيب، أو مركز صحي، أو طوارئ <b>خلال ساعات، مو باچر</b>. إذا ما تكدر توصل لطبيب، روح للطوارئ.</p><p>إذا ظهرت أي علامة خطر (طفح ما يختفي، نعاس أو تشوّش، اختلاج، تيبّس رقبة مع حرارة) روح للطوارئ فوراً.</p>' },
   // Dr Ihab Mudher's wording for the four "no danger" outcomes
