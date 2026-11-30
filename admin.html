@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة الأرقام — التهاب السحايا</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="org">مُعدّ لوزارة الصحة العراقية</p>
+  <h1>لوحة الأرقام</h1>
+  <p class="sub">للمسؤولين فقط. الموقع العام ما يعرض هذه الأرقام.</p>
+</header>
+
+<div id="gate" class="card">
+  <p>سجّل دخول بحساب Google المسموح له حتى تشوف الأرقام.</p>
+  <div id="gbtn"></div>
+  <p class="warn" id="msg" hidden></p>
+</div>
+
+<div id="panel" hidden>
+  <p class="note">هذه أرقام من أشخاص استخدموا الفحص بالموقع، وهي <b>مو حالات مؤكدة مختبرياً</b>.</p>
+  <div class="progress"><span id="who"></span><span><button type="button" class="ghost small-btn" id="refresh">تحديث</button> <button type="button" class="ghost small-btn" id="out">خروج</button></span></div>
+  <div id="stats-body"></div>
+</div>
+
+<footer><p><a href="./">← الموقع العام</a></p></footer>
+</div>
+
+<script src="triage.js"></script>
+<script>
+const CLIENT_ID = '';   // Google OAuth web client id (public by design); the API checks the same id
+const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://meningitis-iq-api.maytham-m-aljubori.workers.dev';
+const $ = s => document.querySelector(s);
+const nf = n => Number(n || 0).toLocaleString('ar-IQ');
+const LEVEL = { red: { name: '🔴 احتمال عالي' }, orange: { name: '🟠 احتمال متوسط' }, green: { name: '🟢 احتمال قليل' } };
+
+/* ---------- Google sign-in: the ID token lives only in this tab (sessionStorage) and expires after an hour ---------- */
+const TK = 'mq-admin-token';
+const claims = t => { try { return JSON.parse(decodeURIComponent(escape(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))))); } catch { return null; } };
+const token = () => { const t = sessionStorage.getItem(TK), c = t && claims(t); return c && c.exp * 1000 > Date.now() + 30000 ? t : null; };
+
+function gate(msg) {
+  sessionStorage.removeItem(TK);
+  $('#panel').hidden = true;
+  $('#gate').hidden = false;
+  $('#msg').hidden = !msg;
+  $('#msg').textContent = msg || '';
+}
+
+async function loadStats() {
+  const t = token();
+  if (!t) return gate();
+  $('#gate').hidden = true;
+  $('#panel').hidden = false;
+  $('#who').textContent = 'داخل باسم: ' + claims(t).email;
+  const el = $('#stats-body');
+  el.innerHTML = '<p class="note">جاري التحميل…</p>';
+  try {
+    const res = await fetch(API + '/stats', { headers: { authorization: 'Bearer ' + t } });
+    if (res.status === 401 || res.status === 403) return gate(res.status === 403 ? 'هذا الحساب ما عنده صلاحية.' : 'انتهت الجلسة. سجّل دخول مرة ثانية.');
+    if (!res.ok) throw 0;
+    el.innerHTML = renderStats(await res.json());
+  } catch { el.innerHTML = '<p class="note">تعذّر تحميل الأرقام. تأكد من الإنترنت وحاول مرة ثانية.</p>'; }
+}
+
+function startGoogle() {
+  if (!CLIENT_ID) return gate('تسجيل الدخول بـ Google مو مفعّل بعد.');
+  google.accounts.id.initialize({ client_id: CLIENT_ID, auto_select: true, callback: r => { sessionStorage.setItem(TK, r.credential); loadStats(); } });
+  google.accounts.id.renderButton($('#gbtn'), { theme: 'outline', size: 'large', text: 'signin_with', locale: 'ar' });
+  if (!token()) google.accounts.id.prompt();
+}
+
+$('#refresh').onclick = loadStats;
+$('#out').onclick = () => { window.google?.accounts.id.disableAutoSelect(); gate(); };
+
+const AGE_LABEL = { '<3m': 'أقل من 3 أشهر', '3-11m': '3–11 شهر', '1-4': '1–4 سنوات', '5-14': '5–14 سنة', '15-59': '15–59 سنة', '60+': '60+ سنة' };
+const SYM_LABEL = { focal: 'ضعف بجهة من الجسم', breath: 'صعوبة بالتنفس', irritable: 'متضايق طول الوقت (رضيع)', fever: 'حرارة', headache: 'صداع قوي', neck: 'تيبّس الرقبة', vomit: 'تقيؤ', light: 'انزعاج من الضوء', drowsy: 'نعاس أو تشوّش', seizure: 'اختلاج', rash: 'طفح ما يختفي بالضغط', fontanelle: 'يافوخ منتفخ (رضيع)', floppy: 'رخاوة (رضيع)', feed: 'ما يرضع (رضيع)', cry: 'بكاء غير طبيعي (رضيع)' };
+
+function bars(rows, extra) {   // rows: [label, n, ...]; one series, so one hue and no legend
+  const max = Math.max(1, ...rows.map(r => r[1]));
+  return `<table class="bars">${rows.map(r => `<tr title="${r[0]}: ${nf(r[1])}${extra ? ' · ' + extra(r) : ''}"><th>${r[0]}</th><td><span class="bar" style="width:${r[1] / max * 100}%"></span></td><td class="num">${nf(r[1])}${extra ? ` <small>${extra(r)}</small>` : ''}</td></tr>`).join('')}</table>`;
+}
+
+function renderStats(s) {
+  const tot = s.total || 0;
+  if (!tot) return '<p class="note">ماكو فحوصات بعد.</p>';
+  const pct = n => nf(Math.round((n || 0) / tot * 100)) + '٪';
+  const lv = s.level || {};
+  const tile = (k, n) => `<div class="tile"><span><i style="background:var(--${k})"></i>${LEVEL[k].name}</span><b>${nf(n)}</b><span>${pct(n)} من الفحوصات</span></div>`;
+
+  // last 14 days, Baghdad time (UTC+3, no daylight saving)
+  const days = [];
+  for (let i = 13; i >= 0; i--) days.push(new Date(Date.now() + 3 * 3600e3 - i * 864e5).toISOString().slice(0, 10));
+  const dmax = Math.max(1, ...days.map(d => (s.day || {})[d] || 0));
+  const dlabel = d => new Date(d + 'T12:00:00Z').toLocaleDateString('ar-IQ', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const cols = days.map(d => { const n = (s.day || {})[d] || 0; return `<div title="${dlabel(d)}: ${nf(n)}"><b>${n ? nf(n) : ''}</b><span style="height:${n / dmax * 100}%"></span></div>`; }).join('');
+
+  const gov = GOVS.map(g => [g, ...((s.gov || {})[g] || [0, 0])]).filter(r => r[1]).sort((a, b) => b[1] - a[1]);
+  const sx = s.sex || {};
+  return `
+    <div class="tiles">
+      <div class="tile"><span>مجموع الفحوصات</span><b>${nf(tot)}</b><span>ذكور ${nf(sx.m)} · إناث ${nf(sx.f)}</span></div>
+      ${tile('red', lv.red)}${tile('orange', lv.orange)}${tile('green', lv.green)}
+    </div>
+    <div class="card"><h3>يطابقون تعريف «الحالة المشتبهة» لمنظمة الصحة العالمية: ${nf(s.who)} <small>(${pct(s.who)})</small></h3>
+      <p class="note">حرارة مع تيبّس الرقبة أو تغيّر بالوعي، أو رضيع عنده حرارة ويافوخ منتفخ. هذا تصنيف للإحصاء فقط، مو تشخيص.</p></div>
+    <div class="card"><h3>الفحوصات يومياً (آخر 14 يوم)</h3>
+      <div class="cols">${cols}</div>
+      <div class="axis"><span style="text-align:start">${dlabel(days[0])}</span><span style="text-align:end">${dlabel(days[13])}</span></div>
+    </div>
+    <div class="card"><h3>حسب المحافظة</h3>${bars(gov, r => `عالي ${nf(r[2])}`)}</div>
+    <div class="card"><h3>حسب العمر</h3>${bars(AGES.map(a => [AGE_LABEL[a], (s.age || {})[a] || 0]))}</div>
+    <div class="card"><h3>الأعراض المختارة</h3>${bars(SYMPTOMS.map(k => [SYM_LABEL[k], (s.sym || {})[k] || 0]).sort((a, b) => b[1] - a[1]), r => pct(r[1]))}</div>
+    <p class="note">خالطوا مريض سحايا: ${nf(s.contact)} · آخر تحديث: ${new Date(s.updated).toLocaleString('ar-IQ', { timeZone: 'Asia/Baghdad', dateStyle: 'medium', timeStyle: 'short' })} (تتحدث كل بضع دقائق).</p>`;
+}
+
+
+loadStats();
+</script>
+<script src="https://accounts.google.com/gsi/client" async onload="startGoogle()"></script>
+</body>
+</html>

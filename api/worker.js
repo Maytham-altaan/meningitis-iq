@@ -1,7 +1,9 @@
-// Public API for the meningitis check: POST /submit stores one anonymous answer, GET /stats returns the totals.
+// API for the meningitis check: POST /submit stores one anonymous answer (public, no login);
+// GET /stats returns the totals to admins only (Google sign-in, emails listed in the ADMIN_EMAILS secret).
 import { triage, whoSuspect, isInfant, SYMPTOMS, INFANT_SIGNS, AGES, SEXES, CONTACT, GOVS } from '../triage.js';
+import { verifyIdToken, googleKeys, isAdmin } from './auth.js';
 
-const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-allow-headers': 'content-type' };
+const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-allow-headers': 'content-type, authorization' };
 const json = (body, status = 200, extra = {}) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json; charset=utf-8', ...CORS, ...extra } });
 
@@ -10,7 +12,12 @@ export default {
     const { pathname } = new URL(req.url);
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
     if (pathname === '/submit' && req.method === 'POST') return submit(req, env);
-    if (pathname === '/stats' && req.method === 'GET') return json(await stats(env), 200, { 'cache-control': 'public, max-age=60' });
+    if (pathname === '/stats' && req.method === 'GET') {
+      const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+      const who = token ? await verifyIdToken(token, { keys: await googleKeys(), aud: env.GOOGLE_CLIENT_ID }) : null;
+      if (!isAdmin(who, env.ADMIN_EMAILS)) return json({ error: 'admins only' }, who ? 403 : 401, { 'cache-control': 'no-store' });
+      return json(await stats(env), 200, { 'cache-control': 'private, no-store' });
+    }
     return json({ error: 'not found' }, 404);
   }
 };

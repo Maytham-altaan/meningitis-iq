@@ -5,100 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>التهاب السحايا — تعلّم وافحص الأعراض</title>
 <meta name="description" content="دليل مبسّط باللهجة العراقية عن التهاب السحايا: الأعراض، علامات الخطر، الوقاية، وفحص سريع يحدد إذا تحتاج طوارئ أو طبيب. مُعدّ لوزارة الصحة العراقية.">
-<style>
-:root{
-  --page:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--line:#e1e0d9;--axis:#c3c2b7;
-  --accent:#2a78d6;--bar:#2a78d6;
-  --red:#d03b3b;--orange:#ec835a;--green:#0ca30c;
-  --red-bg:#fbeceb;--orange-bg:#fdf1eb;--green-bg:#ebf6eb;
-  color-scheme:light dark;
-}
-@media (prefers-color-scheme:dark){:root{
-  --page:#0d0d0d;--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--line:#2c2c2a;--axis:#383835;
-  --accent:#3987e5;--bar:#3987e5;
-  --red-bg:#2e1716;--orange-bg:#2e1f18;--green-bg:#132613;
-}}
-*{box-sizing:border-box}
-[hidden]{display:none!important}
-body{margin:0;background:var(--page);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
-.wrap{max-width:720px;margin:0 auto;padding:1rem}
-header .org{margin:0;color:var(--ink2);font-size:.9rem}
-h1{margin:.1rem 0 0;font-size:1.8rem;line-height:1.3}
-header p.sub{margin:.2rem 0 1rem;color:var(--ink2)}
-.alarm{background:var(--red-bg);border-inline-start:5px solid var(--red);border-radius:10px;padding:.7rem .9rem;margin-bottom:1rem}
-.alarm a,.tel{color:var(--red);font-weight:700}
-.tabs{display:flex;gap:.4rem;position:sticky;top:0;background:var(--page);padding:.5rem 0;z-index:2}
-.tabs a{flex:1;white-space:nowrap;text-align:center;padding:.6rem .3rem;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
-.tabs a[aria-current]{background:var(--accent);border-color:var(--accent);color:#fff}
-section{padding-top:.5rem}
-details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.3rem 1rem;margin:.7rem 0}
-summary{font-weight:700;font-size:1.1rem;cursor:pointer;padding:.5rem 0}
-h3{margin:.8rem 0 .2rem;font-size:1rem}
-ul,ol{padding-inline-start:1.3rem;margin:.3rem 0 .7rem}
-li{margin:.2rem 0}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
-.two>div{border:1px solid var(--line);border-radius:10px;padding:.2rem .8rem}
-.note{color:var(--ink2);font-size:.92rem}
-.key{background:var(--orange-bg);border-radius:10px;padding:.6rem .8rem}
-.cta,button{display:block;width:100%;text-align:center;padding:.9rem;border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;margin:1rem 0}
-button.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
-fieldset{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:.8rem 0;padding:.6rem 1rem .9rem}
-legend{font-weight:700;padding:0 .3rem}
-select{width:100%;font:inherit;padding:.6rem;border-radius:10px;border:1px solid var(--axis);background:var(--page);color:var(--ink)}
-.checks label{display:flex;gap:.6rem;align-items:flex-start;padding:.45rem 0;border-bottom:1px solid var(--line);cursor:pointer}
-.checks label:last-child{border-bottom:0}
-.checks input{width:1.3rem;height:1.3rem;margin-top:.3rem;flex:none;accent-color:var(--accent)}
-.consent{display:flex;gap:.6rem;align-items:flex-start;font-size:.92rem;color:var(--ink2)}
-.consent input{width:1.2rem;height:1.2rem;margin-top:.3rem;flex:none}
-.result{scroll-margin-top:4.5rem;border-radius:14px;padding:1rem 1.1rem;border-inline-start:6px solid;outline:none}
-.result.red{background:var(--red-bg);border-color:var(--red)}
-.result.orange{background:var(--orange-bg);border-color:var(--orange)}
-.result.green{background:var(--green-bg);border-color:var(--green)}
-.result h2{margin:.2rem 0;font-size:1.5rem;line-height:1.35}
-.result .call{background:var(--red)}
-.disclaimer{background:var(--surface);border:1px dashed var(--axis);border-radius:10px;padding:.6rem .8rem;font-size:.92rem}
-.progress{display:flex;justify-content:space-between;align-items:center;min-height:2.2rem;color:var(--ink2);font-size:.9rem}
-.progress .back{width:auto;margin:0;padding:.3rem .8rem;background:transparent;color:var(--accent);border:1px solid var(--line)}
-.step h2{font-size:1.35rem;line-height:1.4;margin:.4rem 0}
-.step .checks{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:.2rem 1rem}
-.step button{margin:.7rem 0}
-.big{display:grid;gap:.5rem}
-.big.two-col{grid-template-columns:1fr 1fr}
-.big button{margin:0;background:var(--surface);color:var(--ink);border:2px solid var(--line);font-weight:600;padding:1rem}
-.big button[aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:#fff}
-button.small{display:inline-block;width:auto;margin:.4rem 0 0;padding:.35rem .9rem;font-size:.9rem;border-color:var(--red);color:var(--red)}
-.warn{color:var(--red);font-weight:600}
-.meter{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:.6rem}
-.meter span{text-align:center;padding:.35rem .2rem;border-radius:8px;background:var(--surface);color:var(--ink2);font-size:.85rem;opacity:.6}
-.meter span.on{opacity:1;color:#fff;font-weight:700}
-.meter span.on.red{background:var(--red)}.meter span.on.orange{background:var(--orange);color:#0b0b0b}.meter span.on.green{background:var(--green)}
-/* statistics */
-.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin:.8rem 0}
-.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem}
-.tile b{display:block;font-size:1.7rem;line-height:1.2}
-.tile span{color:var(--ink2);font-size:.9rem}
-.tile i{display:inline-block;width:.7rem;height:.7rem;border-radius:3px;margin-inline-end:.3rem}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.6rem 1rem;margin:.8rem 0}
-.card h3{margin:.3rem 0 .5rem}
-table.bars{width:100%;border-collapse:collapse;font-size:.92rem}
-table.bars th{text-align:start;font-weight:500;white-space:nowrap;padding:.25rem 0;padding-inline-end:.6rem;width:1%}
-table.bars td{padding:.25rem 0}
-table.bars td.num{width:1%;white-space:nowrap;padding-inline-start:.6rem;text-align:end;font-variant-numeric:tabular-nums}
-table.bars td.num small{color:var(--ink2)}
-table.bars tr:hover{background:var(--page)}
-.bar{display:block;height:12px;min-width:2px;background:var(--bar);border-start-end-radius:4px;border-end-end-radius:4px}
-.cols{display:flex;align-items:flex-end;gap:2px;height:140px;border-bottom:1px solid var(--axis);margin-top:.4rem}
-.cols div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
-.cols div:hover{background:var(--page)}
-.cols span{display:block;width:70%;min-height:1px;background:var(--bar);border-radius:4px 4px 0 0}
-.cols b{font-size:.7rem;font-weight:500;color:var(--ink2)}
-.axis{display:flex;gap:2px;font-size:.72rem;color:var(--ink2)}
-.axis span{flex:1;text-align:center}
-footer{margin:2rem 0 1rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.88rem;color:var(--ink2)}
-footer p{margin:.3rem 0}
-footer a{color:var(--accent)}
-@media (max-width:420px){.two{grid-template-columns:1fr}h1{font-size:1.5rem}}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
@@ -113,7 +20,6 @@ footer a{color:var(--accent)}
 <nav class="tabs" id="tabs">
   <a href="#learn">📘 تعلّم</a>
   <a href="#check">🩺 افحص نفسك</a>
-  <a href="#stats">📊 الأرقام</a>
 </nav>
 
 <main>
@@ -302,11 +208,6 @@ footer a{color:var(--accent)}
   <div id="result" class="result" tabindex="-1" hidden></div>
 </section>
 
-<!-- ===================== STATS ===================== -->
-<section id="s-stats" hidden>
-  <p class="note">هذه أرقام من أشخاص استخدموا الفحص بهذا الموقع، وهي <b>مو حالات مؤكدة مختبرياً</b>. تفيد بمتابعة وين يزيد الاشتباه.</p>
-  <div id="stats-body"></div>
-</section>
 </main>
 
 <footer>
@@ -324,8 +225,6 @@ const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://local
 const $ = s => document.querySelector(s);
 const nf = n => Number(n || 0).toLocaleString('ar-IQ');
 
-const AGE_LABEL = { '<3m': 'أقل من 3 أشهر', '3-11m': '3–11 شهر', '1-4': '1–4 سنوات', '5-14': '5–14 سنة', '15-59': '15–59 سنة', '60+': '60+ سنة' };
-const SYM_LABEL = { focal: 'ضعف بجهة من الجسم', breath: 'صعوبة بالتنفس', irritable: 'متضايق طول الوقت (رضيع)', fever: 'حرارة', headache: 'صداع قوي', neck: 'تيبّس الرقبة', vomit: 'تقيؤ', light: 'انزعاج من الضوء', drowsy: 'نعاس أو تشوّش', seizure: 'اختلاج', rash: 'طفح ما يختفي بالضغط', fontanelle: 'يافوخ منتفخ (رضيع)', floppy: 'رخاوة (رضيع)', feed: 'ما يرضع (رضيع)', cry: 'بكاء غير طبيعي (رضيع)' };
 const WHY = {
   rash: 'طفح جلدي ما يختفي بالضغط',
   drowsy: 'نعاس شديد أو تشوّش أو ما يستجيب',
@@ -360,11 +259,10 @@ function toTop() { const y = $('main').offsetTop - $('#tabs').offsetHeight - 8; 
 
 /* ---------- tabs (hash routing; section ids differ from the hash so the page does not jump) ---------- */
 function route() {
-  const t = ['learn', 'check', 'stats'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'learn';
+  const t = ['learn', 'check'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'learn';
   for (const s of document.querySelectorAll('main > section')) s.hidden = s.id !== 's-' + t;
   for (const a of document.querySelectorAll('#tabs a')) a.hash === '#' + t ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   toTop();
-  if (t === 'stats') loadStats();
 }
 addEventListener('hashchange', route);
 
@@ -473,59 +371,6 @@ async function flush() {
     }
   } catch { /* offline: keep the queue */ }
   flushing = false;
-}
-
-/* ---------- public statistics ---------- */
-let statsAt = 0;
-async function loadStats() {
-  if (Date.now() - statsAt < 60000) return;
-  const el = $('#stats-body');
-  if (!statsAt) el.innerHTML = '<p class="note">جاري التحميل…</p>';
-  try {
-    const res = await fetch(API + '/stats');
-    if (!res.ok) throw 0;
-    el.innerHTML = renderStats(await res.json());
-    statsAt = Date.now();
-  } catch { el.innerHTML = '<p class="note">تعذّر تحميل الأرقام. تأكد من الإنترنت وحاول مرة ثانية.</p>'; }
-}
-
-function bars(rows, extra) {   // rows: [label, n, ...]; one series, so one hue and no legend
-  const max = Math.max(1, ...rows.map(r => r[1]));
-  return `<table class="bars">${rows.map(r => `<tr title="${r[0]}: ${nf(r[1])}${extra ? ' · ' + extra(r) : ''}"><th>${r[0]}</th><td><span class="bar" style="width:${r[1] / max * 100}%"></span></td><td class="num">${nf(r[1])}${extra ? ` <small>${extra(r)}</small>` : ''}</td></tr>`).join('')}</table>`;
-}
-
-function renderStats(s) {
-  const tot = s.total || 0;
-  if (!tot) return '<p class="note">ماكو فحوصات بعد.</p>';
-  const pct = n => nf(Math.round((n || 0) / tot * 100)) + '٪';
-  const lv = s.level || {};
-  const tile = (k, n) => `<div class="tile"><span><i style="background:var(--${k})"></i>${LEVEL[k].name}</span><b>${nf(n)}</b><span>${pct(n)} من الفحوصات</span></div>`;
-
-  // last 14 days, Baghdad time (UTC+3, no daylight saving)
-  const days = [];
-  for (let i = 13; i >= 0; i--) days.push(new Date(Date.now() + 3 * 3600e3 - i * 864e5).toISOString().slice(0, 10));
-  const dmax = Math.max(1, ...days.map(d => (s.day || {})[d] || 0));
-  const dlabel = d => new Date(d + 'T12:00:00Z').toLocaleDateString('ar-IQ', { day: 'numeric', month: 'short', timeZone: 'UTC' });
-  const cols = days.map(d => { const n = (s.day || {})[d] || 0; return `<div title="${dlabel(d)}: ${nf(n)}"><b>${n ? nf(n) : ''}</b><span style="height:${n / dmax * 100}%"></span></div>`; }).join('');
-
-  const gov = GOVS.map(g => [g, ...((s.gov || {})[g] || [0, 0])]).filter(r => r[1]).sort((a, b) => b[1] - a[1]);
-  const sx = s.sex || {};
-  return `
-    <div class="tiles">
-      <div class="tile"><span>مجموع الفحوصات</span><b>${nf(tot)}</b><span>ذكور ${nf(sx.m)} · إناث ${nf(sx.f)}</span></div>
-      ${tile('red', lv.red)}${tile('orange', lv.orange)}${tile('green', lv.green)}
-    </div>
-    <div class="card"><h3>يطابقون تعريف «الحالة المشتبهة» لمنظمة الصحة العالمية: ${nf(s.who)} <small>(${pct(s.who)})</small></h3>
-      <p class="note">حرارة مع تيبّس الرقبة أو تغيّر بالوعي، أو رضيع عنده حرارة ويافوخ منتفخ. هذا تصنيف للإحصاء فقط، مو تشخيص.</p></div>
-    <div class="card"><h3>الفحوصات يومياً (آخر 14 يوم)</h3>
-      <div class="cols">${cols}</div>
-      <div class="axis"><span style="text-align:start">${dlabel(days[0])}</span><span style="text-align:end">${dlabel(days[13])}</span></div>
-    </div>
-    <div class="card"><h3>حسب المحافظة</h3>${bars(gov, r => `عالي ${nf(r[2])}`)}</div>
-    <div class="card"><h3>حسب العمر</h3>${bars(AGES.map(a => [AGE_LABEL[a], (s.age || {})[a] || 0]))}</div>
-    <div class="card"><h3>الأعراض المختارة</h3>${bars(SYMPTOMS.map(k => [SYM_LABEL[k], (s.sym || {})[k] || 0]).sort((a, b) => b[1] - a[1]), r => pct(r[1]))}</div>
-    <p class="note">خالطوا مريض سحايا: ${nf(s.contact)} · آخر تحديث: ${new Date(s.updated).toLocaleString('ar-IQ', { timeZone: 'Asia/Baghdad', dateStyle: 'medium', timeStyle: 'short' })} (تتحدث كل بضع دقائق).<br>
-    البيانات المجمّعة مفتوحة للباحثين: <a href="${API}/stats">stats.json</a></p>`;
 }
 
 route();
