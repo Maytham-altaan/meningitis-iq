@@ -49,6 +49,30 @@
       </div>
     </div>
 
+    <div class="step" data-step="sex" hidden>
+      <h2>جنس المريض</h2>
+      <div class="big" data-name="sex">
+        <button type="button" value="m"><span class="em">👨</span>ذكر</button>
+        <button type="button" value="f"><span class="em">👩</span>أنثى</button>
+      </div>
+    </div>
+
+    <div class="step" data-step="gov" hidden>
+      <h2>وين يسكن المريض؟</h2>
+      <p class="note">حتى وزارة الصحة تعرف وين يزيد الاشتباه. ما نطلب اسم أو رقم تلفون.</p>
+      <fieldset><legend>المحافظة</legend><select id="gov"><option value="">اختار المحافظة</option></select></fieldset>
+      <p class="warn" id="gov-msg" hidden>اختار المحافظة حتى تكمل.</p>
+      <button type="button" id="gov-next">التالي</button>
+    </div>
+
+    <div class="step" data-step="chronic" hidden>
+      <h2>عنده مرض مزمن بالتنفس، مثل الربو أو COPD (انسداد الرئة المزمن)؟</h2>
+      <div class="big" data-name="chronic">
+        <button type="button" value="yes"><span class="em">🫁</span>نعم</button>
+        <button type="button" value="no"><span class="em">❌</span>لا</button>
+      </div>
+    </div>
+
     <div class="step" data-step="has" hidden>
       <h2>عند المريض أعراض هسه؟</h2>
       <div class="big rows" data-name="has">
@@ -65,7 +89,7 @@
         <label><input type="checkbox" value="drowsy">نعاس شديد، تشوّش، أو صعب تگعّده وما يستجيب</label>
         <label><input type="checkbox" value="seizure">اختلاج (تشنّج): حركات لا إرادية بالجسم، وأثناءها يكون فاقد الوعي أو ما يرد عليك لو ناديته (مو الرجفة أو البرداية اللي تصير ويا السخونة)</label>
         <label><input type="checkbox" value="focal">ضعف بجهة من الجسم، اعوجاج بالوجه، أو صعوبة بالكلام</label>
-        <label><input type="checkbox" value="breath">صعوبة تنفس جديدة وشديدة: تنفس سريع جداً، أنين، أو يوقف تنفسه (مو انسداد الأنف من الزكام، ومو ضيق النفس المعتاد عند مريض الربو أو أمراض الرئة المزمنة)</label>
+        <label><input type="checkbox" value="breath">صعوبة تنفس جديدة وشديدة: تنفس سريع جداً، أنين، أو يوقف تنفسه (مو انسداد الأنف من الزكام، ومو ضيق النفس المعتاد عند مريض الربو أو أمراض الرئة المزمنة)<span class="note" id="chronic-note" hidden><br>عنده مرض بالتنفس، فبعض أعراض التنفس ممكن تكون من مرضه. لكن إذا تنفسه صار أسوأ فجأة أو مختلف عن المعتاد، علّم عليها.</span></label>
         <label class="inf"><input type="checkbox" value="fontanelle">اليافوخ منتفخ (المنطقة الرخوة بالراس)</label>
         <label class="inf"><input type="checkbox" value="floppy">رخو وخامل، جسمه مرتخي</label>
         <label class="inf"><input type="checkbox" value="cry">بكاء غير طبيعي: حاد، أو ضعيف، أو مستمر ما يسكت</label>
@@ -132,17 +156,6 @@
       </div>
       <p class="warn" id="cx-msg" hidden>اختار شلون صارت المخالطة.</p>
       <button type="button" id="cx-next">التالي</button>
-    </div>
-
-    <div class="step" data-step="place" hidden>
-      <h2>آخر خطوة</h2>
-      <p class="note">حتى وزارة الصحة تعرف وين يزيد الاشتباه. ما نطلب اسم أو رقم تلفون.</p>
-      <fieldset><legend>المحافظة</legend><select id="gov"><option value="">اختار المحافظة</option></select></fieldset>
-      <fieldset><legend>جنس المريض</legend>
-        <div class="big" data-name="sex"><button type="button" value="m"><span class="em">👨</span>ذكر</button><button type="button" value="f"><span class="em">👩</span>أنثى</button></div>
-      </fieldset>
-      <p class="warn" id="place-msg" hidden>اختار المحافظة والجنس حتى تطلع النتيجة.</p>
-      <button type="button" id="finish">شوف النتيجة</button>
     </div>
   </div>
 
@@ -414,8 +427,8 @@ function route() {
 }
 addEventListener('hashchange', route);
 
-/* ---------- step-by-step check: age -> danger signs -> symptoms -> contact -> governorate/sex -> result ---------- */
-const STEPS = ['age', 'has', 'danger', 'symptoms', 'contact', 'when', 'contactx', 'place'];
+/* ---------- step-by-step check: age -> sex -> governorate -> chronic lung disease -> danger signs -> symptoms -> contact -> result ---------- */
+const STEPS = ['age', 'sex', 'gov', 'chronic', 'has', 'danger', 'symptoms', 'contact', 'when', 'contactx'];
 let st = {}, hist = [], cur = null;
 $('#gov').insertAdjacentHTML('beforeend', GOVS.map(g => `<option>${g}</option>`).join(''));
 
@@ -427,7 +440,6 @@ function go(step, back = false) {
   $('#pfill').style.width = (STEPS.indexOf(step) + 1) / STEPS.length * 100 + '%';
   $('#wizard').classList.toggle('back', back);
   $('#back').hidden = !hist.length;
-  $('#skip').hidden = step === 'place';
   $('#none-symptoms').hidden = st.has === 'yes';   // already said there are symptoms; kept for the no-symptom + contact path
   if (hist.length || back) glideTo($('#danger-banner').hidden ? $('#wizard') : $('#danger-banner'));
 }
@@ -448,8 +460,10 @@ for (const g of document.querySelectorAll('.big')) g.addEventListener('click', e
     for (const l of document.querySelectorAll('.inf')) { l.hidden = !inf; if (!inf) l.querySelector('input').checked = false; }
     $('#fever-label').textContent = inf ? 'حرارة، أو جسمه بارد بشكل غير طبيعي' : 'حرارة (سخونة)';
     dangerShown();
-    go('has');
+    go('sex');
   }
+  if (g.dataset.name === 'sex') go('gov');
+  if (g.dataset.name === 'chronic') { $('#chronic-note').hidden = b.value !== 'yes'; go('has'); }
   if (g.dataset.name === 'has') {
     if (b.value === 'no') {   // no symptoms: straight to contact (prophylaxis) and vaccine questions
       for (const c of document.querySelectorAll('[data-step=danger] input, [data-step=symptoms] input')) c.checked = false;
@@ -461,9 +475,10 @@ for (const g of document.querySelectorAll('.big')) g.addEventListener('click', e
     if (st.has === 'no' && b.value !== 'yes') return finishShort();   // no symptoms, no / unknown contact: answer now
     // only "other" twice, then no / don't know: same as the no-symptom path, no vaccine or antibiotic questions
     if (st.has === 'yes' && shortAfterOther(picked('danger'), picked('symptoms'), b.value)) return finishShort(['other']);
-    go(b.value === 'yes' ? (st.has === 'no' ? 'danger' : 'when') : 'place');
+    if (b.value !== 'yes') return finish();
+    go(st.has === 'no' ? 'danger' : 'when');
   }
-  if (g.dataset.name === 'when') go(b.value === 'old' ? 'place' : 'contactx');
+  if (g.dataset.name === 'when') { if (b.value === 'old') return finish(); go('contactx'); }
   if (g.dataset.name === 'pathogen') {
     $('#home-child').hidden = b.value !== 'hib';
     if (b.value !== 'hib') $('#home-child input').checked = false;
@@ -479,26 +494,33 @@ for (const s of document.querySelectorAll('.step')) {
   });
 }
 document.querySelector('[data-step=danger]').addEventListener('change', dangerShown);
-$('#skip').onclick = () => { if (cur !== 'place') go('place'); };   // a danger sign was ticked: no need to finish the questions
+$('#skip').onclick = () => finish();   // a danger sign was ticked: no need to finish the questions
 
 $('#cx-next').onclick = () => {
   const ok = picked('contactx').length > 0;
   $('#cx-msg').hidden = ok;
   if (!ok) return;
   st.pathogen ||= 'unknown';
-  go('place');
+  finish();
 };
 
 const newId = () => crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
-function submitAndShow(a) {
-  showResult(triage(a), a);
+function submitAndShow(a, short = false) {
+  showResult(triage(a), a, short);
   if ($('#consent').checked) { queue(a); flush(); }
 }
 
-$('#finish').onclick = () => {
-  const gov = $('#gov').value;
-  $('#place-msg').hidden = !!(gov && st.sex);
-  if (!gov || !st.sex) return;
+$('#gov-next').onclick = () => {
+  const g = $('#gov').value;
+  $('#gov-msg').hidden = !!g;
+  if (!g) return;
+  st.gov = g;
+  go('chronic');
+};
+
+// governorate and sex were asked at the start; the chronic-lung answer only adds a note, it never changes the result
+function finish() {
+  const gov = st.gov;
   const recent = st.contact === 'yes' && st.when !== 'old';
   submitAndShow({
     id: newId(), gov, age: st.age, sex: st.sex, contact: st.contact || 'na',
@@ -507,11 +529,11 @@ $('#finish').onclick = () => {
     ...(recent ? { pathogen: st.pathogen || 'unknown', ctype: picked('contactx') } : {}),
     risk: []
   });
-};
+}
 
-// no symptoms and no / unknown contact: nothing more to ask (governorate and sex are left blank)
+// no symptoms and no / unknown contact: nothing more to ask
 function finishShort(sym = []) {
-  submitAndShow({ id: newId(), gov: '', age: st.age, sex: '', contact: st.contact, sym, risk: [] });
+  submitAndShow({ id: newId(), gov: st.gov, age: st.age, sex: st.sex, contact: st.contact, sym, risk: [] }, true);
 }
 
 // risk gauge: three arcs (low / medium / high) and a needle that swings to the level
@@ -546,11 +568,11 @@ function advice(r, a) {
     '';
 }
 
-function showResult(r, a) {
+function showResult(r, a, short = false) {
   const contactOnly = r.level === 'orange' && r.why.length === 1 && r.why[0] === 'contact';
   // no symptoms: not in contact -> no problem; don't know -> watch for the main symptoms
   // the short ending after "other" twice (governorate and sex left blank) is the same as the no-symptom ending
-  const shortOther = r.level === 'green' && a.sym.length === 1 && a.sym[0] === 'other' && a.gov === '' && a.sex === '' && ['no', 'unsure'].includes(a.contact);
+  const shortOther = r.level === 'green' && short && a.sym.length === 1 && a.sym[0] === 'other';
   const noSym = r.level === 'green' && (!a.sym.length || shortOther);
   const onlyOther = r.level === 'green' && a.sym.length === 1 && a.sym[0] === 'other' && !shortOther;
   const key = contactOnly ? 'contact' : noSym ? ({ unsure: 'watch', yes: 'late' }[a.contact] || 'well') : null;
@@ -582,6 +604,7 @@ function restart() {
   for (const c of document.querySelectorAll('.step input[type=checkbox]:not(#consent)')) c.checked = false;   // keep the person's consent choice
   for (const b of document.querySelectorAll('.big button')) b.removeAttribute('aria-pressed');
   $('#gov').value = '';
+  $('#chronic-note').hidden = true;
   $('#home-child').hidden = true;
   $('#result').hidden = true;
   $('#wizard').hidden = false;
@@ -635,3 +658,4 @@ flush();
 </script>
 </body>
 </html>
+
