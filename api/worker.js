@@ -1,7 +1,6 @@
 // API for the meningitis check: POST /submit stores one anonymous answer (public, no login);
-// GET /stats returns the totals to admins only (Google sign-in, emails listed in the ADMIN_EMAILS secret).
+// GET /stats returns the totals only with the secret admin key (the ADMIN_KEY secret, carried in the hidden admin link).
 import { triage, whoSuspect, isInfant, SYMPTOMS, INFANT_SIGNS, AGES, SEXES, CONTACT, GOVS } from '../triage.js';
-import { verifyIdToken, googleKeys, isAdmin } from './auth.js';
 
 const CORS = { 'access-control-allow-origin': '*', 'access-control-allow-methods': 'GET, POST, OPTIONS', 'access-control-allow-headers': 'content-type, authorization' };
 const json = (body, status = 200, extra = {}) =>
@@ -13,14 +12,19 @@ export default {
     if (req.method === 'OPTIONS') return new Response(null, { headers: CORS });
     if (pathname === '/submit' && req.method === 'POST') return submit(req, env);
     if (pathname === '/stats' && req.method === 'GET') {
-      const token = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
-      const who = token ? await verifyIdToken(token, { keys: await googleKeys(), aud: env.GOOGLE_CLIENT_ID }) : null;
-      if (!isAdmin(who, env.ADMIN_EMAILS)) return json({ error: 'admins only' }, who ? 403 : 401, { 'cache-control': 'no-store' });
+      const given = (req.headers.get('authorization') || '').replace(/^Bearer\s+/i, '');
+      if (!keyOk(given, env.ADMIN_KEY)) return json({ error: 'admins only' }, 401, { 'cache-control': 'no-store' });
       return json(await stats(env), 200, { 'cache-control': 'private, no-store' });
     }
     return json({ error: 'not found' }, 404);
   }
 };
+
+// constant-time compare; an unset ADMIN_KEY locks the numbers for everyone
+function keyOk(given, real) {
+  const a = new TextEncoder().encode(given), b = new TextEncoder().encode(real || '');
+  return b.byteLength >= 32 && a.byteLength === b.byteLength && crypto.subtle.timingSafeEqual(a, b);
+}
 
 async function submit(req, env) {
   // ponytail: per-IP limit stops floods, not a patient spammer; add Turnstile if the numbers start looking gamed

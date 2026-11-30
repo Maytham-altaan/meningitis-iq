@@ -2,10 +2,7 @@ name = "meningitis-iq-api"
 main = "worker.js"
 compatibility_date = "2026-11-01"
 
-# Admin access to /stats. GOOGLE_CLIENT_ID is public (it is in admin.html too).
-# The admin email list is a secret so it is not published: npx wrangler secret put ADMIN_EMAILS
-[vars]
-GOOGLE_CLIENT_ID = ""
+# The numbers need the ADMIN_KEY secret (never in this repo): npx wrangler secret put ADMIN_KEY
 
 [[d1_databases]]
 binding = "DB"

@@ -12,18 +12,14 @@
 <header>
   <p class="org">مُعدّ لوزارة الصحة العراقية</p>
   <h1>لوحة الأرقام</h1>
-  <p class="sub">للمسؤولين فقط. الموقع العام ما يعرض هذه الأرقام.</p>
+  <p class="sub">للمسؤولين فقط، من الرابط الخاص. الموقع العام ما يعرض هذه الأرقام.</p>
 </header>
 
-<div id="gate" class="card">
-  <p>سجّل دخول بحساب Google المسموح له حتى تشوف الأرقام.</p>
-  <div id="gbtn"></div>
-  <p class="warn" id="msg" hidden></p>
-</div>
+<div id="gate" class="card" hidden><p class="warn" id="msg"></p></div>
 
 <div id="panel" hidden>
   <p class="note">هذه أرقام من أشخاص استخدموا الفحص بالموقع، وهي <b>مو حالات مؤكدة مختبرياً</b>.</p>
-  <div class="progress"><span id="who"></span><span><button type="button" class="ghost small-btn" id="refresh">تحديث</button> <button type="button" class="ghost small-btn" id="out">خروج</button></span></div>
+  <div class="progress"><span></span><button type="button" class="ghost small-btn" id="refresh">تحديث</button></div>
   <div id="stats-body"></div>
 </div>
 
@@ -32,50 +28,32 @@
 
 <script src="triage.js"></script>
 <script>
-const CLIENT_ID = '';   // Google OAuth web client id (public by design); the API checks the same id
 const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://meningitis-iq-api.maytham-m-aljubori.workers.dev';
 const $ = s => document.querySelector(s);
 const nf = n => Number(n || 0).toLocaleString('ar-IQ');
-const LEVEL = { red: { name: '🔴 احتمال عالي' }, orange: { name: '🟠 احتمال متوسط' }, green: { name: '🟢 احتمال قليل' } };
+const LEVEL = { red: { name: 'احتمال عالي' }, orange: { name: 'احتمال متوسط' }, green: { name: 'احتمال قليل' } };
 
-/* ---------- Google sign-in: the ID token lives only in this tab (sessionStorage) and expires after an hour ---------- */
-const TK = 'mq-admin-token';
-const claims = t => { try { return JSON.parse(decodeURIComponent(escape(atob(t.split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))))); } catch { return null; } };
-const token = () => { const t = sessionStorage.getItem(TK), c = t && claims(t); return c && c.exp * 1000 > Date.now() + 30000 ? t : null; };
+/* ---------- the key travels in the link's #fragment, which browsers never send to the web server ---------- */
+const KEY = new URLSearchParams(location.hash.slice(1)).get('k') || '';
 
-function gate(msg) {
-  sessionStorage.removeItem(TK);
-  $('#panel').hidden = true;
-  $('#gate').hidden = false;
-  $('#msg').hidden = !msg;
-  $('#msg').textContent = msg || '';
-}
+function gate(msg) { $('#panel').hidden = true; $('#gate').hidden = false; $('#msg').textContent = msg; }
 
 async function loadStats() {
-  const t = token();
-  if (!t) return gate();
+  if (!KEY) return gate('افتح الصفحة من الرابط الخاص بالمسؤول.');
   $('#gate').hidden = true;
   $('#panel').hidden = false;
-  $('#who').textContent = 'داخل باسم: ' + claims(t).email;
   const el = $('#stats-body');
   el.innerHTML = '<p class="note">جاري التحميل…</p>';
   try {
-    const res = await fetch(API + '/stats', { headers: { authorization: 'Bearer ' + t } });
-    if (res.status === 401 || res.status === 403) return gate(res.status === 403 ? 'هذا الحساب ما عنده صلاحية.' : 'انتهت الجلسة. سجّل دخول مرة ثانية.');
+    const res = await fetch(API + '/stats', { headers: { authorization: 'Bearer ' + KEY } });
+    if (res.status === 401) return gate('الرابط غير صحيح.');
     if (!res.ok) throw 0;
     el.innerHTML = renderStats(await res.json());
   } catch { el.innerHTML = '<p class="note">تعذّر تحميل الأرقام. تأكد من الإنترنت وحاول مرة ثانية.</p>'; }
 }
 
-function startGoogle() {
-  if (!CLIENT_ID) return gate('تسجيل الدخول بـ Google مو مفعّل بعد.');
-  google.accounts.id.initialize({ client_id: CLIENT_ID, auto_select: true, callback: r => { sessionStorage.setItem(TK, r.credential); loadStats(); } });
-  google.accounts.id.renderButton($('#gbtn'), { theme: 'outline', size: 'large', text: 'signin_with', locale: 'ar' });
-  if (!token()) google.accounts.id.prompt();
-}
-
 $('#refresh').onclick = loadStats;
-$('#out').onclick = () => { window.google?.accounts.id.disableAutoSelect(); gate(); };
+addEventListener('hashchange', () => location.reload());
 
 const AGE_LABEL = { '<3m': 'أقل من 3 أشهر', '3-11m': '3–11 شهر', '1-4': '1–4 سنوات', '5-14': '5–14 سنة', '15-59': '15–59 سنة', '60+': '60+ سنة' };
 const SYM_LABEL = { focal: 'ضعف بجهة من الجسم', breath: 'صعوبة بالتنفس', irritable: 'متضايق طول الوقت (رضيع)', fever: 'حرارة', headache: 'صداع قوي', neck: 'تيبّس الرقبة', vomit: 'تقيؤ', light: 'انزعاج من الضوء', drowsy: 'نعاس أو تشوّش', seizure: 'اختلاج', rash: 'طفح ما يختفي بالضغط', fontanelle: 'يافوخ منتفخ (رضيع)', floppy: 'رخاوة (رضيع)', feed: 'ما يرضع (رضيع)', cry: 'بكاء غير طبيعي (رضيع)' };
@@ -121,6 +99,5 @@ function renderStats(s) {
 
 loadStats();
 </script>
-<script src="https://accounts.google.com/gsi/client" async onload="startGoogle()"></script>
 </body>
 </html>

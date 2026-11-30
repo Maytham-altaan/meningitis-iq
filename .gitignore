@@ -1,2 +1,4 @@
 api/.wrangler/
 .DS_Store
+api/.dev.vars
+ADMIN-LINK.txt

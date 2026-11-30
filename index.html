@@ -18,13 +18,94 @@
 <div class="alarm" role="note">🚑 <b>طفح ما يختفي بالضغط، نعاس شديد أو تشوّش، أو اختلاج؟</b> روح للطوارئ فوراً أو اتصل بالإسعاف <a href="tel:122">122</a></div>
 
 <nav class="tabs" id="tabs">
-  <a href="#learn">📘 تعلّم</a>
   <a href="#check">🩺 افحص نفسك</a>
+  <a href="#learn">📘 تعلّم عن المرض</a>
 </nav>
 
 <main>
+<!-- ===================== CHECK ===================== -->
+<section id="s-check">
+  <p class="disclaimer">⚠️ هذه <b>أداة مساعدة</b> للتوعية، <b>مو أداة تشخيص</b>. تساعدك تعرف وين تروح، والتشخيص يحدده الطبيب بالفحص والتحاليل.</p>
+
+  <div id="danger-banner" class="alarm" hidden>🚑 <b>هذه علامة خطر.</b> روح للطوارئ هسه أو اتصل بالإسعاف <a href="tel:122">122</a>.
+    <button type="button" class="ghost small" id="skip">شوف النتيجة هسه</button></div>
+
+  <div id="wizard">
+    <div class="progress"><button type="button" class="back" id="back" hidden>→ رجوع</button><span id="stepno"></span></div>
+
+    <div class="step" data-step="age">
+      <h2>كم عمر المريض؟</h2>
+      <div class="big" data-name="age">
+        <button type="button" value="<3m">أقل من 3 أشهر</button>
+        <button type="button" value="3-11m">3 – 11 شهر</button>
+        <button type="button" value="1-4">1 – 4 سنوات</button>
+        <button type="button" value="5-14">5 – 14 سنة</button>
+        <button type="button" value="15-59">15 – 59 سنة</button>
+        <button type="button" value="60+">60 سنة وأكثر</button>
+      </div>
+    </div>
+
+    <div class="step" data-step="danger" hidden>
+      <h2>عنده أي علامة خطر من هذه؟</h2>
+      <p class="note">اختار كل اللي موجود.</p>
+      <div class="checks">
+        <label><input type="checkbox" value="rash">طفح جلدي (نقط حمر أو بنفسجية) ما يختفي عند الضغط بالكلاص</label>
+        <label><input type="checkbox" value="drowsy">نعاس شديد، تشوّش، أو صعب تگعّده وما يستجيب</label>
+        <label><input type="checkbox" value="seizure">اختلاج (تشنّج أو رجفة بالجسم)</label>
+        <label><input type="checkbox" value="focal">ضعف بجهة من الجسم، اعوجاج بالوجه، أو صعوبة بالكلام</label>
+        <label><input type="checkbox" value="breath">صعوبة بالتنفس، تنفس سريع جداً، أو يوقف تنفسه</label>
+        <label class="inf"><input type="checkbox" value="fontanelle">اليافوخ منتفخ (المنطقة الرخوة بالراس)</label>
+        <label class="inf"><input type="checkbox" value="floppy">رخو وخامل، جسمه مرتخي</label>
+        <label class="inf"><input type="checkbox" value="cry">بكاء غير طبيعي: حاد، أو ضعيف، أو مستمر ما يسكت</label>
+      </div>
+      <button type="button" class="next">التالي</button>
+      <button type="button" class="ghost none">ماكو ولا وحدة</button>
+    </div>
+
+    <div class="step" data-step="symptoms" hidden>
+      <h2>عنده أي عرض من هذه؟</h2>
+      <p class="note">اختار كل اللي موجود.</p>
+      <div class="checks">
+        <label><input type="checkbox" value="fever"><span id="fever-label">حرارة (سخونة)</span></label>
+        <label><input type="checkbox" value="headache">صداع قوي</label>
+        <label><input type="checkbox" value="neck">تيبّس أو ألم بالرقبة: ما يكدر ينزّل حنكه لصدره</label>
+        <label><input type="checkbox" value="light">يتضايق من الضوء</label>
+        <label><input type="checkbox" value="vomit">تقيؤ (ترجيع)</label>
+        <label class="inf"><input type="checkbox" value="feed">ما يرضع أو يرفض الأكل</label>
+        <label class="inf"><input type="checkbox" value="irritable">متضايق ويبچي طول الوقت</label>
+      </div>
+      <button type="button" class="next">التالي</button>
+      <button type="button" class="ghost none">ماكو ولا واحد</button>
+    </div>
+
+    <div class="step" data-step="contact" hidden>
+      <h2>خالط شخص مشخّص بالتهاب السحايا خلال آخر أسبوعين؟</h2>
+      <p class="note">بالبيت، المدرسة، الروضة، أو الشغل.</p>
+      <div class="big" data-name="contact">
+        <button type="button" value="yes">نعم</button>
+        <button type="button" value="no">لا</button>
+        <button type="button" value="unsure">ما أعرف</button>
+      </div>
+    </div>
+
+    <div class="step" data-step="place" hidden>
+      <h2>آخر خطوة</h2>
+      <p class="note">حتى وزارة الصحة تعرف وين يزيد الاشتباه. ما نطلب اسم أو رقم تلفون.</p>
+      <fieldset><legend>المحافظة</legend><select id="gov"><option value="">اختار المحافظة</option></select></fieldset>
+      <fieldset><legend>جنس المريض</legend>
+        <div class="big two-col" data-name="sex"><button type="button" value="m">ذكر</button><button type="button" value="f">أنثى</button></div>
+      </fieldset>
+      <label class="consent"><input type="checkbox" id="consent" checked>أوافق على إرسال إجاباتي بدون اسم أو رقم تلفون، حتى تُستخدم بالإحصائيات العامة لوزارة الصحة.</label>
+      <p class="warn" id="place-msg" hidden>اختار المحافظة والجنس حتى تطلع النتيجة.</p>
+      <button type="button" id="finish">شوف النتيجة</button>
+    </div>
+  </div>
+
+  <div id="result" class="result" tabindex="-1" hidden></div>
+</section>
+
 <!-- ===================== LEARN ===================== -->
-<section id="s-learn">
+<section id="s-learn" hidden>
   <details open>
     <summary>شنو هو التهاب السحايا؟</summary>
     <p>التهاب بالأغشية اللي تغلّف الدماغ والنخاع الشوكي. <b>أغلب الحالات فيروسية</b> وتطيب خلال أسبوع لأسبوعين بالراحة. بس <b>النوع البكتيري خطير</b> وممكن يسوء خلال ساعات، ويحتاج علاج بالمستشفى بسرعة.</p>
@@ -127,87 +208,6 @@
   <a class="cta" href="#check">افحص الأعراض هسه ←</a>
 </section>
 
-<!-- ===================== CHECK ===================== -->
-<section id="s-check" hidden>
-  <p class="disclaimer">⚠️ هذه <b>أداة مساعدة</b> للتوعية، <b>مو أداة تشخيص</b>. تساعدك تعرف وين تروح، والتشخيص يحدده الطبيب بالفحص والتحاليل.</p>
-
-  <div id="danger-banner" class="alarm" hidden>🚑 <b>هذه علامة خطر.</b> روح للطوارئ هسه أو اتصل بالإسعاف <a href="tel:122">122</a>.
-    <button type="button" class="ghost small" id="skip">شوف النتيجة هسه</button></div>
-
-  <div id="wizard">
-    <div class="progress"><button type="button" class="back" id="back" hidden>→ رجوع</button><span id="stepno"></span></div>
-
-    <div class="step" data-step="age">
-      <h2>كم عمر المريض؟</h2>
-      <div class="big" data-name="age">
-        <button type="button" value="<3m">أقل من 3 أشهر</button>
-        <button type="button" value="3-11m">3 – 11 شهر</button>
-        <button type="button" value="1-4">1 – 4 سنوات</button>
-        <button type="button" value="5-14">5 – 14 سنة</button>
-        <button type="button" value="15-59">15 – 59 سنة</button>
-        <button type="button" value="60+">60 سنة وأكثر</button>
-      </div>
-    </div>
-
-    <div class="step" data-step="danger" hidden>
-      <h2>عنده أي علامة خطر من هذه؟</h2>
-      <p class="note">اختار كل اللي موجود.</p>
-      <div class="checks">
-        <label><input type="checkbox" value="rash">طفح جلدي (نقط حمر أو بنفسجية) ما يختفي عند الضغط بالكلاص</label>
-        <label><input type="checkbox" value="drowsy">نعاس شديد، تشوّش، أو صعب تگعّده وما يستجيب</label>
-        <label><input type="checkbox" value="seizure">اختلاج (تشنّج أو رجفة بالجسم)</label>
-        <label><input type="checkbox" value="focal">ضعف بجهة من الجسم، اعوجاج بالوجه، أو صعوبة بالكلام</label>
-        <label><input type="checkbox" value="breath">صعوبة بالتنفس، تنفس سريع جداً، أو يوقف تنفسه</label>
-        <label class="inf"><input type="checkbox" value="fontanelle">اليافوخ منتفخ (المنطقة الرخوة بالراس)</label>
-        <label class="inf"><input type="checkbox" value="floppy">رخو وخامل، جسمه مرتخي</label>
-        <label class="inf"><input type="checkbox" value="cry">بكاء غير طبيعي: حاد، أو ضعيف، أو مستمر ما يسكت</label>
-      </div>
-      <button type="button" class="next">التالي</button>
-      <button type="button" class="ghost none">ماكو ولا وحدة</button>
-    </div>
-
-    <div class="step" data-step="symptoms" hidden>
-      <h2>عنده أي عرض من هذه؟</h2>
-      <p class="note">اختار كل اللي موجود.</p>
-      <div class="checks">
-        <label><input type="checkbox" value="fever"><span id="fever-label">حرارة (سخونة)</span></label>
-        <label><input type="checkbox" value="headache">صداع قوي</label>
-        <label><input type="checkbox" value="neck">تيبّس أو ألم بالرقبة: ما يكدر ينزّل حنكه لصدره</label>
-        <label><input type="checkbox" value="light">يتضايق من الضوء</label>
-        <label><input type="checkbox" value="vomit">تقيؤ (ترجيع)</label>
-        <label class="inf"><input type="checkbox" value="feed">ما يرضع أو يرفض الأكل</label>
-        <label class="inf"><input type="checkbox" value="irritable">متضايق ويبچي طول الوقت</label>
-      </div>
-      <button type="button" class="next">التالي</button>
-      <button type="button" class="ghost none">ماكو ولا واحد</button>
-    </div>
-
-    <div class="step" data-step="contact" hidden>
-      <h2>خالط شخص مشخّص بالتهاب السحايا خلال آخر أسبوعين؟</h2>
-      <p class="note">بالبيت، المدرسة، الروضة، أو الشغل.</p>
-      <div class="big" data-name="contact">
-        <button type="button" value="yes">نعم</button>
-        <button type="button" value="no">لا</button>
-        <button type="button" value="unsure">ما أعرف</button>
-      </div>
-    </div>
-
-    <div class="step" data-step="place" hidden>
-      <h2>آخر خطوة</h2>
-      <p class="note">حتى وزارة الصحة تعرف وين يزيد الاشتباه. ما نطلب اسم أو رقم تلفون.</p>
-      <fieldset><legend>المحافظة</legend><select id="gov"><option value="">اختار المحافظة</option></select></fieldset>
-      <fieldset><legend>جنس المريض</legend>
-        <div class="big two-col" data-name="sex"><button type="button" value="m">ذكر</button><button type="button" value="f">أنثى</button></div>
-      </fieldset>
-      <label class="consent"><input type="checkbox" id="consent" checked>أوافق على إرسال إجاباتي بدون اسم أو رقم تلفون، حتى تُستخدم بالإحصائيات العامة لوزارة الصحة.</label>
-      <p class="warn" id="place-msg" hidden>اختار المحافظة والجنس حتى تطلع النتيجة.</p>
-      <button type="button" id="finish">شوف النتيجة</button>
-    </div>
-  </div>
-
-  <div id="result" class="result" tabindex="-1" hidden></div>
-</section>
-
 </main>
 
 <footer>
@@ -259,7 +259,7 @@ function toTop() { const y = $('main').offsetTop - $('#tabs').offsetHeight - 8; 
 
 /* ---------- tabs (hash routing; section ids differ from the hash so the page does not jump) ---------- */
 function route() {
-  const t = ['learn', 'check'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'learn';
+  const t = location.hash === '#learn' ? 'learn' : 'check';   // the site opens on the questions
   for (const s of document.querySelectorAll('main > section')) s.hidden = s.id !== 's-' + t;
   for (const a of document.querySelectorAll('#tabs a')) a.hash === '#' + t ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
   toTop();
