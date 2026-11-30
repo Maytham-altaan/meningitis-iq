@@ -61,7 +61,7 @@ $('#refresh').onclick = loadStats;
 addEventListener('hashchange', () => location.reload());
 
 const AGE_LABEL = { '<3m': 'أقل من 3 أشهر', '3-11m': '3–11 شهر', '1-4': '1–4 سنوات', '5-14': '5–14 سنة', '15-59': '15–59 سنة', '60+': '60+ سنة' };
-const SYM_LABEL = { focal: 'ضعف بجهة من الجسم', breath: 'صعوبة بالتنفس', irritable: 'متضايق طول الوقت (رضيع)', fever: 'حرارة', headache: 'صداع قوي', neck: 'تيبّس الرقبة', vomit: 'تقيؤ', light: 'انزعاج من الضوء', drowsy: 'نعاس أو تشوّش', seizure: 'اختلاج', rash: 'طفح ما يختفي بالضغط', fontanelle: 'يافوخ منتفخ (رضيع)', floppy: 'رخاوة (رضيع)', feed: 'ما يرضع (رضيع)', cry: 'بكاء غير طبيعي (رضيع)' };
+const SYM_LABEL = { focal: 'ضعف بجهة من الجسم', breath: 'صعوبة بالتنفس', irritable: 'متضايق طول الوقت (رضيع)', fever: 'حرارة', headache: 'صداع قوي', neck: 'تيبّس الرقبة', vomit: 'تقيؤ', light: 'انزعاج من الضوء', drowsy: 'نعاس أو تشوّش', seizure: 'اختلاج', rash: 'طفح ما يختفي بالضغط', fontanelle: 'يافوخ منتفخ (رضيع)', floppy: 'رخاوة (رضيع)', feed: 'ما يرضع (رضيع)', cry: 'بكاء غير طبيعي (رضيع)', other: 'أعراض ثانية مو مذكورة' };
 
 const PEP_LABEL = { yes: 'يحتاج علاج وقائي', ask: 'ممكن يحتاج (يقرره المركز الصحي)', no: 'ما يحتاج' };
 const PATH_LABEL = { meningo: 'المكورات السحائية', hib: 'المستدمية (Hib)', pneumo: 'المكورات الرئوية', viral: 'فيروسي', unknown: 'ما معروف' };
@@ -103,6 +103,8 @@ function renderStats(s) {
     <div class="card"><h3>حسب المحافظة</h3>${bars(gov, r => `عالي ${nf(r[2])}`)}</div>
     <div class="card"><h3>حسب العمر</h3>${bars(AGES.map(a => [AGE_LABEL[a], (s.age || {})[a] || 0]))}</div>
     <div class="card"><h3>الأعراض المختارة</h3>${bars(SYMPTOMS.map(k => [SYM_LABEL[k], (s.sym || {})[k] || 0]).sort((a, b) => b[1] - a[1]), r => pct(r[1]))}</div>
+    <div class="card"><h3>جاوا بدون أعراض: ${nf(s.nosym)} <small>(${pct(s.nosym)})</small></h3>
+      <p class="note">ناس ماكو عندهم أعراض، فحصوا حتى يعرفون إذا يحتاجون علاج وقائي أو لقاح.</p></div>
     <div class="card"><h3>المخالطين: العلاج الوقائي</h3>${bars(pick(PEP_LABEL, s.pep))}
       <p class="note">نوع السحايا عند المريض اللي خالطوه:</p>${bars(pick(PATH_LABEL, s.pathogen))}</div>
     <div class="card"><h3>اللقاحات المقترحة</h3>${bars(pick(VAX_LABEL, s.vax))}</div>

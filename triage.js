@@ -9,7 +9,8 @@ const INFANT_DANGER = ['fontanelle', 'cry', 'floppy'];                  // under
 const MAIN = ['fever', 'headache', 'neck', 'light', 'vomit'];
 const INFANT_MAIN = ['feed', 'irritable'];
 const INFANT_SIGNS = [...INFANT_DANGER, ...INFANT_MAIN];
-const SYMPTOMS = [...DANGER, ...INFANT_DANGER, ...MAIN, ...INFANT_MAIN];
+const OTHER = ['other'];                                                // symptoms not on the list (cold, cough, diarrhoea...)
+const SYMPTOMS = [...DANGER, ...INFANT_DANGER, ...MAIN, ...INFANT_MAIN, ...OTHER];
 const AGES = ['<3m', '3-11m', '1-4', '5-14', '15-59', '60+'];
 const SEXES = ['m', 'f'];
 const CONTACT = ['yes', 'no', 'unsure', 'na'];   // na = skipped after a danger sign

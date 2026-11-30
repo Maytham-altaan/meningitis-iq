@@ -56,13 +56,14 @@ async function stats(env) {
     if (Date.now() - c.at < Math.max(300, s.total / 50) * 1000) return s;
   }
   const { results } = await env.DB.prepare("SELECT date(ts, '+3 hours') AS d, gov, age, sex, contact, sym, level, pathogen, pep, vax FROM r").all();
-  const s = { total: results.length, level: { red: 0, orange: 0, green: 0 }, who: 0, contact: 0, sex: {}, age: {}, gov: {}, day: {}, sym: {}, pathogen: {}, pep: {}, vax: {}, updated: new Date().toISOString() };
+  const s = { total: results.length, level: { red: 0, orange: 0, green: 0 }, who: 0, nosym: 0, contact: 0, sex: {}, age: {}, gov: {}, day: {}, sym: {}, pathogen: {}, pep: {}, vax: {}, updated: new Date().toISOString() };
   const inc = (o, k) => { o[k] = (o[k] || 0) + 1; };
   for (const r of results) {
     const sym = r.sym ? r.sym.split(',') : [];
     s.level[r.level]++;
     if (whoSuspect({ age: r.age, sym })) s.who++;
     if (r.contact === 'yes') s.contact++;
+    if (!sym.length) s.nosym++;
     inc(s.sex, r.sex); inc(s.age, r.age); inc(s.day, r.d);
     for (const k of sym) inc(s.sym, k);
     if (r.pathogen) inc(s.pathogen, r.pathogen);

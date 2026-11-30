@@ -61,6 +61,12 @@ assert.equal(C('viral', ['home']), 'green');
 assert.equal(C('meningo', ['casual']), 'green');
 assert.equal(C('viral', ['home'], ['fever']), 'orange', 'symptoms after any contact: doctor today');
 
+// 'other' symptoms: never raise the level alone, but count as symptoms after a contact
+assert.equal(L('15-59', ['other']), 'green');
+assert.equal(L('15-59', ['other', 'fever', 'headache']), 'orange');
+assert.equal(C('viral', ['home'], ['other']), 'orange', 'symptoms after a contact, even unlisted ones');
+assert.equal(whoSuspect({ age: '15-59', sym: ['other', 'fever'] }), false);
+
 // vaccines
 assert.deepEqual(vaccines({ age: '1-4', risk: ['unvax'] }), ['child_schedule']);
 assert.deepEqual(vaccines({ age: '15-59', risk: ['unvax'] }), [], 'child schedule only for children');
