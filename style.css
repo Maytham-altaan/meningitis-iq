@@ -145,6 +145,13 @@ li::marker{color:var(--accent)}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
 .two>div{background:var(--surface2);border-radius:12px;padding:.2rem .8rem}
 .key{background:var(--orange-soft);border-radius:12px;padding:.6rem .8rem}
+.vax{display:grid;gap:.6rem;margin:.6rem 0}
+.vax>div{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:.3rem .9rem .1rem}
+.vax h3{margin:.5rem 0 0;color:var(--accent)}
+.vax .note{margin:.1rem 0 .3rem}
+.vax ul{list-style:none;padding:0}
+.vax li{margin:.35rem 0}
+a.ghost-link{background:transparent;color:var(--accent);border:1.5px solid var(--accent);box-shadow:none}
 
 /* ---------- footer ---------- */
 footer{margin-top:2.2rem;padding:1rem 1.2rem;border-radius:var(--radius);background:var(--surface);border:1px solid var(--line);font-size:.86rem;line-height:1.7;color:var(--ink2)}

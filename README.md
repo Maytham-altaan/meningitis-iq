@@ -8,7 +8,7 @@
 A helping tool for public awareness, **not a diagnostic tool**. It cannot tell viral from bacterial meningitis; the doctor decides.
 
 ## What it does
-1. **Learn** — what meningitis is, viral vs bacterial, symptoms in adults and infants, danger signs, the glass test, spread, prevention, what to do if a household member is ill.
+1. **Learn** — what meningitis is, viral vs bacterial, symptoms in adults and infants, danger signs, the glass test, spread, prevention, **who needs which vaccine** (`#learn/vaccines`: meningococcal ACWY for Hajj/Umrah and asplenia, pneumococcal, Hib, MMR, BCG; no vaccine for the common enteroviruses) and **who needs contact prophylaxis** (`#learn/pep`: close contacts of meningococcal disease within 7 days of onset, Hib households with an under-4 not fully vaccinated or an immunocompromised member; not for viral or pneumococcal).
 2. **Check** — one question per screen: age → danger signs → other symptoms → contact with a case → governorate and sex. Result: low / medium / high likelihood with a referral (stay home and watch / see a doctor today / emergency now, ambulance 122).
 3. **Admin numbers** (`admin.html`, not linked from the public site) — totals by level, day, governorate, age, symptom, and how many match the WHO suspected-case definition. Self-reported, not laboratory-confirmed. Opens only from the private admin link (`admin.html#k=<key>`); the public never logs in.
 
