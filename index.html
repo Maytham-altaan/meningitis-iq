@@ -337,7 +337,7 @@
 </footer>
 </div>
 
-<script src="triage.js?v=20261130h"></script>
+<script src="triage.js?v=20261130i"></script>
 <script>
 const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://meningitis-iq-api.maytham-m-aljubori.workers.dev';
 const $ = s => document.querySelector(s);
@@ -446,6 +446,8 @@ for (const g of document.querySelectorAll('.big')) g.addEventListener('click', e
   }
   if (g.dataset.name === 'contact') {
     if (st.has === 'no' && b.value !== 'yes') return finishShort();   // no symptoms, no / unknown contact: answer now
+    // only "other" twice, then no / don't know: same as the no-symptom path, no vaccine or antibiotic questions
+    if (st.has === 'yes' && shortAfterOther(picked('danger'), picked('symptoms'), b.value)) return finishShort(['other']);
     go(b.value === 'yes' ? (st.has === 'no' ? 'danger' : 'when') : 'risk');
   }
   if (g.dataset.name === 'when') go(b.value === 'old' ? 'risk' : 'contactx');
@@ -495,8 +497,8 @@ $('#finish').onclick = () => {
 };
 
 // no symptoms and no / unknown contact: nothing more to ask (governorate and sex are left blank)
-function finishShort() {
-  submitAndShow({ id: newId(), gov: '', age: st.age, sex: '', contact: st.contact, sym: [], risk: [] });
+function finishShort(sym = []) {
+  submitAndShow({ id: newId(), gov: '', age: st.age, sex: '', contact: st.contact, sym, risk: [] });
 }
 
 // risk gauge: three arcs (low / medium / high) and a needle that swings to the level
@@ -534,8 +536,10 @@ function advice(r, a) {
 function showResult(r, a) {
   const contactOnly = r.level === 'orange' && r.why.length === 1 && r.why[0] === 'contact';
   // no symptoms: not in contact -> no problem; don't know -> watch for the main symptoms
-  const noSym = r.level === 'green' && !a.sym.length;
-  const onlyOther = r.level === 'green' && a.sym.length === 1 && a.sym[0] === 'other';
+  // the short ending after "other" twice (governorate and sex left blank) is the same as the no-symptom ending
+  const shortOther = r.level === 'green' && a.sym.length === 1 && a.sym[0] === 'other' && a.gov === '' && a.sex === '' && ['no', 'unsure'].includes(a.contact);
+  const noSym = r.level === 'green' && (!a.sym.length || shortOther);
+  const onlyOther = r.level === 'green' && a.sym.length === 1 && a.sym[0] === 'other' && !shortOther;
   const key = contactOnly ? 'contact' : noSym ? ({ unsure: 'watch', yes: 'late' }[a.contact] || 'well') : null;
   const L = { ...LEVEL[r.level], ...(key ? LEVEL[key] : {}) };
   if (onlyOther) L.body = '<p>الأعراض اللي ذكرتها مو من علامات التهاب السحايا.</p>' + L.body;
