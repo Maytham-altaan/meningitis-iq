@@ -44,10 +44,8 @@ function triage(a) {
   if (has('fever') && (has('vomit') || has('light'))) orange.push('fever_vomit_light');
   if (infant && has('fever')) orange.push('infant_fever');
   if (has('feed') || has('irritable')) orange.push('infant_signs');
-  if (a.contact === 'yes') {
-    if (s.size) orange.push('contact_sym');                    // any symptom after contact: see a doctor
-    else if (prophylaxis(a) !== 'no') orange.push('contact');  // well, but may need preventive antibiotics today
-  }
+  // Dr Ihab Mudher: anyone in contact with a diagnosed case goes to get checked, with or without symptoms
+  if (a.contact === 'yes') orange.push(s.size ? 'contact_sym' : 'contact');
   if (orange.length) return { level: 'orange', why: orange };
 
   return { level: 'green', why: [] };

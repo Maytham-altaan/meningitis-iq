@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261130f">
+<link rel="stylesheet" href="style.css?v=20261130g">
 </head>
 <body>
 <div class="wrap">
@@ -328,7 +328,7 @@
 </footer>
 </div>
 
-<script src="triage.js?v=20261130f"></script>
+<script src="triage.js?v=20261130g"></script>
 <script>
 const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://meningitis-iq-api.maytham-m-aljubori.workers.dev';
 const $ = s => document.querySelector(s);
@@ -357,12 +357,19 @@ const LEVEL = {
     body: '<p><b>لا تنتظر.</b> روح لأقرب طوارئ مستشفى فوراً، أو اتصل بالإسعاف. خلي أحد يرافق المريض، ولا تضيّع وقت بتجربة علاج بالبيت.</p><a class="cta call" href="tel:122">📞 اتصل بالإسعاف 122</a>' },
   orange: { icon: '🟠', name: 'احتمال متوسط', title: 'راجع الطبيب اليوم',
     body: '<p>راجع طبيب، أو مركز صحي، أو طوارئ <b>خلال ساعات، مو باچر</b>. إذا ما تكدر توصل لطبيب، روح للطوارئ.</p><p>إذا ظهرت أي علامة خطر (طفح ما يختفي، نعاس أو تشوّش، اختلاج، تيبّس رقبة مع حرارة) روح للطوارئ فوراً.</p>' },
-  contact: { title: 'راجع المركز الصحي اليوم',
-    body: '<p>ما عندك أعراض هسه، بس لأنك خالطت مريض سحايا، راجع المركز الصحي <b>اليوم</b>. التفاصيل تحت.</p><p>راقب نفسك 10 أيام. إذا طلعت حرارة أو صداع أو أي عرض، راجع الطبيب فوراً.</p>' },
-  well: { title: 'ماكو أعراض هسه',
-    body: '<p>ما عنده أعراض التهاب السحايا هسه، فما يحتاج يروح للطبيب لهذا السبب. شوف تحت إذا يحتاج علاج وقائي أو لقاح.</p><p>اغسلوا إيديكم زين. إذا ظهرت حرارة مع صداع قوي، أو تيبّس بالرقبة، أو أي علامة خطر، روحوا للطوارئ أو افحصوا مرة ثانية.</p>' },
-  green: { icon: '🟢', name: 'احتمال قليل', title: 'آمن نسبياً: ابقَ بالبيت وراقب',
-    body: '<p>ارتاح واشرب سوائل كافية. للحرارة: باراسيتامول حسب العمر والوزن. لا تعطي أسبرين للأطفال.</p><p>راقب المريض خلال اليومين الجايات. <b>إذا ظهرت أي علامة خطر روح للطوارئ فوراً</b>. وإذا الحرارة استمرت أكثر من يومين، أو الأعراض تزيد، راجع الطبيب.</p>' }
+  // Dr Ihab Mudher's wording for the four "no danger" outcomes
+  contact: { title: 'لازم تروح تتشيك',
+    body: '<p>ما عندك أعراض هسه، بس لأنك خالطت مريض مشخّص بالتهاب السحايا، <b>لازم تروح للمركز الصحي أو الطبيب اليوم تتشيك</b>. هناك يقررون إذا تحتاج علاج وقائي، والتفاصيل تحت.</p><p>راقب نفسك 10 أيام. إذا طلعت حرارة أو صداع أو أي عرض، راجع الطبيب فوراً.</p>' },
+  well: { title: 'ما عندك مشكلة',
+    body: '<p>ما عندك أعراض، وما خالطت مريض سحايا، فما تحتاج تسوي شي هسه.</p><p>اغسل إيدك زين. وإذا ظهرت أعراض بعدين، افحص مرة ثانية.</p>' },
+  watch: { title: 'انتبه لظهور الأعراض الأساسية',
+    body: '<p>ما عندك أعراض هسه، بس ما تعرف إذا خالطت مريض سحايا. انتبه بالأيام الجاية لظهور أي من هذه:</p>' +
+      '<ul><li>حرارة</li><li>صداع قوي</li><li>تيبّس الرقبة</li><li>تقيؤ أو انزعاج من الضوء</li><li>نعاس شديد أو تشوّش</li><li>طفح ما يختفي عند الضغط بالكلاص</li><li>عند الرضيع: يافوخ منتفخ، رخاوة، أو ما يرضع</li></ul>' +
+      '<p><b>إذا ظهر أي واحد منها، لازم تراجع الطبيب.</b> وإذا عرفت إنك خالطت مريض مشخّص، روح للمركز الصحي تتشيك.</p>' },
+  green: { icon: '🟢', name: 'احتمال قليل', title: 'ما عندك أعراض خطرة: ابقَ تابع نفسك',
+    body: '<p>ارتاح واشرب سوائل كافية. للحرارة: باراسيتامول حسب العمر والوزن. لا تعطي أسبرين للأطفال.</p><p>تابع نفسك خلال اليومين الجايات. <b>إذا ظهر أي من هذه، لازم تراجع:</b></p>' +
+      '<ul><li>تيبّس الرقبة</li><li>صداع قوي ويا حرارة</li><li>تقيؤ أو انزعاج من الضوء</li><li>نعاس شديد أو تشوّش</li><li>طفح ما يختفي عند الضغط بالكلاص</li><li>اختلاج (تشنّج)</li></ul>' +
+      '<p>وإذا الحرارة استمرت أكثر من يومين، أو الأعراض تزيد، راجع الطبيب.</p>' }
 };
 
 // scroll so the current screen starts just under the sticky tabs (main is static; the tabs' own offsetTop moves while stuck)
@@ -499,10 +506,12 @@ function advice(r, a) {
 
 function showResult(r, a) {
   const contactOnly = r.level === 'orange' && r.why.length === 1 && r.why[0] === 'contact';
-  const well = r.level === 'green' && !a.sym.length;
+  // no symptoms: not in contact -> no problem; don't know -> watch for the main symptoms
+  const noSym = r.level === 'green' && !a.sym.length;
   const onlyOther = r.level === 'green' && a.sym.length === 1 && a.sym[0] === 'other';
-  const L = contactOnly ? { ...LEVEL.orange, ...LEVEL.contact } : well ? { ...LEVEL.green, ...LEVEL.well } : { ...LEVEL[r.level] };
-  if (onlyOther) L.body = '<p>الأعراض اللي عنده مو من علامات التهاب السحايا. إذا تقلقكم أو تطول، راجعوا الطبيب.</p>' + L.body;
+  const key = contactOnly ? 'contact' : noSym ? (a.contact === 'unsure' ? 'watch' : 'well') : null;
+  const L = { ...LEVEL[r.level], ...(key ? LEVEL[key] : {}) };
+  if (onlyOther) L.body = '<p>الأعراض اللي ذكرتها مو من علامات التهاب السحايا.</p>' + L.body;
   const box = $('#result');
   box.className = 'result ' + r.level;
   box.innerHTML =

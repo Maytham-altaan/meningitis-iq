@@ -54,11 +54,12 @@ assert.equal(P('unknown', ['casual']), 'no');
 assert.equal(P('viral', ['home', 'kiss']), 'no');
 assert.equal(P('pneumo', ['home']), 'no');
 
-// a well contact is sent today only when prophylaxis may be needed
+// any contact with a diagnosed case goes to get checked, even without symptoms (the prophylaxis box says whether antibiotics are needed)
 const C = (pathogen, ctype, sym = []) => triage({ age: '15-59', sym, contact: 'yes', pathogen, ctype }).level;
 assert.equal(C('meningo', ['home']), 'orange');
-assert.equal(C('viral', ['home']), 'green');
-assert.equal(C('meningo', ['casual']), 'green');
+assert.equal(C('viral', ['home']), 'orange');
+assert.equal(C('meningo', ['casual']), 'orange');
+assert.equal(L('15-59', [], 'unsure'), 'green', 'unsure contact, no symptoms: watch for the main symptoms');
 assert.equal(C('viral', ['home'], ['fever']), 'orange', 'symptoms after any contact: doctor today');
 
 // 'other' symptoms: never raise the level alone, but count as symptoms after a contact
