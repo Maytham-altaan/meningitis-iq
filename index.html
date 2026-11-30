@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
-<link rel="stylesheet" href="style.css?v=20261130k">
+<link rel="stylesheet" href="style.css?v=20261201a">
 </head>
 <body>
 <div class="wrap">
@@ -29,8 +29,7 @@
 <!-- ===================== CHECK ===================== -->
 <section id="s-check">
   <p class="disclaimer"><span>ℹ️</span><span>هذه <b>أداة مساعدة</b> للتوعية، <b>مو أداة تشخيص</b>. تساعدك تعرف وين تروح، والتشخيص يحدده الطبيب بالفحص والتحاليل.</span></p>
-  <label class="consent top"><input type="checkbox" id="consent" checked>أوافق على إرسال إجاباتي بدون اسم أو رقم تلفون، حتى تُستخدم بالإحصائيات العامة لوزارة الصحة.</label>
-
+  
   <div id="danger-banner" class="alarm" hidden><span class="ico">🚑</span><div><b>هذه علامة خطر.</b> روح للطوارئ هسه أو اتصل بالإسعاف <a href="tel:911">911</a>.
     <button type="button" class="ghost small" id="skip">شوف النتيجة هسه</button></div></div>
 
@@ -161,6 +160,8 @@
   </div>
 
   <div id="result" class="result" tabindex="-1" hidden></div>
+
+  <label class="consent bottom"><input type="checkbox" id="consent" checked>أوافق على جمع المعلومات</label>
 </section>
 
 <!-- ===================== LEARN ===================== -->
@@ -673,4 +674,3 @@ flush();
 </script>
 </body>
 </html>
-
