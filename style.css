@@ -207,3 +207,4 @@ table.bars tr:hover{background:var(--surface2)}
 
 @media (max-width:420px){.two{grid-template-columns:1fr}h1{font-size:1.45rem}.big.three button{min-height:84px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.vaxform h2{font-size:1.4rem;line-height:1.45;margin:.5rem 0 .1rem}.vaxform h2.sub-q{margin-top:1.4rem}.vaxform .note{margin:.1rem 0 0}
