@@ -85,4 +85,11 @@ function whoSuspect(a) {
   return s.has('fever') && (s.has('neck') || s.has('drowsy') || s.has('fontanelle'));
 }
 
-if (typeof module === 'object') module.exports = { triage, whoSuspect, prophylaxis, vaccines, WHEN, PATHOGENS, CONTACT_DETAILS, RISKS, isInfant, SYMPTOMS, DANGER, INFANT_DANGER, MAIN, INFANT_MAIN, INFANT_SIGNS, AGES, SEXES, CONTACT, GOVS };
+// Ends the check early, with no vaccine / antibiotic questions: the person has symptoms but ticked only "other" on the
+// danger-sign page and only "other" on the symptom page, and contact is no / don't know (contact = yes goes on as before).
+function shortAfterOther(danger, symptoms, contact) {
+  const only = l => l.length === 1 && l[0] === 'other';
+  return only(danger) && only(symptoms) && (contact === 'no' || contact === 'unsure');
+}
+
+if (typeof module === 'object') module.exports = { shortAfterOther, triage, whoSuspect, prophylaxis, vaccines, WHEN, PATHOGENS, CONTACT_DETAILS, RISKS, isInfant, SYMPTOMS, DANGER, INFANT_DANGER, MAIN, INFANT_MAIN, INFANT_SIGNS, AGES, SEXES, CONTACT, GOVS };
