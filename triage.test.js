@@ -88,4 +88,15 @@ assert.deepEqual(vaccines({ age: '15-59', risk: ['chronic'] }), ['pcv']);
 assert.deepEqual(vaccines({ age: '60+', risk: [] }), ['pcv']);
 assert.deepEqual(vaccines({ age: '15-59', risk: [] }), []);
 
+// "other" on danger signs and "other" on symptoms, then no / don't know contact: stop, no vaccine or antibiotic questions
+const { shortAfterOther } = require('./triage');
+assert.equal(shortAfterOther(['other'], ['other'], 'no'), true);
+assert.equal(shortAfterOther(['other'], ['other'], 'unsure'), true);
+assert.equal(shortAfterOther(['other'], ['other'], 'yes'), false, 'contact = yes goes on to get checked');
+assert.equal(shortAfterOther(['other'], [], 'no'), false);
+assert.equal(shortAfterOther([], ['other'], 'no'), false);
+assert.equal(shortAfterOther(['other'], ['other', 'fever'], 'no'), false);
+assert.equal(shortAfterOther(['rash', 'other'], ['other'], 'no'), false, 'danger signs unchanged');
+assert.equal(L('15-59', ['other']), 'green');
+
 console.log('triage: all checks passed');
