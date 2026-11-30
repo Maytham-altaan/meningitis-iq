@@ -5,17 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>التهاب السحايا — تعلّم وافحص الأعراض</title>
 <meta name="description" content="دليل مبسّط باللهجة العراقية عن التهاب السحايا: الأعراض، علامات الخطر، الوقاية، وفحص سريع يحدد إذا تحتاج طوارئ أو طبيب. مُعدّ لوزارة الصحة العراقية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
-<header>
-  <p class="org">مُعدّ لوزارة الصحة العراقية</p>
-  <h1>التهاب السحايا</h1>
-  <p class="sub">تعلّم عن المرض، افحص الأعراض، واعرف وين تروح.</p>
+<header class="hero">
+  <span class="badge">مُعدّ لوزارة الصحة العراقية</span>
+  <div class="hero-main">
+    <div class="hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M12 9v6M9 12h6"/></svg></div>
+    <div><h1>التهاب السحايا</h1><p class="sub">جاوب على أسئلة بسيطة، واعرف إذا تحتاج طبيب أو طوارئ.</p></div>
+  </div>
 </header>
 
-<div class="alarm" role="note">🚑 <b>طفح ما يختفي بالضغط، نعاس شديد أو تشوّش، أو اختلاج؟</b> روح للطوارئ فوراً أو اتصل بالإسعاف <a href="tel:122">122</a></div>
+<div class="alarm" role="note"><span class="ico">🚑</span><div><b>طفح ما يختفي بالضغط، نعاس شديد أو تشوّش، أو اختلاج؟</b> روح للطوارئ فوراً أو اتصل بالإسعاف <a href="tel:122">122</a></div></div>
 
 <nav class="tabs" id="tabs">
   <a href="#check">🩺 افحص نفسك</a>
@@ -25,30 +30,30 @@
 <main>
 <!-- ===================== CHECK ===================== -->
 <section id="s-check">
-  <p class="disclaimer">⚠️ هذه <b>أداة مساعدة</b> للتوعية، <b>مو أداة تشخيص</b>. تساعدك تعرف وين تروح، والتشخيص يحدده الطبيب بالفحص والتحاليل.</p>
+  <p class="disclaimer"><span>ℹ️</span><span>هذه <b>أداة مساعدة</b> للتوعية، <b>مو أداة تشخيص</b>. تساعدك تعرف وين تروح، والتشخيص يحدده الطبيب بالفحص والتحاليل.</span></p>
 
-  <div id="danger-banner" class="alarm" hidden>🚑 <b>هذه علامة خطر.</b> روح للطوارئ هسه أو اتصل بالإسعاف <a href="tel:122">122</a>.
-    <button type="button" class="ghost small" id="skip">شوف النتيجة هسه</button></div>
+  <div id="danger-banner" class="alarm" hidden><span class="ico">🚑</span><div><b>هذه علامة خطر.</b> روح للطوارئ هسه أو اتصل بالإسعاف <a href="tel:122">122</a>.
+    <button type="button" class="ghost small" id="skip">شوف النتيجة هسه</button></div></div>
 
   <div id="wizard">
-    <div class="progress"><button type="button" class="back" id="back" hidden>→ رجوع</button><span id="stepno"></span></div>
+    <div class="progress"><button type="button" class="back" id="back" hidden>→ رجوع</button><div class="pbar"><span id="pfill"></span></div><span id="stepno"></span></div>
 
     <div class="step" data-step="age">
       <h2>كم عمر المريض؟</h2>
       <div class="big" data-name="age">
-        <button type="button" value="<3m">أقل من 3 أشهر</button>
-        <button type="button" value="3-11m">3 – 11 شهر</button>
-        <button type="button" value="1-4">1 – 4 سنوات</button>
-        <button type="button" value="5-14">5 – 14 سنة</button>
-        <button type="button" value="15-59">15 – 59 سنة</button>
-        <button type="button" value="60+">60 سنة وأكثر</button>
+        <button type="button" value="<3m"><span class="em">👶</span>أقل من 3 أشهر</button>
+        <button type="button" value="3-11m"><span class="em">🍼</span>3 – 11 شهر</button>
+        <button type="button" value="1-4"><span class="em">🧒</span>1 – 4 سنوات</button>
+        <button type="button" value="5-14"><span class="em">🎒</span>5 – 14 سنة</button>
+        <button type="button" value="15-59"><span class="em">🧑</span>15 – 59 سنة</button>
+        <button type="button" value="60+"><span class="em">🧓</span>60 سنة وأكثر</button>
       </div>
     </div>
 
     <div class="step" data-step="danger" hidden>
       <h2>عنده أي علامة خطر من هذه؟</h2>
       <p class="note">اختار كل اللي موجود.</p>
-      <div class="checks">
+      <div class="checks danger-list">
         <label><input type="checkbox" value="rash">طفح جلدي (نقط حمر أو بنفسجية) ما يختفي عند الضغط بالكلاص</label>
         <label><input type="checkbox" value="drowsy">نعاس شديد، تشوّش، أو صعب تگعّده وما يستجيب</label>
         <label><input type="checkbox" value="seizure">اختلاج (تشنّج أو رجفة بالجسم)</label>
@@ -81,10 +86,10 @@
     <div class="step" data-step="contact" hidden>
       <h2>خالط شخص مشخّص بالتهاب السحايا خلال آخر أسبوعين؟</h2>
       <p class="note">بالبيت، المدرسة، الروضة، أو الشغل.</p>
-      <div class="big" data-name="contact">
-        <button type="button" value="yes">نعم</button>
-        <button type="button" value="no">لا</button>
-        <button type="button" value="unsure">ما أعرف</button>
+      <div class="big three" data-name="contact">
+        <button type="button" value="yes"><span class="em">✅</span>نعم</button>
+        <button type="button" value="no"><span class="em">❌</span>لا</button>
+        <button type="button" value="unsure"><span class="em">🤔</span>ما أعرف</button>
       </div>
     </div>
 
@@ -93,7 +98,7 @@
       <p class="note">حتى وزارة الصحة تعرف وين يزيد الاشتباه. ما نطلب اسم أو رقم تلفون.</p>
       <fieldset><legend>المحافظة</legend><select id="gov"><option value="">اختار المحافظة</option></select></fieldset>
       <fieldset><legend>جنس المريض</legend>
-        <div class="big two-col" data-name="sex"><button type="button" value="m">ذكر</button><button type="button" value="f">أنثى</button></div>
+        <div class="big" data-name="sex"><button type="button" value="m"><span class="em">👨</span>ذكر</button><button type="button" value="f"><span class="em">👩</span>أنثى</button></div>
       </fieldset>
       <label class="consent"><input type="checkbox" id="consent" checked>أوافق على إرسال إجاباتي بدون اسم أو رقم تلفون، حتى تُستخدم بالإحصائيات العامة لوزارة الصحة.</label>
       <p class="warn" id="place-msg" hidden>اختار المحافظة والجنس حتى تطلع النتيجة.</p>
@@ -212,7 +217,7 @@
 
 <footer>
   <p><b>مُعدّ لوزارة الصحة العراقية</b></p>
-  <p>الفكرة: د. إيهاب مضر · البرمجة: د. ميثم الطعّان</p>
+  <p class="credit">الفكرة: د. إيهاب مضر · البرمجة: د. ميثم الطعّان</p>
   <p>هذا الموقع <b>أداة مساعدة للتوعية، مو أداة تشخيص</b>. يساعدك تقرر وين تروح، وما يغني عن الطبيب، وما يكدر يفرّق بين الفيروسي والبكتيري.</p>
   <p>القواعد مبنية على: إرشادات منظمة الصحة العالمية لتشخيص وعلاج التهاب السحايا (2025)، وإرشادات NICE NG240 (2024).</p>
   <p>ما نجمع أسماء أو أرقام تلفونات أو مواقع دقيقة. <a href="https://github.com/Maytham-altaan/meningitis-iq">الكود مفتوح</a></p>
@@ -244,17 +249,19 @@ const WHY = {
   contact: 'مخالطة مريض سحايا'
 };
 const LEVEL = {
-  red: { icon: '🔴', name: 'احتمال عالي', title: 'احتمال عالي: روح للطوارئ هسه',
+  red: { icon: '🔴', name: 'احتمال عالي', title: 'روح للطوارئ هسه',
     body: '<p><b>لا تنتظر.</b> روح لأقرب طوارئ مستشفى فوراً، أو اتصل بالإسعاف. خلي أحد يرافق المريض، ولا تضيّع وقت بتجربة علاج بالبيت.</p><a class="cta call" href="tel:122">📞 اتصل بالإسعاف 122</a>' },
-  orange: { icon: '🟠', name: 'احتمال متوسط', title: 'احتمال متوسط: راجع الطبيب اليوم',
+  orange: { icon: '🟠', name: 'احتمال متوسط', title: 'راجع الطبيب اليوم',
     body: '<p>راجع طبيب، أو مركز صحي، أو طوارئ <b>خلال ساعات، مو باچر</b>. إذا ما تكدر توصل لطبيب، روح للطوارئ.</p><p>إذا ظهرت أي علامة خطر (طفح ما يختفي، نعاس أو تشوّش، اختلاج، تيبّس رقبة مع حرارة) روح للطوارئ فوراً.</p>' },
-  contact: { title: 'احتمال متوسط: راجع المركز الصحي اليوم',
+  contact: { title: 'راجع المركز الصحي اليوم',
     body: '<p>ما عندك أعراض هسه، بس لأنك خالطت مريض، راجع المركز الصحي <b>اليوم</b> حتى يقرر الطبيب إذا تحتاج علاج وقائي (يحتاجه المخالط القريب إذا المرض بكتيري).</p><p>راقب نفسك 10 أيام. إذا طلعت حرارة أو صداع أو أي عرض، راجع الطبيب فوراً. لا تاخذ مضاد حيوي من نفسك.</p>' },
-  green: { icon: '🟢', name: 'احتمال قليل', title: 'احتمال قليل: آمن نسبياً تبقى بالبيت مع المراقبة',
+  green: { icon: '🟢', name: 'احتمال قليل', title: 'آمن نسبياً: ابقَ بالبيت وراقب',
     body: '<p>ارتاح واشرب سوائل كافية. للحرارة: باراسيتامول حسب العمر والوزن. لا تعطي أسبرين للأطفال.</p><p>راقب المريض خلال اليومين الجايات. <b>إذا ظهرت أي علامة خطر روح للطوارئ فوراً</b>. وإذا الحرارة استمرت أكثر من يومين، أو الأعراض تزيد، راجع الطبيب.</p>' }
 };
 
 // scroll so the current screen starts just under the sticky tabs (main is static; the tabs' own offsetTop moves while stuck)
+// smooth-scroll an element to just under the sticky tabs
+function glideTo(el) { scrollTo({ top: el.getBoundingClientRect().top + scrollY - $('#tabs').offsetHeight - 20, behavior: 'smooth' }); }
 function toTop() { const y = $('main').offsetTop - $('#tabs').offsetHeight - 8; if (scrollY > y) scrollTo(0, y); }
 
 /* ---------- tabs (hash routing; section ids differ from the hash so the page does not jump) ---------- */
@@ -275,10 +282,12 @@ function go(step, back = false) {
   if (!back && cur) hist.push(cur);
   cur = step;
   for (const s of document.querySelectorAll('.step')) s.hidden = s.dataset.step !== step;
-  $('#stepno').textContent = `الخطوة ${nf(STEPS.indexOf(step) + 1)} من ${nf(STEPS.length)}`;
+  $('#stepno').textContent = `${nf(STEPS.indexOf(step) + 1)} / ${nf(STEPS.length)}`;
+  $('#pfill').style.width = (STEPS.indexOf(step) + 1) / STEPS.length * 100 + '%';
+  $('#wizard').classList.toggle('back', back);
   $('#back').hidden = !hist.length;
   $('#skip').hidden = step === 'place';
-  toTop();
+  if (hist.length || back) glideTo($('#danger-banner').hidden ? $('#wizard') : $('#danger-banner'));
 }
 const nextOf = step => STEPS[STEPS.indexOf(step) + 1];
 const picked = step => [...document.querySelectorAll(`[data-step=${step}] input:checked`)].map(c => c.value);
@@ -325,22 +334,32 @@ $('#finish').onclick = () => {
   if ($('#consent').checked) { queue(a); flush(); }
 };
 
+// risk gauge: three arcs (low / medium / high) and a needle that swings to the level
+const NEEDLE = { green: -60, orange: 0, red: 60 };
+const gauge = lv => `<svg class="gauge" viewBox="0 0 200 112" aria-hidden="true">
+  <path class="seg${lv === 'green' ? ' on' : ''}" stroke="var(--green)" d="M20.05 97.21A80 80 0 0 1 57.61 32.16"/>
+  <path class="seg${lv === 'orange' ? ' on' : ''}" stroke="var(--orange)" d="M62.44 29.36A80 80 0 0 1 137.56 29.36"/>
+  <path class="seg${lv === 'red' ? ' on' : ''}" stroke="var(--red)" d="M142.39 32.16A80 80 0 0 1 179.95 97.21"/>
+  <g class="needle"><line x1="100" y1="100" x2="100" y2="40" stroke="var(--ink)" stroke-width="4.5" stroke-linecap="round"/><circle cx="100" cy="100" r="9" fill="var(--ink)"/><circle cx="100" cy="100" r="3.5" fill="var(--surface)"/></g>
+</svg><div class="gauge-labels" aria-hidden="true"><span>قليل</span><span>متوسط</span><span>عالي</span></div>`;
+
 function showResult(r) {
   const contactOnly = r.level === 'orange' && r.why.length === 1 && r.why[0] === 'contact';
   const L = contactOnly ? { ...LEVEL.orange, ...LEVEL.contact } : LEVEL[r.level];
   const box = $('#result');
   box.className = 'result ' + r.level;
   box.innerHTML =
-    `<div class="meter" aria-hidden="true">${['green', 'orange', 'red'].map(k => `<span class="${k === r.level ? 'on ' + k : ''}">${LEVEL[k].icon} ${LEVEL[k].name}</span>`).join('')}</div>` +
-    `<h2>${L.title}</h2>${L.body}` +
-    (r.why.length ? `<p><b>ليش هالنتيجة؟</b></p><ul>${r.why.map(k => `<li>${WHY[k]}</li>`).join('')}</ul>` : '') +
-    `<p class="disclaimer">⚠️ هذه <b>أداة مساعدة، مو تشخيص</b>. ما تكدر تفرّق بين الفيروسي والبكتيري، والقرار النهائي للطبيب. إذا تحس الحالة خطيرة روح للطوارئ حتى لو النتيجة غير هيچ.</p>` +
+    gauge(r.level) +
+    `<p class="lvl">${LEVEL[r.level].icon} ${LEVEL[r.level].name}</p><h2>${L.title}</h2>${L.body}` +
+    (r.why.length ? `<div class="why"><p><b>ليش هالنتيجة؟</b></p><ul>${r.why.map(k => `<li>${WHY[k]}</li>`).join('')}</ul></div>` : '') +
+    `<p class="disclaimer"><span>ℹ️</span><span>هذه <b>أداة مساعدة، مو تشخيص</b>. ما تكدر تفرّق بين الفيروسي والبكتيري، والقرار النهائي للطبيب. إذا تحس الحالة خطيرة روح للطوارئ حتى لو النتيجة غير هيچ.</span></p>` +
     `<button type="button" class="ghost" id="again">فحص شخص ثاني</button>`;
   $('#wizard').hidden = true;
   box.hidden = false;
   dangerShown();
   box.focus();
   box.scrollIntoView({ block: 'start' });
+  requestAnimationFrame(() => requestAnimationFrame(() => { box.querySelector('.needle').style.transform = `rotate(${NEEDLE[r.level]}deg)`; }));
   $('#again').onclick = restart;
 }
 
@@ -353,6 +372,7 @@ function restart() {
   $('#wizard').hidden = false;
   dangerShown();
   go('age');
+  glideTo($('#wizard'));
 }
 
 /* ---------- sending answers: queued in localStorage so a dropped connection does not lose them ---------- */
