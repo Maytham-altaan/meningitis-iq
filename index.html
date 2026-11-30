@@ -37,7 +37,7 @@
   <div id="wizard">
     <div class="progress"><button type="button" class="back" id="back" hidden>→ رجوع</button><div class="pbar"><span id="pfill"></span></div><span id="stepno"></span></div>
 
-    <div class="step" data-step="age" hidden>
+    <div class="step" data-step="age">
       <h2>كم عمر المريض؟</h2>
       <div class="big" data-name="age">
         <button type="button" value="<3m"><span class="em">👶</span>أقل من 3 أشهر</button>
@@ -74,7 +74,7 @@
       <button type="button" class="next">التالي</button>
     </div>
 
-    <div class="step" data-step="symptoms">
+    <div class="step" data-step="symptoms" hidden>
       <h2>عنده أي عرض من هذه؟</h2>
       <p class="note">اختار كل اللي موجود.</p>
       <div class="checks">
@@ -414,8 +414,8 @@ function route() {
 }
 addEventListener('hashchange', route);
 
-/* ---------- step-by-step check: symptoms -> age -> danger signs -> contact -> governorate/sex -> result ---------- */
-const STEPS = ['symptoms', 'age', 'has', 'danger', 'contact', 'when', 'contactx', 'place'];
+/* ---------- step-by-step check: age -> danger signs -> symptoms -> contact -> governorate/sex -> result ---------- */
+const STEPS = ['age', 'has', 'danger', 'symptoms', 'contact', 'when', 'contactx', 'place'];
 let st = {}, hist = [], cur = null;
 $('#gov').insertAdjacentHTML('beforeend', GOVS.map(g => `<option>${g}</option>`).join(''));
 
@@ -431,8 +431,8 @@ function go(step, back = false) {
   $('#none-symptoms').hidden = st.has === 'yes';   // already said there are symptoms; kept for the no-symptom + contact path
   if (hist.length || back) glideTo($('#danger-banner').hidden ? $('#wizard') : $('#danger-banner'));
 }
-// a well person who reported contact answers the danger signs, then straight on to 'when' (symptoms and contact are already answered)
-const nextOf = step => step === 'danger' && st.has === 'no' ? 'when' : STEPS[STEPS.indexOf(step) + 1];
+// a well person who reported contact goes through the symptom check, then straight on to 'when' (contact is already answered)
+const nextOf = step => step === 'symptoms' && st.has === 'no' ? 'when' : STEPS[STEPS.indexOf(step) + 1];
 const picked = step => [...document.querySelectorAll(`[data-step=${step}] input:checked`)].map(c => c.value);
 const dangerShown = () => { $('#danger-banner').hidden = !picked('danger').filter(k => k !== 'other').length || !$('#result').hidden; };
 
@@ -586,7 +586,7 @@ function restart() {
   $('#result').hidden = true;
   $('#wizard').hidden = false;
   dangerShown();
-  go('symptoms');
+  go('age');
   glideTo($('#wizard'));
 }
 
@@ -630,7 +630,7 @@ $('#v-go').onclick = () => {
 };
 
 route();
-go('symptoms');
+go('age');
 flush();
 </script>
 </body>
