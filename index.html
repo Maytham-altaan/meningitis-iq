@@ -1,0 +1,536 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التهاب السحايا — تعلّم وافحص الأعراض</title>
+<meta name="description" content="دليل مبسّط باللهجة العراقية عن التهاب السحايا: الأعراض، علامات الخطر، الوقاية، وفحص سريع يحدد إذا تحتاج طوارئ أو طبيب. مُعدّ لوزارة الصحة العراقية.">
+<style>
+:root{
+  --page:#f9f9f7;--surface:#fcfcfb;--ink:#0b0b0b;--ink2:#52514e;--line:#e1e0d9;--axis:#c3c2b7;
+  --accent:#2a78d6;--bar:#2a78d6;
+  --red:#d03b3b;--orange:#ec835a;--green:#0ca30c;
+  --red-bg:#fbeceb;--orange-bg:#fdf1eb;--green-bg:#ebf6eb;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){:root{
+  --page:#0d0d0d;--surface:#1a1a19;--ink:#f0efec;--ink2:#c3c2b7;--line:#2c2c2a;--axis:#383835;
+  --accent:#3987e5;--bar:#3987e5;
+  --red-bg:#2e1716;--orange-bg:#2e1f18;--green-bg:#132613;
+}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--page);color:var(--ink);font:17px/1.7 system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:1rem}
+header .org{margin:0;color:var(--ink2);font-size:.9rem}
+h1{margin:.1rem 0 0;font-size:1.8rem;line-height:1.3}
+header p.sub{margin:.2rem 0 1rem;color:var(--ink2)}
+.alarm{background:var(--red-bg);border-inline-start:5px solid var(--red);border-radius:10px;padding:.7rem .9rem;margin-bottom:1rem}
+.alarm a,.tel{color:var(--red);font-weight:700}
+.tabs{display:flex;gap:.4rem;position:sticky;top:0;background:var(--page);padding:.5rem 0;z-index:2}
+.tabs a{flex:1;white-space:nowrap;text-align:center;padding:.6rem .3rem;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);text-decoration:none;font-weight:600;font-size:.95rem}
+.tabs a[aria-current]{background:var(--accent);border-color:var(--accent);color:#fff}
+section{padding-top:.5rem}
+details{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.3rem 1rem;margin:.7rem 0}
+summary{font-weight:700;font-size:1.1rem;cursor:pointer;padding:.5rem 0}
+h3{margin:.8rem 0 .2rem;font-size:1rem}
+ul,ol{padding-inline-start:1.3rem;margin:.3rem 0 .7rem}
+li{margin:.2rem 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.two>div{border:1px solid var(--line);border-radius:10px;padding:.2rem .8rem}
+.note{color:var(--ink2);font-size:.92rem}
+.key{background:var(--orange-bg);border-radius:10px;padding:.6rem .8rem}
+.cta,button{display:block;width:100%;text-align:center;padding:.9rem;border:0;border-radius:12px;background:var(--accent);color:#fff;font:inherit;font-weight:700;text-decoration:none;cursor:pointer;margin:1rem 0}
+button.ghost{background:transparent;color:var(--accent);border:2px solid var(--accent)}
+fieldset{border:1px solid var(--line);border-radius:12px;background:var(--surface);margin:.8rem 0;padding:.6rem 1rem .9rem}
+legend{font-weight:700;padding:0 .3rem}
+select{width:100%;font:inherit;padding:.6rem;border-radius:10px;border:1px solid var(--axis);background:var(--page);color:var(--ink)}
+.checks label{display:flex;gap:.6rem;align-items:flex-start;padding:.45rem 0;border-bottom:1px solid var(--line);cursor:pointer}
+.checks label:last-child{border-bottom:0}
+.checks input{width:1.3rem;height:1.3rem;margin-top:.3rem;flex:none;accent-color:var(--accent)}
+.consent{display:flex;gap:.6rem;align-items:flex-start;font-size:.92rem;color:var(--ink2)}
+.consent input{width:1.2rem;height:1.2rem;margin-top:.3rem;flex:none}
+.result{scroll-margin-top:4.5rem;border-radius:14px;padding:1rem 1.1rem;border-inline-start:6px solid;outline:none}
+.result.red{background:var(--red-bg);border-color:var(--red)}
+.result.orange{background:var(--orange-bg);border-color:var(--orange)}
+.result.green{background:var(--green-bg);border-color:var(--green)}
+.result h2{margin:.2rem 0;font-size:1.5rem;line-height:1.35}
+.result .call{background:var(--red)}
+.disclaimer{background:var(--surface);border:1px dashed var(--axis);border-radius:10px;padding:.6rem .8rem;font-size:.92rem}
+.progress{display:flex;justify-content:space-between;align-items:center;min-height:2.2rem;color:var(--ink2);font-size:.9rem}
+.progress .back{width:auto;margin:0;padding:.3rem .8rem;background:transparent;color:var(--accent);border:1px solid var(--line)}
+.step h2{font-size:1.35rem;line-height:1.4;margin:.4rem 0}
+.step .checks{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:.2rem 1rem}
+.step button{margin:.7rem 0}
+.big{display:grid;gap:.5rem}
+.big.two-col{grid-template-columns:1fr 1fr}
+.big button{margin:0;background:var(--surface);color:var(--ink);border:2px solid var(--line);font-weight:600;padding:1rem}
+.big button[aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:#fff}
+button.small{display:inline-block;width:auto;margin:.4rem 0 0;padding:.35rem .9rem;font-size:.9rem;border-color:var(--red);color:var(--red)}
+.warn{color:var(--red);font-weight:600}
+.meter{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:.6rem}
+.meter span{text-align:center;padding:.35rem .2rem;border-radius:8px;background:var(--surface);color:var(--ink2);font-size:.85rem;opacity:.6}
+.meter span.on{opacity:1;color:#fff;font-weight:700}
+.meter span.on.red{background:var(--red)}.meter span.on.orange{background:var(--orange);color:#0b0b0b}.meter span.on.green{background:var(--green)}
+/* statistics */
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem;margin:.8rem 0}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.6rem .8rem}
+.tile b{display:block;font-size:1.7rem;line-height:1.2}
+.tile span{color:var(--ink2);font-size:.9rem}
+.tile i{display:inline-block;width:.7rem;height:.7rem;border-radius:3px;margin-inline-end:.3rem}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:.6rem 1rem;margin:.8rem 0}
+.card h3{margin:.3rem 0 .5rem}
+table.bars{width:100%;border-collapse:collapse;font-size:.92rem}
+table.bars th{text-align:start;font-weight:500;white-space:nowrap;padding:.25rem 0;padding-inline-end:.6rem;width:1%}
+table.bars td{padding:.25rem 0}
+table.bars td.num{width:1%;white-space:nowrap;padding-inline-start:.6rem;text-align:end;font-variant-numeric:tabular-nums}
+table.bars td.num small{color:var(--ink2)}
+table.bars tr:hover{background:var(--page)}
+.bar{display:block;height:12px;min-width:2px;background:var(--bar);border-start-end-radius:4px;border-end-end-radius:4px}
+.cols{display:flex;align-items:flex-end;gap:2px;height:140px;border-bottom:1px solid var(--axis);margin-top:.4rem}
+.cols div{flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.cols div:hover{background:var(--page)}
+.cols span{display:block;width:70%;min-height:1px;background:var(--bar);border-radius:4px 4px 0 0}
+.cols b{font-size:.7rem;font-weight:500;color:var(--ink2)}
+.axis{display:flex;gap:2px;font-size:.72rem;color:var(--ink2)}
+.axis span{flex:1;text-align:center}
+footer{margin:2rem 0 1rem;padding-top:1rem;border-top:1px solid var(--line);font-size:.88rem;color:var(--ink2)}
+footer p{margin:.3rem 0}
+footer a{color:var(--accent)}
+@media (max-width:420px){.two{grid-template-columns:1fr}h1{font-size:1.5rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <p class="org">مُعدّ لوزارة الصحة العراقية</p>
+  <h1>التهاب السحايا</h1>
+  <p class="sub">تعلّم عن المرض، افحص الأعراض، واعرف وين تروح.</p>
+</header>
+
+<div class="alarm" role="note">🚑 <b>طفح ما يختفي بالضغط، نعاس شديد أو تشوّش، أو اختلاج؟</b> روح للطوارئ فوراً أو اتصل بالإسعاف <a href="tel:122">122</a></div>
+
+<nav class="tabs" id="tabs">
+  <a href="#learn">📘 تعلّم</a>
+  <a href="#check">🩺 افحص نفسك</a>
+  <a href="#stats">📊 الأرقام</a>
+</nav>
+
+<main>
+<!-- ===================== LEARN ===================== -->
+<section id="s-learn">
+  <details open>
+    <summary>شنو هو التهاب السحايا؟</summary>
+    <p>التهاب بالأغشية اللي تغلّف الدماغ والنخاع الشوكي. <b>أغلب الحالات فيروسية</b> وتطيب خلال أسبوع لأسبوعين بالراحة. بس <b>النوع البكتيري خطير</b> وممكن يسوء خلال ساعات، ويحتاج علاج بالمستشفى بسرعة.</p>
+    <div class="two">
+      <div><h3>فيروسي</h3><ul><li>الأكثر شيوعاً</li><li>أخف عادةً</li><li>المضاد الحيوي ما يفيد وياه</li></ul></div>
+      <div><h3>بكتيري</h3><ul><li>أقل، بس أخطر</li><li>ممكن يسبب وفاة أو عوق مثل الصمم</li><li>يحتاج مضاد حيوي بالوريد بالمستشفى</li></ul></div>
+    </div>
+    <p class="key">⚠️ ما تكدر تفرّق بينهم بالبيت. الطبيب يفرّق بالفحص وبزل السائل الشوكي (عينة من الظهر). لهذا <b>أي اشتباه = طبيب</b>.</p>
+  </details>
+
+  <details open>
+    <summary>الأعراض</summary>
+    <h3>الكبار والأطفال الكبار</h3>
+    <ul>
+      <li>حرارة (سخونة)</li>
+      <li>صداع قوي مو طبيعي</li>
+      <li>تيبّس الرقبة: ما يكدر يقرّب حنكه لصدره</li>
+      <li>تقيؤ (ترجيع)</li>
+      <li>يتضايق من الضوء</li>
+      <li>نعاس شديد أو تشوّش</li>
+      <li>طفح جلدي: نقط حمر أو بنفسجية</li>
+      <li>اختلاج (تشنّج)، أو ضعف بجهة من الجسم</li>
+    </ul>
+    <h3>الرضّع والأطفال الصغار</h3>
+    <ul>
+      <li>حرارة، أو بالعكس جسمه بارد</li>
+      <li>صعوبة بالتنفس أو تنفس سريع</li>
+      <li>ما يرضع أو يرفض الأكل</li>
+      <li>رخو وخامل، جسمه مرتخي</li>
+      <li>اليافوخ منتفخ (المنطقة الرخوة بالراس)</li>
+      <li>بكاء غير طبيعي: حاد، أو ضعيف، أو مستمر ما يسكت</li>
+      <li>نعسان وصعب تگعّده من النوم</li>
+    </ul>
+    <p class="note">الرضيع ممكن ما تطلع عنده العلامات المعروفة مثل تيبّس الرقبة، فلا تنتظرها.</p>
+  </details>
+
+  <details open>
+    <summary>🚑 متى تروح للطوارئ فوراً؟</summary>
+    <ul>
+      <li>طفح ما يختفي عند الضغط بالكلاص</li>
+      <li>نعاس شديد، تشوّش، أو ما يستجيب</li>
+      <li>اختلاج (تشنّج)</li>
+      <li>ضعف بجهة من الجسم، اعوجاج بالوجه، أو صعوبة بالكلام</li>
+      <li>صعوبة بالتنفس</li>
+      <li>حرارة مع تيبّس الرقبة</li>
+      <li>طفل عمره أقل من 3 أشهر عنده حرارة، أو جسمه بارد بشكل غير طبيعي</li>
+      <li>رضيع يافوخه منتفخ، أو رخو، أو بكاؤه حاد أو ضعيف أو مستمر</li>
+    </ul>
+    <p>اتصل بالإسعاف <a class="tel" href="tel:122">122</a> أو روح لأقرب طوارئ. <b>لا تنتظر للصبح.</b></p>
+  </details>
+
+  <details>
+    <summary>فحص الكلاص (الكأس)</summary>
+    <ol>
+      <li>اضغط جانب كلاص زجاجي شفاف بقوة على الطفح.</li>
+      <li>إذا <b>بقى الطفح واضح</b> من خلال الزجاج = <b>طوارئ فوراً</b>.</li>
+      <li>إذا اختفى، بس المريض تعبان أو حالته تسوء، برضه راجع الطبيب.</li>
+    </ol>
+    <p class="note">على البشرة السمراء الطفح يبين أوضح بباطن الكف، باطن القدم، أو داخل الجفن.</p>
+  </details>
+
+  <details>
+    <summary>شلون ينتقل؟</summary>
+    <ul>
+      <li><b>الفيروسي:</b> من الإيدين الملوّثة، والبراز (خصوصاً وقت تبديل الحفاظة)، ورذاذ الكحة والعطاس.</li>
+      <li><b>البكتيري:</b> رذاذ الكحة والعطاس والتماس القريب: نفس البيت، التقبيل، مشاركة الأكواب والملاعق.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>الوقاية</summary>
+    <ul>
+      <li>اغسل إيدك بالماء والصابون 20 ثانية، خصوصاً بعد الحمام وتبديل الحفاظة وقبل الأكل.</li>
+      <li>لا تشاركون الأكواب والملاعق وقناني الماي.</li>
+      <li>غطّي الكحة والعطسة بمنديل أو بكوعك.</li>
+      <li>نظّف الأسطح والألعاب اللي يلمسها الأطفال.</li>
+      <li>كمّل لقاحات طفلك حسب جدول وزارة الصحة. اللقاحات تحمي من أخطر أنواع السحايا البكتيري.</li>
+      <li>الطفل المريض يبقى بالبيت، لا يروح للمدرسة أو الروضة لحد ما يطيب.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>إذا أحد بالبيت انصاب</summary>
+    <ul>
+      <li>إذا الطبيب قال إنه <b>بكتيري</b>، المخالطين القريبين ممكن يحتاجون <b>علاج وقائي</b>. راجعوا المركز الصحي بنفس اليوم.</li>
+      <li>راقبوا أنفسكم 10 أيام. أي عرض = راجعوا الطبيب.</li>
+      <li>لا تاخذون مضاد حيوي من نفسكم.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>❌ لا تسوي</summary>
+    <ul>
+      <li>لا تنتظر للصبح إذا أكو علامة خطر.</li>
+      <li>لا تعطي أسبرين للأطفال.</li>
+      <li>لا تاخذ مضاد حيوي بدون طبيب. ما يفيد بالفيروسي، وممكن يأخّر التشخيص الصحيح.</li>
+    </ul>
+  </details>
+
+  <a class="cta" href="#check">افحص الأعراض هسه ←</a>
+</section>
+
+<!-- ===================== CHECK ===================== -->
+<section id="s-check" hidden>
+  <p class="disclaimer">⚠️ هذه <b>أداة مساعدة</b> للتوعية، <b>مو أداة تشخيص</b>. تساعدك تعرف وين تروح، والتشخيص يحدده الطبيب بالفحص والتحاليل.</p>
+
+  <div id="danger-banner" class="alarm" hidden>🚑 <b>هذه علامة خطر.</b> روح للطوارئ هسه أو اتصل بالإسعاف <a href="tel:122">122</a>.
+    <button type="button" class="ghost small" id="skip">شوف النتيجة هسه</button></div>
+
+  <div id="wizard">
+    <div class="progress"><button type="button" class="back" id="back" hidden>→ رجوع</button><span id="stepno"></span></div>
+
+    <div class="step" data-step="age">
+      <h2>كم عمر المريض؟</h2>
+      <div class="big" data-name="age">
+        <button type="button" value="<3m">أقل من 3 أشهر</button>
+        <button type="button" value="3-11m">3 – 11 شهر</button>
+        <button type="button" value="1-4">1 – 4 سنوات</button>
+        <button type="button" value="5-14">5 – 14 سنة</button>
+        <button type="button" value="15-59">15 – 59 سنة</button>
+        <button type="button" value="60+">60 سنة وأكثر</button>
+      </div>
+    </div>
+
+    <div class="step" data-step="danger" hidden>
+      <h2>عنده أي علامة خطر من هذه؟</h2>
+      <p class="note">اختار كل اللي موجود.</p>
+      <div class="checks">
+        <label><input type="checkbox" value="rash">طفح جلدي (نقط حمر أو بنفسجية) ما يختفي عند الضغط بالكلاص</label>
+        <label><input type="checkbox" value="drowsy">نعاس شديد، تشوّش، أو صعب تگعّده وما يستجيب</label>
+        <label><input type="checkbox" value="seizure">اختلاج (تشنّج أو رجفة بالجسم)</label>
+        <label><input type="checkbox" value="focal">ضعف بجهة من الجسم، اعوجاج بالوجه، أو صعوبة بالكلام</label>
+        <label><input type="checkbox" value="breath">صعوبة بالتنفس، تنفس سريع جداً، أو يوقف تنفسه</label>
+        <label class="inf"><input type="checkbox" value="fontanelle">اليافوخ منتفخ (المنطقة الرخوة بالراس)</label>
+        <label class="inf"><input type="checkbox" value="floppy">رخو وخامل، جسمه مرتخي</label>
+        <label class="inf"><input type="checkbox" value="cry">بكاء غير طبيعي: حاد، أو ضعيف، أو مستمر ما يسكت</label>
+      </div>
+      <button type="button" class="next">التالي</button>
+      <button type="button" class="ghost none">ماكو ولا وحدة</button>
+    </div>
+
+    <div class="step" data-step="symptoms" hidden>
+      <h2>عنده أي عرض من هذه؟</h2>
+      <p class="note">اختار كل اللي موجود.</p>
+      <div class="checks">
+        <label><input type="checkbox" value="fever"><span id="fever-label">حرارة (سخونة)</span></label>
+        <label><input type="checkbox" value="headache">صداع قوي</label>
+        <label><input type="checkbox" value="neck">تيبّس أو ألم بالرقبة: ما يكدر ينزّل حنكه لصدره</label>
+        <label><input type="checkbox" value="light">يتضايق من الضوء</label>
+        <label><input type="checkbox" value="vomit">تقيؤ (ترجيع)</label>
+        <label class="inf"><input type="checkbox" value="feed">ما يرضع أو يرفض الأكل</label>
+        <label class="inf"><input type="checkbox" value="irritable">متضايق ويبچي طول الوقت</label>
+      </div>
+      <button type="button" class="next">التالي</button>
+      <button type="button" class="ghost none">ماكو ولا واحد</button>
+    </div>
+
+    <div class="step" data-step="contact" hidden>
+      <h2>خالط شخص مشخّص بالتهاب السحايا خلال آخر أسبوعين؟</h2>
+      <p class="note">بالبيت، المدرسة، الروضة، أو الشغل.</p>
+      <div class="big" data-name="contact">
+        <button type="button" value="yes">نعم</button>
+        <button type="button" value="no">لا</button>
+        <button type="button" value="unsure">ما أعرف</button>
+      </div>
+    </div>
+
+    <div class="step" data-step="place" hidden>
+      <h2>آخر خطوة</h2>
+      <p class="note">حتى وزارة الصحة تعرف وين يزيد الاشتباه. ما نطلب اسم أو رقم تلفون.</p>
+      <fieldset><legend>المحافظة</legend><select id="gov"><option value="">اختار المحافظة</option></select></fieldset>
+      <fieldset><legend>جنس المريض</legend>
+        <div class="big two-col" data-name="sex"><button type="button" value="m">ذكر</button><button type="button" value="f">أنثى</button></div>
+      </fieldset>
+      <label class="consent"><input type="checkbox" id="consent" checked>أوافق على إرسال إجاباتي بدون اسم أو رقم تلفون، حتى تُستخدم بالإحصائيات العامة لوزارة الصحة.</label>
+      <p class="warn" id="place-msg" hidden>اختار المحافظة والجنس حتى تطلع النتيجة.</p>
+      <button type="button" id="finish">شوف النتيجة</button>
+    </div>
+  </div>
+
+  <div id="result" class="result" tabindex="-1" hidden></div>
+</section>
+
+<!-- ===================== STATS ===================== -->
+<section id="s-stats" hidden>
+  <p class="note">هذه أرقام من أشخاص استخدموا الفحص بهذا الموقع، وهي <b>مو حالات مؤكدة مختبرياً</b>. تفيد بمتابعة وين يزيد الاشتباه.</p>
+  <div id="stats-body"></div>
+</section>
+</main>
+
+<footer>
+  <p><b>مُعدّ لوزارة الصحة العراقية</b></p>
+  <p>برمجة: د. ميثم الطعّان · إشراف: أ.م.د. إيهاب مضر ميخائيل</p>
+  <p>هذا الموقع <b>أداة مساعدة للتوعية، مو أداة تشخيص</b>. يساعدك تقرر وين تروح، وما يغني عن الطبيب، وما يكدر يفرّق بين الفيروسي والبكتيري.</p>
+  <p>القواعد مبنية على: إرشادات منظمة الصحة العالمية لتشخيص وعلاج التهاب السحايا (2025)، وإرشادات NICE NG240 (2024).</p>
+  <p>ما نجمع أسماء أو أرقام تلفونات أو مواقع دقيقة. <a href="https://github.com/Maytham-altaan/meningitis-iq">الكود مفتوح</a></p>
+</footer>
+</div>
+
+<script src="triage.js"></script>
+<script>
+const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://meningitis-iq-api.maytham-m-aljubori.workers.dev';
+const $ = s => document.querySelector(s);
+const nf = n => Number(n || 0).toLocaleString('ar-IQ');
+
+const AGE_LABEL = { '<3m': 'أقل من 3 أشهر', '3-11m': '3–11 شهر', '1-4': '1–4 سنوات', '5-14': '5–14 سنة', '15-59': '15–59 سنة', '60+': '60+ سنة' };
+const SYM_LABEL = { focal: 'ضعف بجهة من الجسم', breath: 'صعوبة بالتنفس', irritable: 'متضايق طول الوقت (رضيع)', fever: 'حرارة', headache: 'صداع قوي', neck: 'تيبّس الرقبة', vomit: 'تقيؤ', light: 'انزعاج من الضوء', drowsy: 'نعاس أو تشوّش', seizure: 'اختلاج', rash: 'طفح ما يختفي بالضغط', fontanelle: 'يافوخ منتفخ (رضيع)', floppy: 'رخاوة (رضيع)', feed: 'ما يرضع (رضيع)', cry: 'بكاء غير طبيعي (رضيع)' };
+const WHY = {
+  rash: 'طفح جلدي ما يختفي بالضغط',
+  drowsy: 'نعاس شديد أو تشوّش أو ما يستجيب',
+  seizure: 'اختلاج (تشنّج)',
+  focal: 'ضعف بجهة من الجسم أو صعوبة بالكلام',
+  breath: 'صعوبة بالتنفس',
+  infant: 'علامة خطر عند الرضيع (يافوخ منتفخ، رخاوة، أو بكاء غير طبيعي)',
+  neck: 'تيبّس الرقبة مع حرارة أو صداع',
+  young_infant_fever: 'حرارة (أو برودة الجسم) عند طفل عمره أقل من 3 أشهر',
+  infant_fever_feed: 'رضيع عنده حرارة وما يرضع',
+  neck_only: 'تيبّس أو ألم بالرقبة',
+  fever_headache: 'حرارة مع صداع',
+  fever_vomit_light: 'حرارة مع تقيؤ أو انزعاج من الضوء',
+  infant_fever: 'رضيع عنده حرارة',
+  infant_signs: 'رضيع ما يرضع أو متضايق طول الوقت',
+  contact_sym: 'مخالطة مريض سحايا مع وجود أعراض',
+  contact: 'مخالطة مريض سحايا'
+};
+const LEVEL = {
+  red: { icon: '🔴', name: 'احتمال عالي', title: 'احتمال عالي: روح للطوارئ هسه',
+    body: '<p><b>لا تنتظر.</b> روح لأقرب طوارئ مستشفى فوراً، أو اتصل بالإسعاف. خلي أحد يرافق المريض، ولا تضيّع وقت بتجربة علاج بالبيت.</p><a class="cta call" href="tel:122">📞 اتصل بالإسعاف 122</a>' },
+  orange: { icon: '🟠', name: 'احتمال متوسط', title: 'احتمال متوسط: راجع الطبيب اليوم',
+    body: '<p>راجع طبيب، أو مركز صحي، أو طوارئ <b>خلال ساعات، مو باچر</b>. إذا ما تكدر توصل لطبيب، روح للطوارئ.</p><p>إذا ظهرت أي علامة خطر (طفح ما يختفي، نعاس أو تشوّش، اختلاج، تيبّس رقبة مع حرارة) روح للطوارئ فوراً.</p>' },
+  contact: { title: 'احتمال متوسط: راجع المركز الصحي اليوم',
+    body: '<p>ما عندك أعراض هسه، بس لأنك خالطت مريض، راجع المركز الصحي <b>اليوم</b> حتى يقرر الطبيب إذا تحتاج علاج وقائي (يحتاجه المخالط القريب إذا المرض بكتيري).</p><p>راقب نفسك 10 أيام. إذا طلعت حرارة أو صداع أو أي عرض، راجع الطبيب فوراً. لا تاخذ مضاد حيوي من نفسك.</p>' },
+  green: { icon: '🟢', name: 'احتمال قليل', title: 'احتمال قليل: آمن نسبياً تبقى بالبيت مع المراقبة',
+    body: '<p>ارتاح واشرب سوائل كافية. للحرارة: باراسيتامول حسب العمر والوزن. لا تعطي أسبرين للأطفال.</p><p>راقب المريض خلال اليومين الجايات. <b>إذا ظهرت أي علامة خطر روح للطوارئ فوراً</b>. وإذا الحرارة استمرت أكثر من يومين، أو الأعراض تزيد، راجع الطبيب.</p>' }
+};
+
+// scroll so the current screen starts just under the sticky tabs (main is static; the tabs' own offsetTop moves while stuck)
+function toTop() { const y = $('main').offsetTop - $('#tabs').offsetHeight - 8; if (scrollY > y) scrollTo(0, y); }
+
+/* ---------- tabs (hash routing; section ids differ from the hash so the page does not jump) ---------- */
+function route() {
+  const t = ['learn', 'check', 'stats'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'learn';
+  for (const s of document.querySelectorAll('main > section')) s.hidden = s.id !== 's-' + t;
+  for (const a of document.querySelectorAll('#tabs a')) a.hash === '#' + t ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  toTop();
+  if (t === 'stats') loadStats();
+}
+addEventListener('hashchange', route);
+
+/* ---------- step-by-step check: age -> danger signs -> symptoms -> contact -> governorate/sex -> result ---------- */
+const STEPS = ['age', 'danger', 'symptoms', 'contact', 'place'];
+let st = {}, hist = [], cur = null;
+$('#gov').insertAdjacentHTML('beforeend', GOVS.map(g => `<option>${g}</option>`).join(''));
+
+function go(step, back = false) {
+  if (!back && cur) hist.push(cur);
+  cur = step;
+  for (const s of document.querySelectorAll('.step')) s.hidden = s.dataset.step !== step;
+  $('#stepno').textContent = `الخطوة ${nf(STEPS.indexOf(step) + 1)} من ${nf(STEPS.length)}`;
+  $('#back').hidden = !hist.length;
+  $('#skip').hidden = step === 'place';
+  toTop();
+}
+const nextOf = step => STEPS[STEPS.indexOf(step) + 1];
+const picked = step => [...document.querySelectorAll(`[data-step=${step}] input:checked`)].map(c => c.value);
+const dangerShown = () => { $('#danger-banner').hidden = !picked('danger').length || !$('#result').hidden; };
+
+$('#back').onclick = () => { const p = hist.pop(); if (p) go(p, true); };
+
+for (const g of document.querySelectorAll('.big')) g.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  st[g.dataset.name] = b.value;
+  for (const x of g.children) x.setAttribute('aria-pressed', x === b);
+  if (g.dataset.name === 'age') {
+    const inf = isInfant(b.value);
+    for (const l of document.querySelectorAll('.inf')) { l.hidden = !inf; if (!inf) l.querySelector('input').checked = false; }
+    $('#fever-label').textContent = inf ? 'حرارة، أو جسمه بارد بشكل غير طبيعي' : 'حرارة (سخونة)';
+    dangerShown();
+    go('danger');
+  }
+  if (g.dataset.name === 'contact') go('place');
+});
+
+for (const s of document.querySelectorAll('.step')) {
+  s.querySelector('.next')?.addEventListener('click', () => go(nextOf(s.dataset.step)));
+  s.querySelector('.none')?.addEventListener('click', () => {
+    for (const c of s.querySelectorAll('input')) c.checked = false;
+    dangerShown();
+    go(nextOf(s.dataset.step));
+  });
+}
+document.querySelector('[data-step=danger]').addEventListener('change', dangerShown);
+$('#skip').onclick = () => { if (cur !== 'place') go('place'); };   // a danger sign was ticked: no need to finish the questions
+
+$('#finish').onclick = () => {
+  const gov = $('#gov').value;
+  $('#place-msg').hidden = !!(gov && st.sex);
+  if (!gov || !st.sex) return;
+  const a = {
+    id: crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2),
+    gov, age: st.age, sex: st.sex, contact: st.contact || 'na',
+    sym: [...picked('danger'), ...picked('symptoms')]
+  };
+  showResult(triage(a));
+  if ($('#consent').checked) { queue(a); flush(); }
+};
+
+function showResult(r) {
+  const contactOnly = r.level === 'orange' && r.why.length === 1 && r.why[0] === 'contact';
+  const L = contactOnly ? { ...LEVEL.orange, ...LEVEL.contact } : LEVEL[r.level];
+  const box = $('#result');
+  box.className = 'result ' + r.level;
+  box.innerHTML =
+    `<div class="meter" aria-hidden="true">${['green', 'orange', 'red'].map(k => `<span class="${k === r.level ? 'on ' + k : ''}">${LEVEL[k].icon} ${LEVEL[k].name}</span>`).join('')}</div>` +
+    `<h2>${L.title}</h2>${L.body}` +
+    (r.why.length ? `<p><b>ليش هالنتيجة؟</b></p><ul>${r.why.map(k => `<li>${WHY[k]}</li>`).join('')}</ul>` : '') +
+    `<p class="disclaimer">⚠️ هذه <b>أداة مساعدة، مو تشخيص</b>. ما تكدر تفرّق بين الفيروسي والبكتيري، والقرار النهائي للطبيب. إذا تحس الحالة خطيرة روح للطوارئ حتى لو النتيجة غير هيچ.</p>` +
+    `<button type="button" class="ghost" id="again">فحص شخص ثاني</button>`;
+  $('#wizard').hidden = true;
+  box.hidden = false;
+  dangerShown();
+  box.focus();
+  box.scrollIntoView({ block: 'start' });
+  $('#again').onclick = restart;
+}
+
+function restart() {
+  st = {}; hist = []; cur = null;
+  for (const c of document.querySelectorAll('.step input[type=checkbox]')) c.checked = false;
+  for (const b of document.querySelectorAll('.big button')) b.removeAttribute('aria-pressed');
+  $('#gov').value = '';
+  $('#result').hidden = true;
+  $('#wizard').hidden = false;
+  dangerShown();
+  go('age');
+}
+
+/* ---------- sending answers: queued in localStorage so a dropped connection does not lose them ---------- */
+const QKEY = 'mq-pending';
+const pending = () => JSON.parse(localStorage.getItem(QKEY) || '[]');
+const queue = a => localStorage.setItem(QKEY, JSON.stringify([...pending(), a].slice(-50)));
+let flushing = false;
+async function flush() {
+  if (flushing) return;
+  flushing = true;
+  try {
+    for (const a of pending()) {
+      const res = await fetch(API + '/submit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(a) });
+      if (res.status === 429 || res.status >= 500) { setTimeout(flush, 60000); break; }   // busy: retry in a minute, or next visit
+      localStorage.setItem(QKEY, JSON.stringify(pending().filter(p => p.id !== a.id)));   // stored, or rejected for good
+    }
+  } catch { /* offline: keep the queue */ }
+  flushing = false;
+}
+
+/* ---------- public statistics ---------- */
+let statsAt = 0;
+async function loadStats() {
+  if (Date.now() - statsAt < 60000) return;
+  const el = $('#stats-body');
+  if (!statsAt) el.innerHTML = '<p class="note">جاري التحميل…</p>';
+  try {
+    const res = await fetch(API + '/stats');
+    if (!res.ok) throw 0;
+    el.innerHTML = renderStats(await res.json());
+    statsAt = Date.now();
+  } catch { el.innerHTML = '<p class="note">تعذّر تحميل الأرقام. تأكد من الإنترنت وحاول مرة ثانية.</p>'; }
+}
+
+function bars(rows, extra) {   // rows: [label, n, ...]; one series, so one hue and no legend
+  const max = Math.max(1, ...rows.map(r => r[1]));
+  return `<table class="bars">${rows.map(r => `<tr title="${r[0]}: ${nf(r[1])}${extra ? ' · ' + extra(r) : ''}"><th>${r[0]}</th><td><span class="bar" style="width:${r[1] / max * 100}%"></span></td><td class="num">${nf(r[1])}${extra ? ` <small>${extra(r)}</small>` : ''}</td></tr>`).join('')}</table>`;
+}
+
+function renderStats(s) {
+  const tot = s.total || 0;
+  if (!tot) return '<p class="note">ماكو فحوصات بعد.</p>';
+  const pct = n => nf(Math.round((n || 0) / tot * 100)) + '٪';
+  const lv = s.level || {};
+  const tile = (k, n) => `<div class="tile"><span><i style="background:var(--${k})"></i>${LEVEL[k].name}</span><b>${nf(n)}</b><span>${pct(n)} من الفحوصات</span></div>`;
+
+  // last 14 days, Baghdad time (UTC+3, no daylight saving)
+  const days = [];
+  for (let i = 13; i >= 0; i--) days.push(new Date(Date.now() + 3 * 3600e3 - i * 864e5).toISOString().slice(0, 10));
+  const dmax = Math.max(1, ...days.map(d => (s.day || {})[d] || 0));
+  const dlabel = d => new Date(d + 'T12:00:00Z').toLocaleDateString('ar-IQ', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+  const cols = days.map(d => { const n = (s.day || {})[d] || 0; return `<div title="${dlabel(d)}: ${nf(n)}"><b>${n ? nf(n) : ''}</b><span style="height:${n / dmax * 100}%"></span></div>`; }).join('');
+
+  const gov = GOVS.map(g => [g, ...((s.gov || {})[g] || [0, 0])]).filter(r => r[1]).sort((a, b) => b[1] - a[1]);
+  const sx = s.sex || {};
+  return `
+    <div class="tiles">
+      <div class="tile"><span>مجموع الفحوصات</span><b>${nf(tot)}</b><span>ذكور ${nf(sx.m)} · إناث ${nf(sx.f)}</span></div>
+      ${tile('red', lv.red)}${tile('orange', lv.orange)}${tile('green', lv.green)}
+    </div>
+    <div class="card"><h3>يطابقون تعريف «الحالة المشتبهة» لمنظمة الصحة العالمية: ${nf(s.who)} <small>(${pct(s.who)})</small></h3>
+      <p class="note">حرارة مع تيبّس الرقبة أو تغيّر بالوعي، أو رضيع عنده حرارة ويافوخ منتفخ. هذا تصنيف للإحصاء فقط، مو تشخيص.</p></div>
+    <div class="card"><h3>الفحوصات يومياً (آخر 14 يوم)</h3>
+      <div class="cols">${cols}</div>
+      <div class="axis"><span style="text-align:start">${dlabel(days[0])}</span><span style="text-align:end">${dlabel(days[13])}</span></div>
+    </div>
+    <div class="card"><h3>حسب المحافظة</h3>${bars(gov, r => `عالي ${nf(r[2])}`)}</div>
+    <div class="card"><h3>حسب العمر</h3>${bars(AGES.map(a => [AGE_LABEL[a], (s.age || {})[a] || 0]))}</div>
+    <div class="card"><h3>الأعراض المختارة</h3>${bars(SYMPTOMS.map(k => [SYM_LABEL[k], (s.sym || {})[k] || 0]).sort((a, b) => b[1] - a[1]), r => pct(r[1]))}</div>
+    <p class="note">خالطوا مريض سحايا: ${nf(s.contact)} · آخر تحديث: ${new Date(s.updated).toLocaleString('ar-IQ', { timeZone: 'Asia/Baghdad', dateStyle: 'medium', timeStyle: 'short' })} (تتحدث كل بضع دقائق).<br>
+    البيانات المجمّعة مفتوحة للباحثين: <a href="${API}/stats">stats.json</a></p>`;
+}
+
+route();
+go('age');
+flush();
+</script>
+</body>
+</html>
