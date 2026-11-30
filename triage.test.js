@@ -1,6 +1,6 @@
 // node triage.test.js  — fails loudly if a referral rule breaks.
 const assert = require('assert');
-const { triage, whoSuspect } = require('./triage.js');
+const { triage, whoSuspect, prophylaxis, vaccines } = require('./triage.js');
 const L = (age, sym, contact = 'no') => triage({ age, sym, contact }).level;
 
 // high: danger signs on their own, any age
@@ -37,5 +37,37 @@ assert.equal(whoSuspect({ age: '60+', sym: ['fever', 'drowsy'] }), true);
 assert.equal(whoSuspect({ age: '3-11m', sym: ['fever', 'fontanelle'] }), true);
 assert.equal(whoSuspect({ age: '15-59', sym: ['fever', 'fontanelle'] }), false);
 assert.equal(whoSuspect({ age: '15-59', sym: ['neck', 'headache'] }), false);
+
+// preventive antibiotics for contacts
+const P = (pathogen, ctype) => prophylaxis({ contact: 'yes', pathogen, ctype });
+assert.equal(prophylaxis({ contact: 'no' }), null);
+assert.equal(prophylaxis({ contact: 'yes' }), 'ask', 'no details: health centre decides');
+assert.equal(P('meningo', ['home']), 'yes');
+assert.equal(P('meningo', ['kiss']), 'yes');
+assert.equal(P('meningo', ['hcw']), 'yes');
+assert.equal(P('meningo', ['nursery']), 'ask');
+assert.equal(P('meningo', ['casual']), 'no');
+assert.equal(P('hib', ['home']), 'no', 'Hib household with no vulnerable member');
+assert.equal(P('hib', ['home', 'home_child']), 'yes');
+assert.equal(P('unknown', ['home']), 'ask');
+assert.equal(P('unknown', ['casual']), 'no');
+assert.equal(P('viral', ['home', 'kiss']), 'no');
+assert.equal(P('pneumo', ['home']), 'no');
+
+// a well contact is sent today only when prophylaxis may be needed
+const C = (pathogen, ctype, sym = []) => triage({ age: '15-59', sym, contact: 'yes', pathogen, ctype }).level;
+assert.equal(C('meningo', ['home']), 'orange');
+assert.equal(C('viral', ['home']), 'green');
+assert.equal(C('meningo', ['casual']), 'green');
+assert.equal(C('viral', ['home'], ['fever']), 'orange', 'symptoms after any contact: doctor today');
+
+// vaccines
+assert.deepEqual(vaccines({ age: '1-4', risk: ['unvax'] }), ['child_schedule']);
+assert.deepEqual(vaccines({ age: '15-59', risk: ['unvax'] }), [], 'child schedule only for children');
+assert.deepEqual(vaccines({ age: '15-59', risk: ['hajj'] }), ['menacwy_hajj']);
+assert.deepEqual(vaccines({ age: '15-59', risk: ['spleen'] }), ['menacwy_risk', 'pcv']);
+assert.deepEqual(vaccines({ age: '15-59', risk: ['chronic'] }), ['pcv']);
+assert.deepEqual(vaccines({ age: '60+', risk: [] }), ['pcv']);
+assert.deepEqual(vaccines({ age: '15-59', risk: [] }), []);
 
 console.log('triage: all checks passed');

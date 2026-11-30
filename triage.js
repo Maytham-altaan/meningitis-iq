@@ -13,6 +13,11 @@ const SYMPTOMS = [...DANGER, ...INFANT_DANGER, ...MAIN, ...INFANT_MAIN];
 const AGES = ['<3m', '3-11m', '1-4', '5-14', '15-59', '60+'];
 const SEXES = ['m', 'f'];
 const CONTACT = ['yes', 'no', 'unsure', 'na'];   // na = skipped after a danger sign
+// contact details (asked only when contact = yes) and vaccine risk factors
+const PATHOGENS = ['meningo', 'hib', 'pneumo', 'viral', 'unknown'];
+const CONTACT_DETAILS = ['home', 'kiss', 'nursery', 'hcw', 'casual', 'home_child'];   // home_child: under-4 not fully vaccinated, or immunocompromised, at home (Hib)
+const RISKS = ['unvax', 'hajj', 'spleen', 'immuno', 'chronic'];
+const CHILD_AGES = ['<3m', '3-11m', '1-4', '5-14'];
 const GOVS = ['بغداد', 'البصرة', 'نينوى', 'أربيل', 'السليمانية', 'دهوك', 'حلبجة', 'كركوك', 'صلاح الدين', 'ديالى',
   'الأنبار', 'بابل', 'كربلاء', 'النجف', 'القادسية', 'واسط', 'ميسان', 'ذي قار', 'المثنى'];
 
@@ -38,10 +43,37 @@ function triage(a) {
   if (has('fever') && (has('vomit') || has('light'))) orange.push('fever_vomit_light');
   if (infant && has('fever')) orange.push('infant_fever');
   if (has('feed') || has('irritable')) orange.push('infant_signs');
-  if (a.contact === 'yes') orange.push(s.size ? 'contact_sym' : 'contact');
+  if (a.contact === 'yes') {
+    if (s.size) orange.push('contact_sym');                    // any symptom after contact: see a doctor
+    else if (prophylaxis(a) !== 'no') orange.push('contact');  // well, but may need preventive antibiotics today
+  }
   if (orange.length) return { level: 'orange', why: orange };
 
   return { level: 'green', why: [] };
+}
+
+// Preventive antibiotics for a well contact -> 'yes' | 'ask' (health centre / public health decides) | 'no' | null (no contact).
+// Meningococcal: close contacts in the 7 days before onset. Hib: household with an under-4 not fully vaccinated or an
+// immunocompromised member. Never for viral or pneumococcal meningitis. (CDC, NICE NG240, WHO 2025.)
+function prophylaxis(a) {
+  if (a.contact !== 'yes') return null;
+  if (!a.pathogen) return 'ask';                      // details not given: let the health centre decide
+  const c = new Set(a.ctype || []);
+  const close = c.has('home') || c.has('kiss') || c.has('hcw');
+  if (a.pathogen === 'meningo') return close ? 'yes' : c.has('nursery') ? 'ask' : 'no';
+  if (a.pathogen === 'hib') return c.has('home') && c.has('home_child') ? 'yes' : c.has('nursery') ? 'ask' : 'no';
+  if (a.pathogen === 'unknown') return close || c.has('nursery') ? 'ask' : 'no';
+  return 'no';                                         // viral, pneumococcal
+}
+
+// Vaccines to suggest -> codes. Not given to someone acutely ill (the page shows them only for medium/low results).
+function vaccines(a) {
+  const r = new Set(a.risk || []), out = [];
+  if (CHILD_AGES.includes(a.age) && r.has('unvax')) out.push('child_schedule');   // Hib, pneumococcal, MMR, BCG
+  if (r.has('hajj')) out.push('menacwy_hajj');
+  if (r.has('spleen') || r.has('immuno')) out.push('menacwy_risk');
+  if (r.has('spleen') || r.has('immuno') || r.has('chronic') || a.age === '60+') out.push('pcv');
+  return out;
 }
 
 // WHO surveillance definition of a suspected meningitis case (for the statistics, not shown as a diagnosis):
@@ -51,4 +83,4 @@ function whoSuspect(a) {
   return s.has('fever') && (s.has('neck') || s.has('drowsy') || s.has('fontanelle'));
 }
 
-if (typeof module === 'object') module.exports = { triage, whoSuspect, isInfant, SYMPTOMS, DANGER, INFANT_DANGER, MAIN, INFANT_MAIN, INFANT_SIGNS, AGES, SEXES, CONTACT, GOVS };
+if (typeof module === 'object') module.exports = { triage, whoSuspect, prophylaxis, vaccines, PATHOGENS, CONTACT_DETAILS, RISKS, isInfant, SYMPTOMS, DANGER, INFANT_DANGER, MAIN, INFANT_MAIN, INFANT_SIGNS, AGES, SEXES, CONTACT, GOVS };

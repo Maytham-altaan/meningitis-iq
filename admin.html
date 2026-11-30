@@ -63,6 +63,11 @@ addEventListener('hashchange', () => location.reload());
 const AGE_LABEL = { '<3m': 'أقل من 3 أشهر', '3-11m': '3–11 شهر', '1-4': '1–4 سنوات', '5-14': '5–14 سنة', '15-59': '15–59 سنة', '60+': '60+ سنة' };
 const SYM_LABEL = { focal: 'ضعف بجهة من الجسم', breath: 'صعوبة بالتنفس', irritable: 'متضايق طول الوقت (رضيع)', fever: 'حرارة', headache: 'صداع قوي', neck: 'تيبّس الرقبة', vomit: 'تقيؤ', light: 'انزعاج من الضوء', drowsy: 'نعاس أو تشوّش', seizure: 'اختلاج', rash: 'طفح ما يختفي بالضغط', fontanelle: 'يافوخ منتفخ (رضيع)', floppy: 'رخاوة (رضيع)', feed: 'ما يرضع (رضيع)', cry: 'بكاء غير طبيعي (رضيع)' };
 
+const PEP_LABEL = { yes: 'يحتاج علاج وقائي', ask: 'ممكن يحتاج (يقرره المركز الصحي)', no: 'ما يحتاج' };
+const PATH_LABEL = { meningo: 'المكورات السحائية', hib: 'المستدمية (Hib)', pneumo: 'المكورات الرئوية', viral: 'فيروسي', unknown: 'ما معروف' };
+const VAX_LABEL = { child_schedule: 'تكملة لقاحات الطفل', menacwy_hajj: 'السحايا الرباعي للحج والعمرة', menacwy_risk: 'المكورات السحائية (طحال أو مناعة)', pcv: 'المكورات الرئوية' };
+const pick = (labels, o) => Object.keys(labels).map(k => [labels[k], (o || {})[k] || 0]);
+
 function bars(rows, extra) {   // rows: [label, n, ...]; one series, so one hue and no legend
   const max = Math.max(1, ...rows.map(r => r[1]));
   return `<table class="bars">${rows.map(r => `<tr title="${r[0]}: ${nf(r[1])}${extra ? ' · ' + extra(r) : ''}"><th>${r[0]}</th><td><span class="bar" style="width:${r[1] / max * 100}%"></span></td><td class="num">${nf(r[1])}${extra ? ` <small>${extra(r)}</small>` : ''}</td></tr>`).join('')}</table>`;
@@ -98,6 +103,9 @@ function renderStats(s) {
     <div class="card"><h3>حسب المحافظة</h3>${bars(gov, r => `عالي ${nf(r[2])}`)}</div>
     <div class="card"><h3>حسب العمر</h3>${bars(AGES.map(a => [AGE_LABEL[a], (s.age || {})[a] || 0]))}</div>
     <div class="card"><h3>الأعراض المختارة</h3>${bars(SYMPTOMS.map(k => [SYM_LABEL[k], (s.sym || {})[k] || 0]).sort((a, b) => b[1] - a[1]), r => pct(r[1]))}</div>
+    <div class="card"><h3>المخالطين: العلاج الوقائي</h3>${bars(pick(PEP_LABEL, s.pep))}
+      <p class="note">نوع السحايا عند المريض اللي خالطوه:</p>${bars(pick(PATH_LABEL, s.pathogen))}</div>
+    <div class="card"><h3>اللقاحات المقترحة</h3>${bars(pick(VAX_LABEL, s.vax))}</div>
     <p class="note">خالطوا مريض سحايا: ${nf(s.contact)} · آخر تحديث: ${new Date(s.updated).toLocaleString('ar-IQ', { timeZone: 'Asia/Baghdad', dateStyle: 'medium', timeStyle: 'short' })} (تتحدث كل بضع دقائق).</p>`;
 }
 
