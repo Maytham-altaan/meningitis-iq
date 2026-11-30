@@ -1,5 +1,5 @@
 # التهاب السحايا — تعلّم وافحص نفسك
-**Meningitis: learn and check symptoms (Iraqi Arabic)** · prepared for the Iraqi Ministry of Health
+**Meningitis: learn and check symptoms (Iraqi Arabic)**
 
 - Site: https://maytham-altaan.github.io/meningitis-iq/
 - Idea: Dr. Ihab Mudher (د. إيهاب مضر)
