@@ -31,6 +31,7 @@
   <p class="disclaimer"><span>ℹ️</span><span>هذه <b>أداة مساعدة</b> للتوعية، <b>مو أداة تشخيص</b>. تساعدك تعرف وين تروح، والتشخيص يحدده الطبيب بالفحص والتحاليل.</span></p>
   
   <div id="danger-banner" class="alarm" hidden><span class="ico">🚑</span><div><b>هذه علامة خطر.</b> روح للطوارئ هسه أو اتصل بالإسعاف <a href="tel:911">911</a>.
+    <a class="hosp" id="hosp" href="https://www.google.com/maps/search/?api=1&amp;query=%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89+%D8%AD%D9%83%D9%88%D9%85%D9%8A+%D9%82%D8%B1%D9%8A%D8%A8+%D9%85%D9%86%D9%8A" target="_blank" rel="noopener">📍 أقرب مستشفى حكومي</a>
     <button type="button" class="ghost small" id="skip">شوف النتيجة هسه</button></div></div>
 
   <div id="wizard">
@@ -88,7 +89,7 @@
         <label class="inf"><input type="checkbox" value="fontanelle"><span>اليافوخ منتفخ (المنطقة الرخوة بالراس) <button type="button" class="fontbtn" id="fontbtn">شوف الرسم</button></span></label>
         <label class="inf"><input type="checkbox" value="floppy">خامل، بكاء ضعيف</label>
         <label class="inf"><input type="checkbox" value="cry">يبكي أكثر من المعتاد</label>
-        <label><input type="checkbox" value="rash">طفح جلدي (نقط حمر أو بنفسجية). شوف <a href="#learn/glasstest">فيديو فحص الكلاص</a> حتى تعرف الطفح الخطير</label>
+        <label><input type="checkbox" value="rash">طفح جلدي (نقط حمر أو بنفسجية). شوف <a href="#learn/glasstest" data-video="videos/4-glasstest-ar.mp4" data-poster="videos/4-glasstest.jpg">فيديو فحص الكلاص</a> حتى تعرف الطفح الخطير</label>
         <label class="other-opt"><input type="checkbox" value="other">غير ما ذكر: عنده أعراض ثانية مو من هذه</label>
       </div>
       <button type="button" class="next">التالي</button>
@@ -105,7 +106,6 @@
         <label class="adult"><input type="checkbox" value="light">يتضايق من الضوء</label>
         <label><input type="checkbox" value="vomit">تقيؤ (ترجيع)</label>
         <label class="inf"><input type="checkbox" value="feed">ما يرضع أو يرفض الأكل</label>
-        <label class="inf"><input type="checkbox" value="irritable">متضايق ويبچي طول الوقت</label>
         <label class="other-opt"><input type="checkbox" value="other">غير ما ذكر: أعراض ثانية (مثل الزكام، الكحة، الإسهال، أو ألم الجسم)</label>
       </div>
       <button type="button" class="next">التالي</button>
@@ -121,19 +121,6 @@
       </div>
     </div>
 
-    <div class="step" data-step="contactx" hidden>
-      <h2>شلون صارت المخالطة؟</h2>
-      <p class="note">اختار كل اللي ينطبق.</p>
-      <div class="checks">
-        <label><input type="checkbox" value="home">يعيش أو ينام ويا المريض بنفس البيت أو نفس الغرفة (مثل السكن الداخلي)</label>
-        <label><input type="checkbox" value="kiss">تقبيل من الفم</label>
-        <label><input type="checkbox" value="nursery">نفس صف الحضانة أو الروضة</label>
-        <label><input type="checkbox" value="hcw">كادر صحي تعرض لإفرازات فم المريض بدون كمامة</label>
-        <label><input type="checkbox" value="casual">زميل مدرسة أو شغل، جار، أو زيارة قصيرة</label>
-      </div>
-      <p class="warn" id="cx-msg" hidden>اختار شلون صارت المخالطة.</p>
-      <button type="button" id="cx-next">التالي</button>
-    </div>
   </div>
 
   <div id="result" class="result" tabindex="-1" hidden></div>
@@ -366,7 +353,17 @@
 #fontclose{display:block;margin:0 0 8px auto;margin-inline-start:0;font:inherit;font-size:1.3rem;line-height:1;font-weight:700;padding:0;width:44px;height:44px;border:0;border-radius:10px;background:#1f8a84;color:#fff;cursor:pointer}
 .fontbtn{font:inherit;font-size:.85em;margin-inline-start:6px;padding:4px 10px;border:1px solid #1f8a84;border-radius:8px;background:#fff;color:#1f7a73;cursor:pointer}
 </style>
-<script src="triage.js?v=20261201g"></script>
+<dialog id="viddlg" aria-label="فيديو تعليمي">
+  <button type="button" id="vidclose" aria-label="سكّر">✕</button>
+  <video id="vidplayer" controls playsinline preload="none" style="width:100%;border-radius:12px;display:block"></video>
+</dialog>
+<style>
+#viddlg{border:0;border-radius:16px;padding:12px;width:min(92vw,520px);max-height:90vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#viddlg::backdrop{background:rgba(0,0,0,.5)}
+#vidclose{display:block;margin:0 0 8px auto;margin-inline-start:0;font:inherit;font-size:1.3rem;line-height:1;font-weight:700;padding:0;width:44px;height:44px;border:0;border-radius:10px;background:#1f8a84;color:#fff;cursor:pointer}
+.hosp{display:inline-block;margin:8px 8px 0 0;padding:10px 16px;min-height:44px;box-sizing:border-box;border-radius:10px;background:#d64545;color:#fff!important;font-weight:700;text-decoration:none}
+</style>
+<script src="triage.js?v=20261201h"></script>
 <script>
 const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://meningitis-iq-api.maytham-m-aljubori.workers.dev';
 const $ = s => document.querySelector(s);
@@ -433,7 +430,7 @@ function route() {
 addEventListener('hashchange', route);
 
 /* ---------- step-by-step check: age -> sex -> symptoms? -> symptoms -> danger signs -> contact -> contact type -> governorate -> result ---------- */
-const STEPS = ['age', 'sex', 'has', 'symptoms', 'danger', 'contact', 'contactx', 'gov'];
+const STEPS = ['age', 'sex', 'has', 'symptoms', 'danger', 'contact', 'gov'];
 // governorate is the last question and only for people with symptoms; it is skipped when there are no symptoms
 let afterGov = null;
 const viaGov = fn => { if (st.has === 'yes' && !st.gov) { afterGov = fn; go('gov'); } else fn(); };
@@ -512,7 +509,7 @@ for (const g of document.querySelectorAll('.big')) g.addEventListener('click', e
     // only "other" twice, then no / don't know: same as the no-symptom path, no vaccine or antibiotic questions
     if (st.has === 'yes' && shortAfterOther(picked('danger'), picked('symptoms'), b.value)) return viaGov(() => finishShort(['other']));
     if (b.value !== 'yes') return viaGov(finish);
-    go('contactx');
+    return viaGov(finish);
   }
 });
 
@@ -526,13 +523,6 @@ for (const s of document.querySelectorAll('.step')) {
 }
 document.querySelector('[data-step=danger]').addEventListener('change', dangerShown);
 $('#skip').onclick = () => viaGov(finish);   // a danger sign was ticked: no need to finish the questions
-
-$('#cx-next').onclick = () => {
-  const ok = picked('contactx').length > 0;
-  $('#cx-msg').hidden = ok;
-  if (!ok) return;
-  viaGov(finish);
-};
 
 const newId = () => crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
 function submitAndShow(a, short = false) {
@@ -557,7 +547,6 @@ function finish() {
     id: newId(), gov, age: st.age, sex: st.sex, contact: st.contact || 'na',
     sym: [...new Set([...picked('danger'), ...picked('symptoms')])],
     epilepsy: epilepsy(),
-    ...(st.contact === 'yes' ? { ctype: picked('contactx') } : {}),
     risk: []
   });
 }
@@ -695,6 +684,22 @@ flush();
   $('#fontbtn').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); openFont(); });
   $('#fontclose').addEventListener('click', closeFont);
   dlg.addEventListener('click', e => { if (e.target === dlg) closeFont(); });
+}
+
+/* video popup: opens over the page and closes back to the same spot, answers kept */
+{
+  const dlg = $('#viddlg'), vp = $('#vidplayer');
+  let from = null;
+  const closeVid = () => { vp.pause(); vp.removeAttribute('src'); vp.removeAttribute('poster'); vp.load(); dlg.close(); if (from) from.focus({ preventScroll: true }); };
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[data-video]'); if (!a) return;
+    e.preventDefault(); from = a;
+    vp.poster = a.dataset.poster || ''; vp.src = a.dataset.video;
+    dlg.showModal();
+  });
+  $('#vidclose').addEventListener('click', closeVid);
+  dlg.addEventListener('click', e => { if (e.target === dlg) closeVid(); });
+  dlg.addEventListener('cancel', () => { vp.pause(); });
 }
 </script>
 </body>
