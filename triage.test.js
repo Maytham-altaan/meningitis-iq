@@ -111,8 +111,8 @@ assert.equal(prophylaxis({ contact: 'yes', when: 'd7', pathogen: 'meningo', ctyp
 assert.deepEqual(vaccines({ age: '1-4', risk: ['unvax'] }), ['child_schedule']);
 assert.deepEqual(vaccines({ age: '15-59', risk: ['unvax'] }), [], 'child schedule only for children');
 assert.deepEqual(vaccines({ age: '15-59', risk: ['hajj'] }), ['menacwy_hajj']);
-assert.deepEqual(vaccines({ age: '1-4', risk: ['hajj'] }), ['menacwy_hajj'], 'children 1 year and over going with family');
-assert.deepEqual(vaccines({ age: '3-11m', risk: ['hajj'] }), [], 'no Hajj question for babies under 1 year');
+for (const age of ['<3m', '3-11m', '1-4', '5-14']) assert.deepEqual(vaccines({ age, risk: ['hajj'] }), [], 'no Hajj question under 15');
+assert.deepEqual(vaccines({ age: '60+', risk: ['hajj'] }), ['menacwy_hajj', 'pcv']);
 assert.deepEqual(vaccines({ age: '15-59', risk: ['spleen'] }), ['menacwy_risk', 'pcv']);
 assert.deepEqual(vaccines({ age: '15-59', risk: ['chronic'] }), ['pcv']);
 assert.deepEqual(vaccines({ age: '60+', risk: [] }), ['pcv']);
