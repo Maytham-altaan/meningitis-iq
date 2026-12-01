@@ -64,14 +64,6 @@
       <button type="button" id="gov-next">التالي</button>
     </div>
 
-    <div class="step" data-step="chronic" hidden>
-      <h2>عنده مرض مزمن بالتنفس، مثل الربو أو COPD (انسداد الرئة المزمن)؟</h2>
-      <div class="big" data-name="chronic">
-        <button type="button" value="yes"><span class="em">🫁</span>نعم</button>
-        <button type="button" value="no"><span class="em">❌</span>لا</button>
-      </div>
-    </div>
-
     <div class="step" data-step="has" hidden>
       <h2>عند المريض أعراض هسه؟</h2>
       <div class="big rows" data-name="has">
@@ -91,13 +83,12 @@
           <label><input type="radio" name="epilepsy" value="no" checked>لا، هاي أول مرة أو ما أعرف</label>
           <label><input type="radio" name="epilepsy" value="yes">نعم، عنده صرع مشخّص أو اختلاجات سابقة</label>
         </div>
-        <label><input type="checkbox" value="focal"><span id="focal-label">ضعف بجهة من الجسم، اعوجاج بالوجه، أو صعوبة بالكلام</span></label>
-        <label><input type="checkbox" value="breath"><span>صعوبة تنفس جديدة وشديدة: تنفس سريع جداً، أنين، أو يوقف تنفسه <span id="breath-paren">(مو انسداد الأنف من الزكام، ومو ضيق النفس المعتاد عند مريض الربو أو أمراض الرئة المزمنة)</span><br><small class="note" id="chronic-note" hidden>عنده مرض بالتنفس، فبعض أعراض التنفس ممكن تكون من مرضه. لكن إذا تنفسه صار أسوأ فجأة أو مختلف عن المعتاد، علّم عليها.</small></span></label>
+        <label class="grown"><input type="checkbox" value="focal"><span id="focal-label">ضعف بجهة من الجسم، اعوجاج بالوجه، أو صعوبة بالكلام</span></label>
+        <label><input type="checkbox" value="breath"><span>صعوبة بالغة في التنفس (ملاحظة: بشرط أن الشخص غير مصاب بمرض تنفسي مثل الربو وتضيق القصبات)</span></label>
         <label class="inf"><input type="checkbox" value="fontanelle">اليافوخ منتفخ (المنطقة الرخوة بالراس)</label>
         <label class="inf"><input type="checkbox" value="floppy">رخو وخامل، جسمه مرتخي</label>
         <label class="inf"><input type="checkbox" value="cry">بكاء غير طبيعي: حاد، أو ضعيف، أو مستمر ما يسكت</label>
-        <p class="note">طفح جلدي ما يختفي عند الضغط بالكلاص (نقط حمر أو بنفسجية)؟ اضغط بكلاص شفاف على الطفح، وإذا بقى واضح علّم عليه.</p>
-        <label><input type="checkbox" value="rash">طفح جلدي (نقط حمر أو بنفسجية) ما يختفي عند الضغط بالكلاص</label>
+        <label><input type="checkbox" value="rash">طفح جلدي (نقط حمر أو بنفسجية). شوف <a href="#learn/glasstest">فيديو فحص الكلاص</a> حتى تعرف الطفح الخطير</label>
         <label class="other-opt"><input type="checkbox" value="other">غير ما ذكر: عنده أعراض ثانية مو من هذه</label>
       </div>
       <button type="button" class="next">التالي</button>
@@ -130,26 +121,8 @@
       </div>
     </div>
 
-    <div class="step" data-step="when" hidden>
-      <h2>إمتى آخر مرة خالطته؟</h2>
-      <div class="big rows" data-name="when">
-        <button type="button" value="d7"><span class="em">📅</span>خلال آخر 7 أيام</button>
-        <button type="button" value="d14"><span class="em">🗓️</span>قبل 8 إلى 14 يوم</button>
-        <button type="button" value="old"><span class="em">⏳</span>أكثر من أسبوعين</button>
-      </div>
-    </div>
-
     <div class="step" data-step="contactx" hidden>
-      <h2>شنو نوع السحايا عند المريض اللي خالطه؟</h2>
-      <p class="note">إذا الطبيب أو دائرة الصحة گالولكم. إذا ما تعرف، اختار «ما أعرف».</p>
-      <div class="big rows" data-name="pathogen">
-        <button type="button" value="meningo"><span class="em">🦠</span>بكتيري: المكورات السحائية (السحائي)</button>
-        <button type="button" value="hib"><span class="em">🦠</span>بكتيري: المستدمية (Hib)</button>
-        <button type="button" value="pneumo"><span class="em">🦠</span>بكتيري: المكورات الرئوية</button>
-        <button type="button" value="viral"><span class="em">🧬</span>فيروسي</button>
-        <button type="button" value="unknown"><span class="em">🤔</span>ما أعرف، أو بعده ما معروف</button>
-      </div>
-      <h2 class="sub-q">شلون صارت المخالطة؟</h2>
+      <h2>شلون صارت المخالطة؟</h2>
       <p class="note">اختار كل اللي ينطبق.</p>
       <div class="checks">
         <label><input type="checkbox" value="home">يعيش أو ينام ويا المريض بنفس البيت أو نفس الغرفة (مثل السكن الداخلي)</label>
@@ -157,7 +130,6 @@
         <label><input type="checkbox" value="nursery">نفس صف الحضانة أو الروضة</label>
         <label><input type="checkbox" value="hcw">كادر صحي تعرض لإفرازات فم المريض بدون كمامة</label>
         <label><input type="checkbox" value="casual">زميل مدرسة أو شغل، جار، أو زيارة قصيرة</label>
-        <label id="home-child" hidden><input type="checkbox" value="home_child">بالبيت طفل عمره أقل من 4 سنوات ما مكمّل لقاحاته (أو ما متأكدين)، أو شخص مناعته ضعيفة</label>
       </div>
       <p class="warn" id="cx-msg" hidden>اختار شلون صارت المخالطة.</p>
       <button type="button" id="cx-next">التالي</button>
@@ -213,7 +185,7 @@
     <video controls playsinline preload="none" poster="videos/2-brudzinski.jpg" src="videos/2-brudzinski-ar.mp4" style="width:100%;max-width:480px;border-radius:12px;display:block;margin:0 0 12px"></video>
     <p class="note" style="margin:0 0 4px">٣. علامة كيرنيج</p>
     <video controls playsinline preload="none" poster="videos/3-kernig.jpg" src="videos/3-kernig-ar.mp4" style="width:100%;max-width:480px;border-radius:12px;display:block;margin:0 0 12px"></video>
-    <p class="note" style="margin:0 0 4px">٤. فحص الكلاص للطفح</p>
+    <p class="note" style="margin:0 0 4px" id="glasstest">٤. فحص الكلاص للطفح</p>
     <video controls playsinline preload="none" poster="videos/4-glasstest.jpg" src="videos/4-glasstest-ar.mp4" style="width:100%;max-width:480px;border-radius:12px;display:block;margin:0 0 12px"></video>
   </details>
 
@@ -377,7 +349,7 @@
 </footer>
 </div>
 
-<script src="triage.js?v=20261201c"></script>
+<script src="triage.js?v=20261201d"></script>
 <script>
 const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://meningitis-iq-api.maytham-m-aljubori.workers.dev';
 const $ = s => document.querySelector(s);
@@ -443,8 +415,8 @@ function route() {
 }
 addEventListener('hashchange', route);
 
-/* ---------- step-by-step check: age -> sex -> governorate -> chronic lung disease -> danger signs -> symptoms -> contact -> result ---------- */
-const STEPS = ['age', 'sex', 'chronic', 'has', 'symptoms', 'danger', 'contact', 'when', 'contactx', 'gov'];
+/* ---------- step-by-step check: age -> sex -> symptoms? -> symptoms -> danger signs -> contact -> contact type -> governorate -> result ---------- */
+const STEPS = ['age', 'sex', 'has', 'symptoms', 'danger', 'contact', 'contactx', 'gov'];
 // governorate is the last question and only for people with symptoms; it is skipped when there are no symptoms
 let afterGov = null;
 const viaGov = fn => { if (st.has === 'yes' && !st.gov) { afterGov = fn; go('gov'); } else fn(); };
@@ -472,9 +444,10 @@ const AGE_NOTES = {
   older: 'عند كبار السن ممكن ما تطلع حرارة أو تيبّس رقبة. التشوّش الجديد لوحده كافي حتى تراجع طبيب.'
 };
 function applyAgeBand(age) {
-  const baby = isInfant(age), older = age === '60+';
+  const baby = isInfant(age), older = age === '60+', kid = !older && age !== '15-59';
   for (const l of document.querySelectorAll('.adult')) { l.hidden = baby; if (baby) l.querySelector('input').checked = false; }
-  $('#drowsy-label').textContent = older ? 'نعاس شديد، تشوّش أو نسيان جديد، تغيّر بالسلوك، أو صعب تگعّده وما يستجيب' : 'نعاس شديد، تشوّش، أو صعب تگعّده وما يستجيب';
+  for (const l of document.querySelectorAll('.grown')) { l.hidden = kid; if (kid) l.querySelector('input').checked = false; }   // one-sided weakness / face droop / speech difficulty: asked for adults only
+  $('#drowsy-label').textContent = older ? 'نعاس شديد، تشوّش أو نسيان جديد، تغيّر بالسلوك، أو صعب تگعّده وما يستجيب' : kid ? 'ينام أكثر من المعتاد' : 'نعاس شديد، تشوّش، أو صعب تگعّده وما يستجيب';
   $('#focal-label').textContent = older ? 'ضعف جديد بجهة من الجسم، سقطة، اعوجاج بالوجه، أو صعوبة بالكلام' : 'ضعف بجهة من الجسم، اعوجاج بالوجه، أو صعوبة بالكلام';
   const n = baby ? AGE_NOTES.baby : age === '1-4' ? AGE_NOTES.toddler : older ? AGE_NOTES.older : '';
   $('#age-note').textContent = n; $('#age-note').hidden = !n;
@@ -509,8 +482,7 @@ for (const g of document.querySelectorAll('.big')) g.addEventListener('click', e
     dangerShown();
     go('sex');
   }
-  if (g.dataset.name === 'sex') go('chronic');
-  if (g.dataset.name === 'chronic') { $('#chronic-note').hidden = b.value !== 'yes'; $('#breath-paren').hidden = b.value === 'yes'; go('has'); }
+  if (g.dataset.name === 'sex') go('has');
   if (g.dataset.name === 'has') {
     if (b.value === 'no') {   // no symptoms: straight to contact (prophylaxis) and vaccine questions
       for (const c of document.querySelectorAll('[data-step=danger] input, [data-step=symptoms] input')) c.checked = false;
@@ -523,12 +495,7 @@ for (const g of document.querySelectorAll('.big')) g.addEventListener('click', e
     // only "other" twice, then no / don't know: same as the no-symptom path, no vaccine or antibiotic questions
     if (st.has === 'yes' && shortAfterOther(picked('danger'), picked('symptoms'), b.value)) return viaGov(() => finishShort(['other']));
     if (b.value !== 'yes') return viaGov(finish);
-    go('when');
-  }
-  if (g.dataset.name === 'when') { if (b.value === 'old') return viaGov(finish); go('contactx'); }
-  if (g.dataset.name === 'pathogen') {
-    $('#home-child').hidden = b.value !== 'hib';
-    if (b.value !== 'hib') $('#home-child input').checked = false;
+    go('contactx');
   }
 });
 
@@ -547,7 +514,6 @@ $('#cx-next').onclick = () => {
   const ok = picked('contactx').length > 0;
   $('#cx-msg').hidden = ok;
   if (!ok) return;
-  st.pathogen ||= 'unknown';
   viaGov(finish);
 };
 
@@ -564,17 +530,17 @@ $('#gov-next').onclick = () => {
   st.gov = g;
   if (afterGov) { const f = afterGov; afterGov = null; f(); }
 };
+// choosing a governorate goes straight to the next screen; the Next button stays as a fallback
+$('#gov').onchange = () => { if ($('#gov').value) $('#gov-next').click(); };
 
-// governorate and sex were asked at the start; the chronic-lung answer only adds a note, it never changes the result
+// governorate is the last question and only for people with symptoms; sex was asked at the start
 function finish() {
   const gov = st.gov || '';
-  const recent = st.contact === 'yes' && st.when !== 'old';
   submitAndShow({
     id: newId(), gov, age: st.age, sex: st.sex, contact: st.contact || 'na',
     sym: [...new Set([...picked('danger'), ...picked('symptoms')])],
     epilepsy: epilepsy(),
-    ...(st.contact === 'yes' ? { when: st.when || 'd7' } : {}),
-    ...(recent ? { pathogen: st.pathogen || 'unknown', ctype: picked('contactx') } : {}),
+    ...(st.contact === 'yes' ? { ctype: picked('contactx') } : {}),
     risk: []
   });
 }
@@ -653,8 +619,6 @@ function restart() {
   for (const c of document.querySelectorAll('.step input[type=checkbox]:not(#consent)')) c.checked = false;   // keep the person's consent choice
   for (const b of document.querySelectorAll('.big button')) b.removeAttribute('aria-pressed');
   $('#gov').value = '';
-  $('#chronic-note').hidden = true; $('#breath-paren').hidden = false;
-  $('#home-child').hidden = true;
   $('#result').hidden = true;
   $('#wizard').hidden = false;
   dangerShown();
@@ -707,3 +671,4 @@ flush();
 </script>
 </body>
 </html>
+
