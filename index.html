@@ -430,7 +430,11 @@ function route() {
 addEventListener('hashchange', route);
 
 /* ---------- step-by-step check: age -> sex -> governorate -> chronic lung disease -> danger signs -> symptoms -> contact -> result ---------- */
-const STEPS = ['age', 'sex', 'gov', 'chronic', 'has', 'symptoms', 'danger', 'contact', 'when', 'contactx'];
+const STEPS = ['age', 'sex', 'chronic', 'has', 'symptoms', 'danger', 'contact', 'when', 'contactx', 'gov'];
+// governorate is the last question and only for people with symptoms; it is skipped when there are no symptoms
+let afterGov = null;
+const viaGov = fn => { if (st.has === 'yes' && !st.gov) { afterGov = fn; go('gov'); } else fn(); };
+const pathSteps = () => STEPS.filter(s => st.has !== 'no' || !['symptoms', 'danger', 'gov'].includes(s));
 let st = {}, hist = [], cur = null;
 $('#gov').insertAdjacentHTML('beforeend', GOVS.map(g => `<option>${g}</option>`).join(''));
 
@@ -438,8 +442,9 @@ function go(step, back = false) {
   if (!back && cur) hist.push(cur);
   cur = step;
   for (const s of document.querySelectorAll('.step')) s.hidden = s.dataset.step !== step;
-  $('#stepno').textContent = `${nf(STEPS.indexOf(step) + 1)} / ${nf(STEPS.length)}`;
-  $('#pfill').style.width = (STEPS.indexOf(step) + 1) / STEPS.length * 100 + '%';
+  const P = pathSteps(), n = P.indexOf(step) + 1;
+  $('#stepno').textContent = `${nf(n)} / ${nf(P.length)}`;
+  $('#pfill').style.width = n / P.length * 100 + '%';
   $('#wizard').classList.toggle('back', back);
   $('#back').hidden = !hist.length;
   if (hist.length || back) glideTo($('#danger-banner').hidden ? $('#wizard') : $('#danger-banner'));
@@ -478,7 +483,7 @@ for (const g of document.querySelectorAll('.big')) g.addEventListener('click', e
     dangerShown();
     go('sex');
   }
-  if (g.dataset.name === 'sex') go('gov');
+  if (g.dataset.name === 'sex') go('chronic');
   if (g.dataset.name === 'chronic') { $('#chronic-note').hidden = b.value !== 'yes'; $('#breath-paren').hidden = b.value === 'yes'; go('has'); }
   if (g.dataset.name === 'has') {
     if (b.value === 'no') {   // no symptoms: straight to contact (prophylaxis) and vaccine questions
@@ -490,11 +495,11 @@ for (const g of document.querySelectorAll('.big')) g.addEventListener('click', e
   if (g.dataset.name === 'contact') {
     if (st.has === 'no' && b.value !== 'yes') return finishShort();   // no symptoms, no / unknown contact: answer now
     // only "other" twice, then no / don't know: same as the no-symptom path, no vaccine or antibiotic questions
-    if (st.has === 'yes' && shortAfterOther(picked('danger'), picked('symptoms'), b.value)) return finishShort(['other']);
-    if (b.value !== 'yes') return finish();
+    if (st.has === 'yes' && shortAfterOther(picked('danger'), picked('symptoms'), b.value)) return viaGov(() => finishShort(['other']));
+    if (b.value !== 'yes') return viaGov(finish);
     go('when');
   }
-  if (g.dataset.name === 'when') { if (b.value === 'old') return finish(); go('contactx'); }
+  if (g.dataset.name === 'when') { if (b.value === 'old') return viaGov(finish); go('contactx'); }
   if (g.dataset.name === 'pathogen') {
     $('#home-child').hidden = b.value !== 'hib';
     if (b.value !== 'hib') $('#home-child input').checked = false;
@@ -510,14 +515,14 @@ for (const s of document.querySelectorAll('.step')) {
   });
 }
 document.querySelector('[data-step=danger]').addEventListener('change', dangerShown);
-$('#skip').onclick = () => finish();   // a danger sign was ticked: no need to finish the questions
+$('#skip').onclick = () => viaGov(finish);   // a danger sign was ticked: no need to finish the questions
 
 $('#cx-next').onclick = () => {
   const ok = picked('contactx').length > 0;
   $('#cx-msg').hidden = ok;
   if (!ok) return;
   st.pathogen ||= 'unknown';
-  finish();
+  viaGov(finish);
 };
 
 const newId = () => crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
@@ -531,12 +536,12 @@ $('#gov-next').onclick = () => {
   $('#gov-msg').hidden = !!g;
   if (!g) return;
   st.gov = g;
-  go('chronic');
+  if (afterGov) { const f = afterGov; afterGov = null; f(); }
 };
 
 // governorate and sex were asked at the start; the chronic-lung answer only adds a note, it never changes the result
 function finish() {
-  const gov = st.gov;
+  const gov = st.gov || '';
   const recent = st.contact === 'yes' && st.when !== 'old';
   submitAndShow({
     id: newId(), gov, age: st.age, sex: st.sex, contact: st.contact || 'na',
@@ -549,7 +554,7 @@ function finish() {
 
 // no symptoms and no / unknown contact: nothing more to ask
 function finishShort(sym = []) {
-  submitAndShow({ id: newId(), gov: st.gov, age: st.age, sex: st.sex, contact: st.contact, sym, risk: [] }, true);
+  submitAndShow({ id: newId(), gov: st.gov || '', age: st.age, sex: st.sex, contact: st.contact, sym, risk: [] }, true);
 }
 
 // risk gauge: three arcs (low / medium / high) and a needle that swings to the level
@@ -616,7 +621,7 @@ function showResult(r, a, short = false) {
 }
 
 function restart() {
-  st = {}; hist = []; cur = null;
+  st = {}; hist = []; cur = null; afterGov = null;
   for (const c of document.querySelectorAll('.step input[type=checkbox]:not(#consent)')) c.checked = false;   // keep the person's consent choice
   for (const b of document.querySelectorAll('.big button')) b.removeAttribute('aria-pressed');
   $('#gov').value = '';
