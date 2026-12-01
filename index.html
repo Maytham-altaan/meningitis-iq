@@ -328,7 +328,7 @@
     <p class="note">اختار كل اللي ينطبق، أو لا تختار شي.</p>
     <div class="checks" id="v-risk">
       <label id="v-kid" hidden><input type="checkbox" value="unvax">لقاحات الطفل مو كاملة حسب الجدول، أو ما متأكدين</label>
-      <label id="v-hajj"><input type="checkbox" value="hajj">ناوي يروح حج أو عمرة (لو ويا أهله)</label>
+      <label id="v-hajj"><input type="checkbox" value="hajj">ناوي يروح حج أو عمرة</label>
       <label><input type="checkbox" value="spleen">طحاله مشال أو ما يشتغل، أو عنده فقر الدم المنجلي</label>
       <label><input type="checkbox" value="immuno">مناعته ضعيفة: علاج كيمياوي، أدوية تثبط المناعة، أو نقص مناعة</label>
       <label><input type="checkbox" value="chronic">عنده مرض مزمن: قلب، رئة، كلى، كبد، أو سكري</label>
@@ -349,7 +349,7 @@
 </footer>
 </div>
 
-<script src="triage.js?v=20261201d"></script>
+<script src="triage.js?v=20261201e"></script>
 <script>
 const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://meningitis-iq-api.maytham-m-aljubori.workers.dev';
 const $ = s => document.querySelector(s);
@@ -653,7 +653,7 @@ $('#v-age').addEventListener('click', e => {
   for (const x of $('#v-age').children) x.setAttribute('aria-pressed', x === b);
   const inf = isInfant(vAge);
   $('#v-kid').hidden = !CHILD_AGES.includes(vAge);
-  $('#v-hajj').hidden = inf;
+  $('#v-hajj').hidden = CHILD_AGES.includes(vAge);   // Hajj/Umrah question only for 15+
   for (const l of [$('#v-kid'), $('#v-hajj')]) if (l.hidden) l.querySelector('input').checked = false;
 });
 $('#v-go').onclick = () => {
