@@ -86,6 +86,11 @@
       <div class="checks danger-list">
         <label><input type="checkbox" value="drowsy"><span id="drowsy-label">نعاس شديد، تشوّش، أو صعب تگعّده وما يستجيب</span></label>
         <label><input type="checkbox" value="seizure">اختلاج (تشنّج): حركات لا إرادية بالجسم، وأثناءها يكون فاقد الوعي أو ما يرد عليك لو ناديته (مو الرجفة أو البرداية اللي تصير ويا السخونة)</label>
+        <div id="sz-hx" hidden style="margin:4px 28px 8px">
+          <p class="note">هل صارت عنده اختلاجات من قبل، أو عنده صرع مشخّص؟</p>
+          <label><input type="radio" name="epilepsy" value="no" checked>لا، هاي أول مرة أو ما أعرف</label>
+          <label><input type="radio" name="epilepsy" value="yes">نعم، عنده صرع مشخّص أو اختلاجات سابقة</label>
+        </div>
         <label><input type="checkbox" value="focal"><span id="focal-label">ضعف بجهة من الجسم، اعوجاج بالوجه، أو صعوبة بالكلام</span></label>
         <label><input type="checkbox" value="breath"><span>صعوبة تنفس جديدة وشديدة: تنفس سريع جداً، أنين، أو يوقف تنفسه <span id="breath-paren">(مو انسداد الأنف من الزكام، ومو ضيق النفس المعتاد عند مريض الربو أو أمراض الرئة المزمنة)</span><br><small class="note" id="chronic-note" hidden>عنده مرض بالتنفس، فبعض أعراض التنفس ممكن تكون من مرضه. لكن إذا تنفسه صار أسوأ فجأة أو مختلف عن المعتاد، علّم عليها.</small></span></label>
         <label class="inf"><input type="checkbox" value="fontanelle">اليافوخ منتفخ (المنطقة الرخوة بالراس)</label>
@@ -372,7 +377,7 @@
 </footer>
 </div>
 
-<script src="triage.js?v=20261130i"></script>
+<script src="triage.js?v=20261201a"></script>
 <script>
 const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://meningitis-iq-api.maytham-m-aljubori.workers.dev';
 const $ = s => document.querySelector(s);
@@ -382,6 +387,7 @@ const WHY = {
   rash: 'طفح جلدي ما يختفي بالضغط',
   drowsy: 'نعاس شديد أو تشوّش أو ما يستجيب',
   seizure: 'اختلاج (تشنّج)',
+  seizure_known: 'اختلاج عند شخص عنده صرع مشخّص أو اختلاجات سابقة',
   focal: 'ضعف بجهة من الجسم أو صعوبة بالكلام',
   breath: 'صعوبة تنفس جديدة وشديدة',
   infant: 'علامة خطر عند الرضيع (يافوخ منتفخ، رخاوة، أو بكاء غير طبيعي)',
@@ -470,8 +476,11 @@ function applyAgeBand(age) {
   const n = baby ? AGE_NOTES.baby : age === '1-4' ? AGE_NOTES.toddler : older ? AGE_NOTES.older : '';
   $('#age-note').textContent = n; $('#age-note').hidden = !n;
 }
-const picked = step => [...document.querySelectorAll(`[data-step=${step}] input:checked`)].map(c => c.value);
-const dangerShown = () => { $('#danger-banner').hidden = !picked('danger').filter(k => k !== 'other').length || !$('#result').hidden; };
+const picked = step => [...document.querySelectorAll(`[data-step=${step}] input[type=checkbox]:checked`)].map(c => c.value);
+const epilepsy = () => picked('danger').includes('seizure') && $('#sz-hx input[value=yes]').checked;
+const szHx = () => { const on = picked('danger').includes('seizure'); $('#sz-hx').hidden = !on; if (!on) $('#sz-hx input[value=no]').checked = true; };
+// a seizure with known epilepsy is not an emergency by itself (NHS: a first-time seizure is), so the red banner follows the same rule
+const dangerShown = () => { szHx(); $('#danger-banner').hidden = !picked('danger').filter(k => k !== 'other' && !(k === 'seizure' && epilepsy())).length || !$('#result').hidden; };
 
 $('#back').onclick = () => { const p = hist.pop(); if (p) go(p, true); };
 
@@ -551,6 +560,7 @@ function finish() {
   submitAndShow({
     id: newId(), gov, age: st.age, sex: st.sex, contact: st.contact || 'na',
     sym: [...new Set([...picked('danger'), ...picked('symptoms')])],
+    epilepsy: epilepsy(),
     ...(st.contact === 'yes' ? { when: st.when || 'd7' } : {}),
     ...(recent ? { pathogen: st.pathogen || 'unknown', ctype: picked('contactx') } : {}),
     risk: []
