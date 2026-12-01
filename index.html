@@ -363,7 +363,7 @@
 #vidclose{display:block;margin:0 0 8px auto;margin-inline-start:0;font:inherit;font-size:1.3rem;line-height:1;font-weight:700;padding:0;width:44px;height:44px;border:0;border-radius:10px;background:#1f8a84;color:#fff;cursor:pointer}
 .hosp{display:inline-block;margin:8px 8px 0 0;padding:10px 16px;min-height:44px;box-sizing:border-box;border-radius:10px;background:#d64545;color:#fff!important;font-weight:700;text-decoration:none}
 </style>
-<script src="triage.js?v=20261201h"></script>
+<script src="triage.js?v=20261201i"></script>
 <script>
 const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://meningitis-iq-api.maytham-m-aljubori.workers.dev';
 const $ = s => document.querySelector(s);
@@ -376,6 +376,7 @@ const WHY = {
   two_signs: 'علامتين أو أكثر من علامات التهاب السحايا',
   sign_contact: 'علامة وحدة مع مخالطة مريض سحايا مشخّص',
   one_sign: 'علامة وحدة فقط من علامات التهاب السحايا',
+  one_sign_low: 'علامة وحدة فقط، واحتمال التهاب السحايا قليل',
   rash_only: 'طفح ما يختفي بالضغط، علامة وحدة',
   focal: 'ضعف بجهة من الجسم أو صعوبة بالكلام',
   breath: 'صعوبة تنفس جديدة وشديدة',
@@ -598,6 +599,7 @@ function showResult(r, a, short = false) {
   const key = contactOnly ? 'contact' : noSym ? ({ unsure: 'watch', yes: 'late' }[a.contact] || 'well') : null;
   const L = { ...LEVEL[r.level], ...(key ? LEVEL[key] : {}) };
   if (r.why.includes('rash_only')) L.body = '<p>طفح ما يختفي بالضغط علامة مهمة. احتمال إصابتك بالسحايا من علامة وحدة قليل، بس لازم تتشيك اليوم. وإذا ظهرت أي علامة ثانية روح للطوارئ فوراً.</p>' + L.body;
+  if (r.why.includes('one_sign_low')) L.body = '<p>عندك علامة وحدة بس، فاحتمال التهاب السحايا قليل. إذا ظهرت علامة ثانية، أو الحالة ساءت، راجع الطبيب.</p>' + L.body;
   if (onlyOther) L.body = '<p>الأعراض اللي ذكرتها مو من علامات التهاب السحايا.</p>' + L.body;
   const box = $('#result');
   box.className = 'result ' + r.level;
