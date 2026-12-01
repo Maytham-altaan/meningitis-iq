@@ -29,7 +29,7 @@ const CS = (sym, when = 'd7') => triage({ age: '15-59', sym, contact: 'yes', whe
 assert.equal(CS(['fever']).level, 'red');
 assert.equal(CS(['rash']).level, 'red');
 assert.deepEqual(CS(['fever']).why, ['sign_contact']);
-assert.equal(CS(['fever'], 'old').level, 'orange', 'contact over 2 weeks ago does not count');
+assert.equal(CS(['fever'], 'old').level, 'red', 'a contact counts whenever it happened');
 assert.equal(CS([]).level, 'orange', 'contact without symptoms: get checked');
 assert.equal(CS(['other']).level, 'orange');
 
@@ -101,10 +101,10 @@ assert.equal(whoSuspect({ age: '15-59', sym: ['other', 'fever'] }), false);
 const W = (when, sym = []) => triage({ age: '15-59', sym, contact: 'yes', when, pathogen: 'meningo', ctype: ['home'] }).level;
 assert.equal(W('d7'), 'orange');
 assert.equal(W('d14'), 'orange');
-assert.equal(W('old'), 'green', 'over 2 weeks, no symptoms: no problem');
+assert.equal(W('old'), 'orange', 'timing no longer asked: any contact gets checked');
 assert.equal(W('old', ['fever', 'headache']), 'red', 'symptoms still judged on their own');
-assert.equal(W('old', ['fever']), 'orange', 'old contact adds nothing');
-assert.equal(prophylaxis({ contact: 'yes', when: 'old', pathogen: 'meningo', ctype: ['home'] }), 'no');
+assert.equal(W('old', ['fever']), 'red', 'one sign plus a contact, however old: red');
+assert.equal(prophylaxis({ contact: 'yes', when: 'old', pathogen: 'meningo', ctype: ['home'] }), 'yes', 'timing no longer withholds prophylaxis');
 assert.equal(prophylaxis({ contact: 'yes', when: 'd7', pathogen: 'meningo', ctype: ['home'] }), 'yes');
 
 // vaccines
@@ -144,3 +144,4 @@ for (const age of AGES) for (const sym of subs(pool)) for (const epilepsy of [fa
 }
 
 console.log('triage: all checks passed');
+
