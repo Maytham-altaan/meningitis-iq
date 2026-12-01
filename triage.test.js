@@ -1,6 +1,6 @@
 // node triage.test.js  — fails loudly if a referral rule breaks.
 const assert = require('assert');
-const { triage, whoSuspect, prophylaxis, vaccines } = require('./triage.js');
+const { triage, whoSuspect, prophylaxis, vaccines, AGES } = require('./triage.js');
 const L = (age, sym, contact = 'no') => triage({ age, sym, contact }).level;
 
 // high: danger signs on their own, any age
@@ -10,6 +10,20 @@ assert.equal(L('15-59', ['neck', 'fever']), 'red');
 assert.equal(L('5-14', ['neck', 'headache']), 'red');
 assert.equal(L('<3m', ['fever']), 'red', 'any fever (or low temperature) under 3 months');
 assert.equal(L('3-11m', ['fever', 'feed']), 'red');
+
+// seizures (NHS: a first-time seizure is an emergency): known epilepsy = not red alone, still red with other danger signs
+const E = (age, sym, epilepsy) => triage({ age, sym, contact: 'no', epilepsy });
+assert.equal(E('15-59', ['seizure'], false).level, 'red', 'first-time seizure');
+assert.equal(E('15-59', ['seizure'], undefined).level, 'red', 'unknown history counts as first-time');
+assert.equal(E('15-59', ['seizure'], true).level, 'orange', 'known epilepsy: not an emergency by itself');
+assert.deepEqual(E('15-59', ['seizure'], true).why, ['seizure_known']);
+assert.equal(E('15-59', ['seizure', 'rash'], true).level, 'red');
+assert.equal(E('15-59', ['seizure', 'drowsy'], true).level, 'red');
+assert.equal(E('15-59', ['seizure', 'neck', 'fever'], true).level, 'red');
+assert.equal(E('15-59', ['seizure', 'fever'], true).level, 'orange');
+assert.equal(E('3-11m', ['seizure'], true).level, 'orange');
+assert.equal(E('3-11m', ['seizure', 'floppy'], true).level, 'red');
+assert.equal(E('15-59', ['fever'], true).level, 'green', 'flag alone changes nothing');
 
 // medium: see a doctor today
 assert.equal(L('15-59', ['neck']), 'orange');
@@ -98,5 +112,15 @@ assert.equal(shortAfterOther([], ['other'], 'no'), false);
 assert.equal(shortAfterOther(['other'], ['other', 'fever'], 'no'), false);
 assert.equal(shortAfterOther(['rash', 'other'], ['other'], 'no'), false, 'danger signs unchanged');
 assert.equal(L('15-59', ['other']), 'green');
+
+// the epilepsy flag never lowers any other result
+const pool = ['rash', 'drowsy', 'focal', 'breath', 'neck', 'fever', 'headache', 'light', 'vomit', 'feed', 'irritable'];
+const subs = arr => arr.reduce((o, x) => o.concat(o.map(s => [...s, x])), [[]]);
+for (const age of AGES) for (const sym of subs(pool)) {
+  const base = { age, sym, contact: 'no' };
+  assert.equal(triage({ ...base, epilepsy: true }).level, triage(base).level, `epilepsy changed ${age} ${sym}`);
+  const w = [...sym, 'seizure'];
+  assert.equal(triage({ age, sym: w, contact: 'no', epilepsy: false }).level, 'red', `first-time seizure ${age} ${sym}`);
+}
 
 console.log('triage: all checks passed');
