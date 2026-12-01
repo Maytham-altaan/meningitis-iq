@@ -87,7 +87,7 @@
         <label><input type="checkbox" value="drowsy"><span id="drowsy-label">نعاس شديد، تشوّش، أو صعب تگعّده وما يستجيب</span></label>
         <label><input type="checkbox" value="seizure">اختلاج (تشنّج): حركات لا إرادية بالجسم، وأثناءها يكون فاقد الوعي أو ما يرد عليك لو ناديته (مو الرجفة أو البرداية اللي تصير ويا السخونة)</label>
         <label><input type="checkbox" value="focal"><span id="focal-label">ضعف بجهة من الجسم، اعوجاج بالوجه، أو صعوبة بالكلام</span></label>
-        <label><input type="checkbox" value="breath"><span>صعوبة تنفس جديدة وشديدة: تنفس سريع جداً، أنين، أو يوقف تنفسه (مو انسداد الأنف من الزكام، ومو ضيق النفس المعتاد عند مريض الربو أو أمراض الرئة المزمنة)<br><small class="note" id="chronic-note" hidden>عنده مرض بالتنفس، فبعض أعراض التنفس ممكن تكون من مرضه. لكن إذا تنفسه صار أسوأ فجأة أو مختلف عن المعتاد، علّم عليها.</small></span></label>
+        <label><input type="checkbox" value="breath"><span>صعوبة تنفس جديدة وشديدة: تنفس سريع جداً، أنين، أو يوقف تنفسه <span id="breath-paren">(مو انسداد الأنف من الزكام، ومو ضيق النفس المعتاد عند مريض الربو أو أمراض الرئة المزمنة)</span><br><small class="note" id="chronic-note" hidden>عنده مرض بالتنفس، فبعض أعراض التنفس ممكن تكون من مرضه. لكن إذا تنفسه صار أسوأ فجأة أو مختلف عن المعتاد، علّم عليها.</small></span></label>
         <label class="inf"><input type="checkbox" value="fontanelle">اليافوخ منتفخ (المنطقة الرخوة بالراس)</label>
         <label class="inf"><input type="checkbox" value="floppy">رخو وخامل، جسمه مرتخي</label>
         <label class="inf"><input type="checkbox" value="cry">بكاء غير طبيعي: حاد، أو ضعيف، أو مستمر ما يسكت</label>
@@ -479,7 +479,7 @@ for (const g of document.querySelectorAll('.big')) g.addEventListener('click', e
     go('sex');
   }
   if (g.dataset.name === 'sex') go('gov');
-  if (g.dataset.name === 'chronic') { $('#chronic-note').hidden = b.value !== 'yes'; go('has'); }
+  if (g.dataset.name === 'chronic') { $('#chronic-note').hidden = b.value !== 'yes'; $('#breath-paren').hidden = b.value === 'yes'; go('has'); }
   if (g.dataset.name === 'has') {
     if (b.value === 'no') {   // no symptoms: straight to contact (prophylaxis) and vaccine questions
       for (const c of document.querySelectorAll('[data-step=danger] input, [data-step=symptoms] input')) c.checked = false;
@@ -620,7 +620,7 @@ function restart() {
   for (const c of document.querySelectorAll('.step input[type=checkbox]:not(#consent)')) c.checked = false;   // keep the person's consent choice
   for (const b of document.querySelectorAll('.big button')) b.removeAttribute('aria-pressed');
   $('#gov').value = '';
-  $('#chronic-note').hidden = true;
+  $('#chronic-note').hidden = true; $('#breath-paren').hidden = false;
   $('#home-child').hidden = true;
   $('#result').hidden = true;
   $('#wizard').hidden = false;
