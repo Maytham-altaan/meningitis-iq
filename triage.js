@@ -26,20 +26,24 @@ const GOVS = ['بغداد', 'البصرة', 'نينوى', 'أربيل', 'الس�
 const isInfant = age => age === '<3m' || age === '3-11m';
 const symSet = a => new Set((a.sym || []).filter(k => isInfant(a.age) || !INFANT_SIGNS.includes(k)));
 
-// a = { age, sym: [...SYMPTOMS], contact }  ->  { level: 'red'|'orange'|'green', why: [codes] }
+// a = { age, sym: [...SYMPTOMS], contact, epilepsy? }  ->  { level: 'red'|'orange'|'green', why: [codes] }
+// epilepsy = known epilepsy or earlier seizures: a seizure is then not an emergency by itself.
+// NHS meningitis page: call emergency services for a seizure (fit) for the FIRST time.
 function triage(a) {
   const infant = isInfant(a.age);
   const s = symSet(a);
   const has = k => s.has(k);
   const red = [], orange = [];
 
-  for (const k of DANGER) if (has(k)) red.push(k);
+  for (const k of DANGER) if (k !== 'seizure' && has(k)) red.push(k);
+  if (has('seizure') && !a.epilepsy) red.push('seizure');   // unknown history counts as first-time
   if (INFANT_DANGER.some(has)) red.push('infant');
   if (has('neck') && (has('fever') || has('headache'))) red.push('neck');
   if (a.age === '<3m' && has('fever')) red.push('young_infant_fever');
   if (infant && has('fever') && has('feed')) red.push('infant_fever_feed');
   if (red.length) return { level: 'red', why: red };
 
+  if (has('seizure')) orange.push('seizure_known');   // only reached with epilepsy: still see a doctor today
   if (has('neck')) orange.push('neck_only');
   if (has('fever') && has('headache')) orange.push('fever_headache');
   if (has('fever') && (has('vomit') || has('light'))) orange.push('fever_vomit_light');
