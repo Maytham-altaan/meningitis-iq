@@ -430,7 +430,7 @@ function route() {
 addEventListener('hashchange', route);
 
 /* ---------- step-by-step check: age -> sex -> governorate -> chronic lung disease -> danger signs -> symptoms -> contact -> result ---------- */
-const STEPS = ['age', 'sex', 'gov', 'chronic', 'has', 'danger', 'symptoms', 'contact', 'when', 'contactx'];
+const STEPS = ['age', 'sex', 'gov', 'chronic', 'has', 'symptoms', 'danger', 'contact', 'when', 'contactx'];
 let st = {}, hist = [], cur = null;
 $('#gov').insertAdjacentHTML('beforeend', GOVS.map(g => `<option>${g}</option>`).join(''));
 
@@ -444,8 +444,8 @@ function go(step, back = false) {
   $('#back').hidden = !hist.length;
   if (hist.length || back) glideTo($('#danger-banner').hidden ? $('#wizard') : $('#danger-banner'));
 }
-// a well person who reported contact goes through the symptom check, then straight on to 'when' (contact is already answered)
-const nextOf = step => step === 'symptoms' && st.has === 'no' ? 'when' : STEPS[STEPS.indexOf(step) + 1];
+// no symptoms: contact -> when (no symptoms or danger-signs screens). symptoms yes: symptoms -> danger signs -> contact
+const nextOf = step => STEPS[STEPS.indexOf(step) + 1];
 // symptoms and signs by age band (display only: the scoring in triage.js is unchanged and nothing here lowers a result)
 const AGE_NOTES = {
   baby: 'الرضيع ممكن ما يطلع عنده تيبّس الرقبة أو الصداع، فلا تنتظرها. انتبه إذا جلده شاحب أو مبقّع، أو يرفض الرضاعة.',
@@ -485,14 +485,14 @@ for (const g of document.querySelectorAll('.big')) g.addEventListener('click', e
       for (const c of document.querySelectorAll('[data-step=danger] input, [data-step=symptoms] input')) c.checked = false;
       dangerShown();
     }
-    go(b.value === 'yes' ? 'danger' : 'contact');
+    go(b.value === 'yes' ? 'symptoms' : 'contact');
   }
   if (g.dataset.name === 'contact') {
     if (st.has === 'no' && b.value !== 'yes') return finishShort();   // no symptoms, no / unknown contact: answer now
     // only "other" twice, then no / don't know: same as the no-symptom path, no vaccine or antibiotic questions
     if (st.has === 'yes' && shortAfterOther(picked('danger'), picked('symptoms'), b.value)) return finishShort(['other']);
     if (b.value !== 'yes') return finish();
-    go(st.has === 'no' ? 'danger' : 'when');
+    go('when');
   }
   if (g.dataset.name === 'when') { if (b.value === 'old') return finish(); go('contactx'); }
   if (g.dataset.name === 'pathogen') {
