@@ -29,7 +29,7 @@ const symSet = a => new Set((a.sym || []).filter(k => isInfant(a.age) || !INFANT
 // a = { age, sym: [...SYMPTOMS], contact, when?, epilepsy? }  ->  { level: 'red'|'orange'|'green', why: [codes] }
 // Rule (Dr Ihab Mudher with a neurologist's advice; references NHS, Nelson, Pharmacotherapy):
 //   two or more signs                                         -> red
-//   one sign + recent contact with a diagnosed case           -> red
+//   one sign + contact with a diagnosed case (any timing)     -> red
 //   one sign alone (rash, confusion, first-time seizure too)  -> orange
 // 'other' is not a sign. A seizure with known epilepsy / earlier seizures is ignored completely
 // (NHS: a seizure for the FIRST time is the one to act on). Unknown seizure history counts as first-time.
@@ -40,7 +40,7 @@ function triage(a) {
   if (a.epilepsy) s.delete('seizure');
   const has = k => s.has(k);
   const signs = [...s].filter(k => k !== 'other');
-  const recent = a.contact === 'yes' && a.when !== 'old';   // a contact over 2 weeks ago is past the incubation period
+  const recent = a.contact === 'yes';   // a contact counts whenever it happened; the over-2-weeks carve-out was removed (owner's call, flagged for Dr Ihab)
   const red = [], orange = [];
 
   if (INFANT_DANGER.some(has)) red.push('infant');
@@ -64,7 +64,6 @@ function triage(a) {
 // immunocompromised member. Never for viral or pneumococcal meningitis. (CDC, NICE NG240, WHO 2025.)
 function prophylaxis(a) {
   if (a.contact !== 'yes') return null;
-  if (a.when === 'old') return 'no';                  // over 2 weeks: no longer useful
   if (!a.pathogen) return 'ask';                      // details not given: let the health centre decide
   const c = new Set(a.ctype || []);
   const close = c.has('home') || c.has('kiss') || c.has('hcw');
@@ -99,3 +98,4 @@ function shortAfterOther(danger, symptoms, contact) {
 }
 
 if (typeof module === 'object') module.exports = { shortAfterOther, triage, whoSuspect, prophylaxis, vaccines, WHEN, PATHOGENS, CONTACT_DETAILS, RISKS, isInfant, SYMPTOMS, DANGER, INFANT_DANGER, MAIN, INFANT_MAIN, INFANT_SIGNS, AGES, SEXES, CONTACT, GOVS };
+
