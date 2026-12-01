@@ -26,32 +26,34 @@ const GOVS = ['بغداد', 'البصرة', 'نينوى', 'أربيل', 'الس�
 const isInfant = age => age === '<3m' || age === '3-11m';
 const symSet = a => new Set((a.sym || []).filter(k => isInfant(a.age) || !INFANT_SIGNS.includes(k)));
 
-// a = { age, sym: [...SYMPTOMS], contact, epilepsy? }  ->  { level: 'red'|'orange'|'green', why: [codes] }
-// epilepsy = known epilepsy or earlier seizures: a seizure is then not an emergency by itself.
-// NHS meningitis page: call emergency services for a seizure (fit) for the FIRST time.
+// a = { age, sym: [...SYMPTOMS], contact, when?, epilepsy? }  ->  { level: 'red'|'orange'|'green', why: [codes] }
+// Rule (Dr Ihab Mudher with a neurologist's advice; references NHS, Nelson, Pharmacotherapy):
+//   two or more signs                                         -> red
+//   one sign + recent contact with a diagnosed case           -> red
+//   one sign alone (rash, confusion, first-time seizure too)  -> orange
+// 'other' is not a sign. A seizure with known epilepsy / earlier seizures is ignored completely
+// (NHS: a seizure for the FIRST time is the one to act on). Unknown seizure history counts as first-time.
+// Baby rules are kept as they were: a baby's own danger sign, fever under 3 months, and fever + not feeding stay red.
 function triage(a) {
   const infant = isInfant(a.age);
   const s = symSet(a);
+  if (a.epilepsy) s.delete('seizure');
   const has = k => s.has(k);
+  const signs = [...s].filter(k => k !== 'other');
+  const recent = a.contact === 'yes' && a.when !== 'old';   // a contact over 2 weeks ago is past the incubation period
   const red = [], orange = [];
 
-  for (const k of DANGER) if (k !== 'seizure' && has(k)) red.push(k);
-  if (has('seizure') && !a.epilepsy) red.push('seizure');   // unknown history counts as first-time
   if (INFANT_DANGER.some(has)) red.push('infant');
-  if (has('neck') && (has('fever') || has('headache'))) red.push('neck');
   if (a.age === '<3m' && has('fever')) red.push('young_infant_fever');
   if (infant && has('fever') && has('feed')) red.push('infant_fever_feed');
+  if (has('neck') && (has('fever') || has('headache'))) red.push('neck');
+  if (signs.length >= 2) red.push('two_signs');
+  else if (signs.length === 1 && recent) red.push('sign_contact');
   if (red.length) return { level: 'red', why: red };
 
-  if (has('seizure')) orange.push('seizure_known');   // only reached with epilepsy: still see a doctor today
-  if (has('neck')) orange.push('neck_only');
-  if (has('fever') && has('headache')) orange.push('fever_headache');
-  if (has('fever') && (has('vomit') || has('light'))) orange.push('fever_vomit_light');
-  if (infant && has('fever')) orange.push('infant_fever');
-  if (has('feed') || has('irritable')) orange.push('infant_signs');
+  if (signs.length === 1) orange.push(signs[0] === 'rash' ? 'rash_only' : 'one_sign');
   // Dr Ihab Mudher: anyone in contact with a diagnosed case goes to get checked, with or without symptoms
-  // a contact over 2 weeks ago is past the incubation period and too late for prophylaxis
-  if (a.contact === 'yes' && a.when !== 'old') orange.push(s.size ? 'contact_sym' : 'contact');
+  if (recent) orange.push(s.size ? 'contact_sym' : 'contact');
   if (orange.length) return { level: 'orange', why: orange };
 
   return { level: 'green', why: [] };
