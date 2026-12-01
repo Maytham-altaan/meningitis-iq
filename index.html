@@ -363,7 +363,7 @@
 #vidclose{display:block;margin:0 0 8px auto;margin-inline-start:0;font:inherit;font-size:1.3rem;line-height:1;font-weight:700;padding:0;width:44px;height:44px;border:0;border-radius:10px;background:#1f8a84;color:#fff;cursor:pointer}
 .hosp{display:inline-block;margin:8px 8px 0 0;padding:10px 16px;min-height:44px;box-sizing:border-box;border-radius:10px;background:#d64545;color:#fff!important;font-weight:700;text-decoration:none}
 </style>
-<script src="triage.js?v=20261201i"></script>
+<script src="triage.js?v=20261201j"></script>
 <script>
 const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://meningitis-iq-api.maytham-m-aljubori.workers.dev';
 const $ = s => document.querySelector(s);
@@ -392,11 +392,12 @@ const WHY = {
   contact_sym: 'مخالطة مريض سحايا مع وجود أعراض',
   contact: 'مخالطة قريبة لمريض سحايا قد تحتاج علاج وقائي'
 };
+const HOSP_URL = 'https://www.google.com/maps/search/?api=1&query=%D9%85%D8%B3%D8%AA%D8%B4%D9%81%D9%89+%D8%AD%D9%83%D9%88%D9%85%D9%8A+%D9%82%D8%B1%D9%8A%D8%A8+%D9%85%D9%86%D9%8A';   // Google Maps search near the phone's location
 const LEVEL = {
-  red: { icon: '🔴', name: 'احتمال عالي', title: 'روح للطوارئ هسه',
-    body: '<p><b>لا تنتظر.</b> روح لأقرب طوارئ مستشفى فوراً، أو اتصل بالإسعاف. خلي أحد يرافق المريض، ولا تضيّع وقت بتجربة علاج بالبيت.</p><a class="cta call" href="tel:911">📞 اتصل بالإسعاف 911</a>' },
-  orange: { icon: '🟠', name: 'احتمال متوسط', title: 'راجع الطبيب اليوم',
-    body: '<p>راجع طبيب، أو مركز صحي، أو طوارئ <b>خلال ساعات، مو باچر</b>. إذا ما تكدر توصل لطبيب، روح للطوارئ.</p><p>إذا ظهرت أي علامة خطر (طفح ما يختفي، نعاس أو تشوّش، اختلاج، تيبّس رقبة مع حرارة) روح للطوارئ فوراً.</p>' },
+  red: { icon: '🔴', name: 'احتمال عالي', title: 'توجه للمستشفى فوراً، بأسرع ما يمكن',
+    body: '<p><b>لا تنتظر.</b> توجه للمستشفى فوراً وبأسرع ما يمكن، أو اتصل بالإسعاف. خلي أحد يرافق المريض، ولا تضيّع وقت بتجربة علاج بالبيت.</p><a class="cta call" href="tel:911">📞 اتصل بالإسعاف 911</a>' },
+  orange: { icon: '🟠', name: 'احتمال متوسط', title: 'توجه للمستشفى',
+    body: '<p>توجه للمستشفى <b>اليوم، خلال ساعات، مو باچر</b>.</p><p>إذا ظهرت أي علامة خطر (طفح ما يختفي، نعاس أو تشوّش، اختلاج، تيبّس رقبة مع حرارة) توجه للمستشفى فوراً أو اتصل بالإسعاف.</p>' },
   // Dr Ihab Mudher's wording for the four "no danger" outcomes
   contact: { title: 'لازم تروح تتشيك',
     body: '<p>ما عندك أعراض هسه، بس لأنك خالطت مريض مشخّص بالتهاب السحايا، <b>لازم تروح للمركز الصحي أو الطبيب اليوم تتشيك</b>. هناك يقررون إذا تحتاج علاج وقائي، والتفاصيل تحت.</p><p>راقب نفسك 10 أيام. إذا طلعت حرارة أو صداع أو أي عرض، راجع الطبيب فوراً.</p>' },
@@ -606,6 +607,7 @@ function showResult(r, a, short = false) {
   box.innerHTML =
     gauge(r.level) +
     `<p class="lvl">${LEVEL[r.level].icon} ${LEVEL[r.level].name}</p><h2>${L.title}</h2>${L.body}` +
+    (r.level === 'red' || r.level === 'orange' ? `<a class="hosp" href="${HOSP_URL}" target="_blank" rel="noopener">📍 أقرب مستشفى حكومي</a>` : '') +
     (r.why.length ? `<div class="why"><p><b>ليش هالنتيجة؟</b></p><ul>${r.why.map(k => `<li>${WHY[k]}</li>`).join('')}</ul></div>` : '') +
     advice(r, a) +
     (r.level === 'red'
