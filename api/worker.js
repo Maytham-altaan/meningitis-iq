@@ -38,10 +38,11 @@ async function submit(req, env) {
     (b.sex === '' || SEXES.includes(b.sex)) &&   // blank on the short no-symptom answers
     CONTACT.includes(b.contact) && Array.isArray(b.sym) && b.sym.length <= SYMPTOMS.length &&
     b.sym.every(k => SYMPTOMS.includes(k)) &&
-    (b.when === undefined || WHEN.includes(b.when)) && (b.pathogen === undefined || PATHOGENS.includes(b.pathogen)) && listOf(b.ctype, CONTACT_DETAILS) && listOf(b.risk, RISKS);
+    (b.when === undefined || WHEN.includes(b.when)) && (b.pathogen === undefined || PATHOGENS.includes(b.pathogen)) && listOf(b.ctype, CONTACT_DETAILS) && listOf(b.risk, RISKS) &&
+    (b.epilepsy === undefined || typeof b.epilepsy === 'boolean');
   if (!ok) return json({ error: 'invalid' }, 400);
   const sym = [...new Set(b.sym)].filter(k => isInfant(b.age) || !INFANT_SIGNS.includes(k));
-  const a = { age: b.age, sym, contact: b.contact, when: b.when, pathogen: b.contact === 'yes' ? b.pathogen : undefined, ctype: b.ctype, risk: b.risk };
+  const a = { age: b.age, sym, contact: b.contact, when: b.when, pathogen: b.contact === 'yes' ? b.pathogen : undefined, ctype: b.ctype, risk: b.risk, epilepsy: b.epilepsy === true };
   const { level } = triage(a);   // level, prophylaxis and vaccines are recomputed here, never trusted from the browser
   await env.DB.prepare('INSERT OR IGNORE INTO r (id, gov, age, sex, contact, sym, level, pathogen, pep, vax) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
     .bind(b.id, b.gov, b.age, b.sex, b.contact, sym.join(','), level, a.pathogen || '', prophylaxis(a) || '', vaccines(a).join(',')).run();
