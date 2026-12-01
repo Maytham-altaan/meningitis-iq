@@ -377,7 +377,7 @@
 </footer>
 </div>
 
-<script src="triage.js?v=20261201a"></script>
+<script src="triage.js?v=20261201b"></script>
 <script>
 const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://meningitis-iq-api.maytham-m-aljubori.workers.dev';
 const $ = s => document.querySelector(s);
@@ -387,7 +387,10 @@ const WHY = {
   rash: 'طفح جلدي ما يختفي بالضغط',
   drowsy: 'نعاس شديد أو تشوّش أو ما يستجيب',
   seizure: 'اختلاج (تشنّج)',
-  seizure_known: 'اختلاج عند شخص عنده صرع مشخّص أو اختلاجات سابقة',
+  two_signs: 'علامتين أو أكثر من علامات التهاب السحايا',
+  sign_contact: 'علامة وحدة مع مخالطة مريض سحايا مشخّص',
+  one_sign: 'علامة وحدة فقط من علامات التهاب السحايا',
+  rash_only: 'طفح ما يختفي بالضغط، علامة وحدة',
   focal: 'ضعف بجهة من الجسم أو صعوبة بالكلام',
   breath: 'صعوبة تنفس جديدة وشديدة',
   infant: 'علامة خطر عند الرضيع (يافوخ منتفخ، رخاوة، أو بكاء غير طبيعي)',
@@ -480,7 +483,9 @@ const picked = step => [...document.querySelectorAll(`[data-step=${step}] input[
 const epilepsy = () => picked('danger').includes('seizure') && $('#sz-hx input[value=yes]').checked;
 const szHx = () => { const on = picked('danger').includes('seizure'); $('#sz-hx').hidden = !on; if (!on) $('#sz-hx input[value=no]').checked = true; };
 // a seizure with known epilepsy is not an emergency by itself (NHS: a first-time seizure is), so the red banner follows the same rule
-const dangerShown = () => { szHx(); $('#danger-banner').hidden = !picked('danger').filter(k => k !== 'other' && !(k === 'seizure' && epilepsy())).length || !$('#result').hidden; };
+// the red banner shows only when the danger signs ticked so far would give a red result (two or more, or a baby's own sign);
+// one sign alone is orange, and a seizure with known epilepsy is ignored
+const dangerShown = () => { szHx(); $('#danger-banner').hidden = triage({ age: st.age, sym: picked('danger'), contact: 'no', epilepsy: epilepsy() }).level !== 'red' || !$('#result').hidden; };
 
 $('#back').onclick = () => { const p = hist.pop(); if (p) go(p, true); };
 
@@ -613,6 +618,7 @@ function showResult(r, a, short = false) {
   const onlyOther = r.level === 'green' && a.sym.length === 1 && a.sym[0] === 'other' && !shortOther;
   const key = contactOnly ? 'contact' : noSym ? ({ unsure: 'watch', yes: 'late' }[a.contact] || 'well') : null;
   const L = { ...LEVEL[r.level], ...(key ? LEVEL[key] : {}) };
+  if (r.why.includes('rash_only')) L.body = '<p>طفح ما يختفي بالضغط علامة مهمة. احتمال إصابتك بالسحايا من علامة وحدة قليل، بس لازم تتشيك اليوم. وإذا ظهرت أي علامة ثانية روح للطوارئ فوراً.</p>' + L.body;
   if (onlyOther) L.body = '<p>الأعراض اللي ذكرتها مو من علامات التهاب السحايا.</p>' + L.body;
   const box = $('#result');
   box.className = 'result ' + r.level;
