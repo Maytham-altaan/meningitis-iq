@@ -1,0 +1,690 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التهاب السحايا — تعلّم وافحص الأعراض</title>
+<meta name="description" content="دليل مبسّط باللهجة العراقية عن التهاب السحايا: الأعراض، علامات الخطر، الوقاية، وفحص سريع يحدد إذا تحتاج طوارئ أو طبيب.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="style.css?v=20261201a">
+</head>
+<body>
+<div class="wrap">
+<header class="hero">
+  <div class="hero-main">
+    <div class="hero-icon"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.3-7 10-4-1.7-7-5.5-7-10V6l7-3z"/><path d="M12 9v6M9 12h6"/></svg></div>
+    <div><h1>التهاب السحايا</h1><p class="sub">جاوب على أسئلة بسيطة، واعرف إذا تحتاج طبيب أو طوارئ.</p></div>
+  </div>
+</header>
+
+<nav class="tabs" id="tabs">
+  <a href="#check">🩺 افحص نفسك</a>
+  <a href="#learn">📘 تعلّم عن المرض</a>
+  <a href="#vaccine">💉 هل أحتاج لقاح؟</a>
+</nav>
+
+<main>
+<!-- ===================== CHECK ===================== -->
+<section id="s-check">
+  <p class="disclaimer"><span>ℹ️</span><span>هذه <b>أداة مساعدة</b> للتوعية، <b>مو أداة تشخيص</b>. تساعدك تعرف وين تروح، والتشخيص يحدده الطبيب بالفحص والتحاليل.</span></p>
+  
+  <div id="danger-banner" class="alarm" hidden><span class="ico">🚑</span><div><b>هذه علامة خطر.</b> روح للطوارئ هسه أو اتصل بالإسعاف <a href="tel:911">911</a>.
+    <button type="button" class="ghost small" id="skip">شوف النتيجة هسه</button></div></div>
+
+  <div id="wizard">
+    <div class="progress"><button type="button" class="back" id="back" hidden>→ رجوع</button><div class="pbar"><span id="pfill"></span></div><span id="stepno"></span></div>
+
+    <div class="step" data-step="age">
+      <h2>كم عمر المريض؟</h2>
+      <div class="big" data-name="age">
+        <button type="button" value="<3m"><span class="em">👶</span>أقل من 3 أشهر</button>
+        <button type="button" value="3-11m"><span class="em">🍼</span>3 – 11 شهر</button>
+        <button type="button" value="1-4"><span class="em">🧒</span>1 – 4 سنوات</button>
+        <button type="button" value="5-14"><span class="em">🎒</span>5 – 14 سنة</button>
+        <button type="button" value="15-59"><span class="em">🧑</span>15 – 59 سنة</button>
+        <button type="button" value="60+"><span class="em">🧓</span>60 سنة وأكثر</button>
+      </div>
+    </div>
+
+    <div class="step" data-step="sex" hidden>
+      <h2>جنس المريض</h2>
+      <div class="big" data-name="sex">
+        <button type="button" value="m"><span class="em">👨</span>ذكر</button>
+        <button type="button" value="f"><span class="em">👩</span>أنثى</button>
+      </div>
+    </div>
+
+    <div class="step" data-step="gov" hidden>
+      <h2>وين يسكن المريض؟</h2>
+      <p class="note">حتى وزارة الصحة تعرف وين يزيد الاشتباه. ما نطلب اسم أو رقم تلفون.</p>
+      <fieldset><legend>المحافظة</legend><select id="gov"><option value="">اختار المحافظة</option></select></fieldset>
+      <p class="warn" id="gov-msg" hidden>اختار المحافظة حتى تكمل.</p>
+      <button type="button" id="gov-next">التالي</button>
+    </div>
+
+    <div class="step" data-step="chronic" hidden>
+      <h2>عنده مرض مزمن بالتنفس، مثل الربو أو COPD (انسداد الرئة المزمن)؟</h2>
+      <div class="big" data-name="chronic">
+        <button type="button" value="yes"><span class="em">🫁</span>نعم</button>
+        <button type="button" value="no"><span class="em">❌</span>لا</button>
+      </div>
+    </div>
+
+    <div class="step" data-step="has" hidden>
+      <h2>عند المريض أعراض هسه؟</h2>
+      <div class="big rows" data-name="has">
+        <button type="button" value="yes"><span class="em">🤒</span>نعم، عنده أعراض</button>
+        <button type="button" value="no"><span class="em">🙂</span>لا، ماكو أعراض. أريد أعرف إذا يحتاج علاج وقائي</button>
+      </div>
+    </div>
+
+    <div class="step" data-step="danger" hidden>
+      <h2>عنده أي علامة خطر من هذه؟</h2>
+      <p class="note">اختار كل اللي موجود.</p>
+      <div class="checks danger-list">
+        <label><input type="checkbox" value="drowsy"><span id="drowsy-label">نعاس شديد، تشوّش، أو صعب تگعّده وما يستجيب</span></label>
+        <label><input type="checkbox" value="seizure">اختلاج (تشنّج): حركات لا إرادية بالجسم، وأثناءها يكون فاقد الوعي أو ما يرد عليك لو ناديته (مو الرجفة أو البرداية اللي تصير ويا السخونة)</label>
+        <label><input type="checkbox" value="focal"><span id="focal-label">ضعف بجهة من الجسم، اعوجاج بالوجه، أو صعوبة بالكلام</span></label>
+        <label><input type="checkbox" value="breath"><span>صعوبة تنفس جديدة وشديدة: تنفس سريع جداً، أنين، أو يوقف تنفسه <span id="breath-paren">(مو انسداد الأنف من الزكام، ومو ضيق النفس المعتاد عند مريض الربو أو أمراض الرئة المزمنة)</span><br><small class="note" id="chronic-note" hidden>عنده مرض بالتنفس، فبعض أعراض التنفس ممكن تكون من مرضه. لكن إذا تنفسه صار أسوأ فجأة أو مختلف عن المعتاد، علّم عليها.</small></span></label>
+        <label class="inf"><input type="checkbox" value="fontanelle">اليافوخ منتفخ (المنطقة الرخوة بالراس)</label>
+        <label class="inf"><input type="checkbox" value="floppy">رخو وخامل، جسمه مرتخي</label>
+        <label class="inf"><input type="checkbox" value="cry">بكاء غير طبيعي: حاد، أو ضعيف، أو مستمر ما يسكت</label>
+        <p class="note">طفح جلدي ما يختفي عند الضغط بالكلاص (نقط حمر أو بنفسجية)؟ اضغط بكلاص شفاف على الطفح، وإذا بقى واضح علّم عليه. <a href="https://www.youtube.com/shorts/Sit70M5ot_g" target="_blank" rel="noopener noreferrer">شوف فيديو اختبار الكلاص</a> (بالإنكليزي)</p>
+        <label><input type="checkbox" value="rash">طفح جلدي (نقط حمر أو بنفسجية) ما يختفي عند الضغط بالكلاص</label>
+        <label class="other-opt"><input type="checkbox" value="other">غير ما ذكر: عنده أعراض ثانية مو من هذه</label>
+      </div>
+      <button type="button" class="next">التالي</button>
+    </div>
+
+    <div class="step" data-step="symptoms" hidden>
+      <h2>عنده أي عرض من هذه؟</h2>
+      <p class="note">اختار كل اللي موجود.</p>
+      <p class="note" id="age-note" hidden></p>
+      <div class="checks">
+        <label><input type="checkbox" value="fever"><span id="fever-label">حرارة (سخونة)</span></label>
+        <label class="adult"><input type="checkbox" value="headache">صداع قوي</label>
+        <label class="adult"><input type="checkbox" value="neck">تيبّس أو ألم بالرقبة: ما يكدر ينزّل حنكه لصدره</label>
+        <label class="adult"><input type="checkbox" value="light">يتضايق من الضوء</label>
+        <label><input type="checkbox" value="vomit">تقيؤ (ترجيع)</label>
+        <label class="inf"><input type="checkbox" value="feed">ما يرضع أو يرفض الأكل</label>
+        <label class="inf"><input type="checkbox" value="irritable">متضايق ويبچي طول الوقت</label>
+        <label class="other-opt"><input type="checkbox" value="other">غير ما ذكر: أعراض ثانية (مثل الزكام، الكحة، الإسهال، أو ألم الجسم)</label>
+      </div>
+      <button type="button" class="next">التالي</button>
+    </div>
+
+    <div class="step" data-step="contact" hidden>
+      <h2>خالط شخص مشخّص بالتهاب السحايا؟</h2>
+      <p class="note">بالبيت، المدرسة، الروضة، أو الشغل.</p>
+      <div class="big three" data-name="contact">
+        <button type="button" value="yes"><span class="em">✅</span>نعم</button>
+        <button type="button" value="no"><span class="em">❌</span>لا</button>
+        <button type="button" value="unsure"><span class="em">🤔</span>ما أعرف</button>
+      </div>
+    </div>
+
+    <div class="step" data-step="when" hidden>
+      <h2>إمتى آخر مرة خالطته؟</h2>
+      <div class="big rows" data-name="when">
+        <button type="button" value="d7"><span class="em">📅</span>خلال آخر 7 أيام</button>
+        <button type="button" value="d14"><span class="em">🗓️</span>قبل 8 إلى 14 يوم</button>
+        <button type="button" value="old"><span class="em">⏳</span>أكثر من أسبوعين</button>
+      </div>
+    </div>
+
+    <div class="step" data-step="contactx" hidden>
+      <h2>شنو نوع السحايا عند المريض اللي خالطه؟</h2>
+      <p class="note">إذا الطبيب أو دائرة الصحة گالولكم. إذا ما تعرف، اختار «ما أعرف».</p>
+      <div class="big rows" data-name="pathogen">
+        <button type="button" value="meningo"><span class="em">🦠</span>بكتيري: المكورات السحائية (السحائي)</button>
+        <button type="button" value="hib"><span class="em">🦠</span>بكتيري: المستدمية (Hib)</button>
+        <button type="button" value="pneumo"><span class="em">🦠</span>بكتيري: المكورات الرئوية</button>
+        <button type="button" value="viral"><span class="em">🧬</span>فيروسي</button>
+        <button type="button" value="unknown"><span class="em">🤔</span>ما أعرف، أو بعده ما معروف</button>
+      </div>
+      <h2 class="sub-q">شلون صارت المخالطة؟</h2>
+      <p class="note">اختار كل اللي ينطبق.</p>
+      <div class="checks">
+        <label><input type="checkbox" value="home">يعيش أو ينام ويا المريض بنفس البيت أو نفس الغرفة (مثل السكن الداخلي)</label>
+        <label><input type="checkbox" value="kiss">تقبيل من الفم</label>
+        <label><input type="checkbox" value="nursery">نفس صف الحضانة أو الروضة</label>
+        <label><input type="checkbox" value="hcw">كادر صحي تعرض لإفرازات فم المريض بدون كمامة</label>
+        <label><input type="checkbox" value="casual">زميل مدرسة أو شغل، جار، أو زيارة قصيرة</label>
+        <label id="home-child" hidden><input type="checkbox" value="home_child">بالبيت طفل عمره أقل من 4 سنوات ما مكمّل لقاحاته (أو ما متأكدين)، أو شخص مناعته ضعيفة</label>
+      </div>
+      <p class="warn" id="cx-msg" hidden>اختار شلون صارت المخالطة.</p>
+      <button type="button" id="cx-next">التالي</button>
+    </div>
+  </div>
+
+  <div id="result" class="result" tabindex="-1" hidden></div>
+
+  <label class="consent bottom"><input type="checkbox" id="consent" checked>أوافق على جمع المعلومات</label>
+</section>
+
+<!-- ===================== LEARN ===================== -->
+<section id="s-learn" hidden>
+  <details open>
+    <summary>شنو هو التهاب السحايا؟</summary>
+    <p>التهاب بالأغشية اللي تغلّف الدماغ والنخاع الشوكي. <b>أغلب الحالات فيروسية</b> وتطيب خلال أسبوع لأسبوعين بالراحة. بس <b>النوع البكتيري خطير</b> وممكن يسوء خلال ساعات، ويحتاج علاج بالمستشفى بسرعة.</p>
+    <div class="two">
+      <div><h3>فيروسي</h3><ul><li>الأكثر شيوعاً</li><li>أخف عادةً</li><li>المضاد الحيوي ما يفيد وياه</li></ul></div>
+      <div><h3>بكتيري</h3><ul><li>أقل، بس أخطر</li><li>ممكن يسبب وفاة أو عوق مثل الصمم</li><li>يحتاج مضاد حيوي بالوريد بالمستشفى</li></ul></div>
+    </div>
+    <p class="key">⚠️ ما تكدر تفرّق بينهم بالبيت. الطبيب يفرّق بالفحص وبزل السائل الشوكي (عينة من الظهر). لهذا <b>أي اشتباه = طبيب</b>.</p>
+  </details>
+
+  <details open>
+    <summary>الأعراض</summary>
+    <h3>الكبار والأطفال الكبار</h3>
+    <ul>
+      <li>حرارة (سخونة)</li>
+      <li>صداع قوي مو طبيعي</li>
+      <li>تيبّس الرقبة: ما يكدر يقرّب حنكه لصدره</li>
+      <li>تقيؤ (ترجيع)</li>
+      <li>يتضايق من الضوء</li>
+      <li>نعاس شديد أو تشوّش</li>
+      <li>طفح جلدي: نقط حمر أو بنفسجية</li>
+      <li>اختلاج (تشنّج)، أو ضعف بجهة من الجسم</li>
+    </ul>
+    <h3>الرضّع والأطفال الصغار</h3>
+    <ul>
+      <li>حرارة، أو بالعكس جسمه بارد</li>
+      <li>صعوبة تنفس جديدة: تنفس سريع جداً أو أنين (مو انسداد الأنف من الزكام)</li>
+      <li>ما يرضع أو يرفض الأكل</li>
+      <li>رخو وخامل، جسمه مرتخي</li>
+      <li>اليافوخ منتفخ (المنطقة الرخوة بالراس)</li>
+      <li>بكاء غير طبيعي: حاد، أو ضعيف، أو مستمر ما يسكت</li>
+      <li>نعسان وصعب تگعّده من النوم</li>
+    </ul>
+    <p class="note">الرضيع ممكن ما تطلع عنده العلامات المعروفة مثل تيبّس الرقبة، فلا تنتظرها.</p>
+    <p class="note">فيديوهات تعليمية (بالإنكليزي، تفتح بصفحة جديدة):
+      <a href="https://www.youtube.com/shorts/Sit70M5ot_g" target="_blank" rel="noopener noreferrer">اختبار الكلاص للطفح</a> ·
+      <a href="https://www.youtube.com/watch?v=A_4VzZCFM2Y" target="_blank" rel="noopener noreferrer">فحص تيبّس الرقبة</a> ·
+      <a href="https://www.youtube.com/watch?v=NMr530qRvdI" target="_blank" rel="noopener noreferrer">علامة كيرنيج</a> · <a href="https://www.youtube.com/shorts/xtRXhFxq8Ns" target="_blank" rel="noopener noreferrer">علامة برودزنسكي</a><br>
+      <b>إذا طلعت النتيجة طبيعية، هذا ما يستبعد التهاب السحايا. أي شخص عنده أعراض لازم يشوفه طبيب.</b></p>
+    <p class="note" style="margin-top:14px"><b>فيديوهات تعليمية بالعربي (صوت وترجمة):</b></p>
+    <p class="note" style="margin:0 0 4px">١. نوبة التشنج والتهاب السحايا</p>
+    <video controls playsinline preload="none" poster="videos/seizure.jpg" src="videos/seizure-ar.mp4" style="width:100%;max-width:480px;border-radius:12px;display:block;margin:0 0 12px"></video>
+    <p class="note" style="margin:0 0 4px">٢. علامة برودزنسكي</p>
+    <video controls playsinline preload="none" poster="videos/brudzinski.jpg" src="videos/brudzinski-ar.mp4" style="width:100%;max-width:480px;border-radius:12px;display:block;margin:0 0 12px"></video>
+    <p class="note" style="margin:0 0 4px">٣. علامة كيرنيج</p>
+    <video controls playsinline preload="none" poster="videos/kernig.jpg" src="videos/kernig-ar.mp4" style="width:100%;max-width:480px;border-radius:12px;display:block;margin:0 0 12px"></video>
+    <p class="note" style="margin:0 0 4px">٤. فحص الكلاص للطفح</p>
+    <video controls playsinline preload="none" poster="videos/glasstest.jpg" src="videos/glasstest-ar.mp4" style="width:100%;max-width:480px;border-radius:12px;display:block;margin:0 0 12px"></video>
+  </details>
+
+  <details open>
+    <summary>🚑 متى تروح للطوارئ فوراً؟</summary>
+    <ul>
+      <li>طفح ما يختفي عند الضغط بالكلاص</li>
+      <li>نعاس شديد، تشوّش، أو ما يستجيب</li>
+      <li>اختلاج (تشنّج)، مو الرجفة اللي تصير ويا السخونة</li>
+      <li>ضعف بجهة من الجسم، اعوجاج بالوجه، أو صعوبة بالكلام</li>
+      <li>صعوبة تنفس جديدة وشديدة (مو انسداد الأنف من الزكام، ومو ضيق النفس المعتاد عند مريض الربو)</li>
+      <li>حرارة مع تيبّس الرقبة</li>
+      <li>طفل عمره أقل من 3 أشهر عنده حرارة، أو جسمه بارد بشكل غير طبيعي</li>
+      <li>رضيع يافوخه منتفخ، أو رخو، أو بكاؤه حاد أو ضعيف أو مستمر</li>
+    </ul>
+    <p>اتصل بالإسعاف <a class="tel" href="tel:911">911</a> أو روح لأقرب طوارئ. <b>لا تنتظر للصبح.</b></p>
+  </details>
+
+  <details>
+    <summary>فحص الكلاص (الكأس)</summary>
+    <ol>
+      <li>اضغط جانب كلاص زجاجي شفاف بقوة على الطفح.</li>
+      <li>إذا <b>بقى الطفح واضح</b> من خلال الزجاج = <b>طوارئ فوراً</b>.</li>
+      <li>إذا اختفى، بس المريض تعبان أو حالته تسوء، برضه راجع الطبيب.</li>
+    </ol>
+    <p class="note">على البشرة السمراء الطفح يبين أوضح بباطن الكف، باطن القدم، أو داخل الجفن.</p>
+  </details>
+
+  <details>
+    <summary>شلون ينتقل؟</summary>
+    <ul>
+      <li><b>الفيروسي:</b> من الإيدين الملوّثة، والبراز (خصوصاً وقت تبديل الحفاظة)، ورذاذ الكحة والعطاس.</li>
+      <li><b>البكتيري:</b> رذاذ الكحة والعطاس والتماس القريب: نفس البيت، التقبيل، مشاركة الأكواب والملاعق.</li>
+    </ul>
+  </details>
+
+  <details>
+    <summary>الوقاية</summary>
+    <ul>
+      <li>اغسل إيدك بالماء والصابون 20 ثانية، خصوصاً بعد الحمام وتبديل الحفاظة وقبل الأكل.</li>
+      <li>لا تشاركون الأكواب والملاعق وقناني الماي.</li>
+      <li>غطّي الكحة والعطسة بمنديل أو بكوعك.</li>
+      <li>نظّف الأسطح والألعاب اللي يلمسها الأطفال.</li>
+      <li>كمّل لقاحات طفلك حسب جدول وزارة الصحة. اللقاحات تحمي من أخطر أنواع السحايا البكتيري. <a href="#learn/vaccines">منو يحتاج لقاح؟</a></li>
+      <li>الطفل المريض يبقى بالبيت، لا يروح للمدرسة أو الروضة لحد ما يطيب.</li>
+    </ul>
+  </details>
+
+  <details id="vaccines">
+    <summary>💉 اللقاحات: منو يحتاجها؟</summary>
+    <p class="key">⚠️ أغلب حالات هالموجة <b>فيروسية</b>، والفيروسات المعوية الشائعة <b>ماكو إلها لقاح</b>. الوقاية منها بغسل اليدين والنظافة. اللقاحات تحمي من أخطر الأنواع البكتيرية ومن بعض الفيروسات.</p>
+    <div class="vax">
+      <div>
+        <h3>المكورات السحائية (Meningococcus)</h3>
+        <p class="note">بكتيري، ينتشر بالتماس القريب، وهو اللي يسبب الطفح الخطير والتفشيات.</p>
+        <ul>
+          <li>🕋 <b>الحجاج والمعتمرين:</b> اللقاح الرباعي (ACWY) قبل السفر بـ10 أيام على الأقل.</li>
+          <li>🩸 اللي طحالهم مشال أو ما يشتغل (مثل فقر الدم المنجلي)، أو عندهم نقص بالمناعة.</li>
+          <li>🧪 العاملين بالمختبر اللي يتعاملون ويا هالبكتيريا.</li>
+          <li>📢 الفئات اللي تحددها وزارة الصحة بحملات التلقيح وقت التفشي.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>المكورات الرئوية (Pneumococcus)</h3>
+        <p class="note">بكتيري، أشيع سبب للسحايا البكتيري عند الكبار.</p>
+        <ul>
+          <li>👶 كل الأطفال، ضمن جدول لقاحات وزارة الصحة.</li>
+          <li>🧓 الكبار 65 سنة وأكثر، واللي عندهم أمراض مزمنة (قلب، رئة، كلى، كبد، سكري)، أو مناعة ضعيفة، أو طحال مشال، أو زراعة قوقعة، حسب رأي الطبيب.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>المستدمية النزلية نوع ب (Hib)</h3>
+        <p class="note">بكتيري، يصيب الأطفال الصغار.</p>
+        <ul><li>👶 كل الأطفال: موجود ضمن اللقاح الخماسي أو السداسي بجدول وزارة الصحة.</li></ul>
+      </div>
+      <div>
+        <h3>النكاف (أبو كعب)</h3>
+        <p class="note">فيروسي، ممكن يسبب سحايا.</p>
+        <ul><li>👶 لقاح الحصبة والنكاف والحصبة الألمانية (MMR) لكل الأطفال حسب الجدول.</li></ul>
+      </div>
+      <div>
+        <h3>السل</h3>
+        <p class="note">يسبب سحايا خطير عند الأطفال الصغار.</p>
+        <ul><li>👶 لقاح BCG عند الولادة.</li></ul>
+      </div>
+    </div>
+    <p class="note">تأكد من بطاقة لقاحات طفلك بالمركز الصحي. إذا فاتته جرعة، يكملوها إله.</p>
+  </details>
+
+  <details id="pep">
+    <summary>💊 العلاج الوقائي للمخالطين: منو يحتاجه؟</summary>
+    <p>العلاج الوقائي هو مضاد حيوي (غالباً جرعة وحدة أو كورس قصير) يعطيه الطبيب للمخالط حتى يقضي على البكتيريا قبل لا تمرضه. <b>يحدده ويصرفه الطبيب أو المركز الصحي، لا تاخذه من نفسك.</b></p>
+    <h3>✅ يحتاجه، إذا المريض عنده سحايا بكتيري بـ<b>المكورات السحائية</b>، وكان الاختلاط خلال 7 أيام قبل ما يمرض:</h3>
+    <ul>
+      <li>أهل البيت اللي يعيشون أو ينامون ويا المريض.</li>
+      <li>اللي نام بنفس الغرفة، مثل السكن أو القسم الداخلي.</li>
+      <li>اللي تبادل ويا المريض بوس من الحلگ (تقبيل من الفم).</li>
+      <li>أطفال وكادر نفس مجموعة الحضانة أو الروضة، حسب تقييم دائرة الصحة.</li>
+      <li>الكادر الصحي اللي تعرض لإفرازات فم المريض بدون كمامة، مثل التنفس من الفم أو إدخال أنبوب التنفس.</li>
+    </ul>
+    <h3>✅ وإذا السبب <b>المستدمية (Hib)</b>:</h3>
+    <ul><li>كل أهل البيت، إذا بالبيت طفل عمره أقل من 4 سنوات ما مكمّل لقاحاته، أو شخص مناعته ضعيفة.</li></ul>
+    <h3>❌ ما يحتاجه عادةً:</h3>
+    <ul>
+      <li>إذا السحايا <b>فيروسي</b> (أغلب حالات هالموجة): ماكو علاج وقائي، بس النظافة وغسل اليدين.</li>
+      <li>إذا السبب <b>المكورات الرئوية</b>: ما تنتقل بالمخالطة، فالمخالطين ما يحتاجون علاج.</li>
+      <li>زملاء الصف أو الشغل والجيران والمخالطة العابرة، إلا إذا قررت دائرة الصحة غير هيچ.</li>
+      <li>الكادر الصحي اللي ما تعرض مباشرة لإفرازات فم المريض.</li>
+    </ul>
+    <p class="key">⏱️ إذا تحتاجه، خذه <b>بأسرع وقت</b>، ويفضل خلال 24 ساعة من تشخيص المريض. وراقب نفسك 10 أيام: أي حرارة أو صداع = راجع الطبيب فوراً.</p>
+    <p class="note">إذا السبب <b>السل</b>: المخالطين يحتاجون فحص للسل بالمركز الصحي.</p>
+  </details>
+
+  <details>
+    <summary>❌ لا تسوي</summary>
+    <ul>
+      <li>لا تنتظر للصبح إذا أكو علامة خطر.</li>
+      <li>لا تعطي أسبرين للأطفال.</li>
+      <li>لا تاخذ مضاد حيوي بدون طبيب. ما يفيد بالفيروسي، وممكن يأخّر التشخيص الصحيح.</li>
+    </ul>
+  </details>
+
+  <a class="cta" href="#check">افحص الأعراض هسه ←</a>
+</section>
+
+<!-- ===================== VACCINE (separate side feature) ===================== -->
+<section id="s-vaccine" hidden>
+  <p class="disclaimer"><span>💉</span><span>هذا قسم <b>منفصل عن فحص الأعراض</b>: تعرف منه إذا ينصح بلقاح. إذا عند المريض أعراض هسه، استخدم <a href="#check">افحص نفسك</a>.</span></p>
+  <div class="vaxform">
+    <h2>كم عمر الشخص؟</h2>
+    <div class="big" data-name="vage" id="v-age">
+      <button type="button" value="<3m"><span class="em">👶</span>أقل من 3 أشهر</button>
+      <button type="button" value="3-11m"><span class="em">🍼</span>3 – 11 شهر</button>
+      <button type="button" value="1-4"><span class="em">🧒</span>1 – 4 سنوات</button>
+      <button type="button" value="5-14"><span class="em">🎒</span>5 – 14 سنة</button>
+      <button type="button" value="15-59"><span class="em">🧑</span>15 – 59 سنة</button>
+      <button type="button" value="60+"><span class="em">🧓</span>60 سنة وأكثر</button>
+    </div>
+    <h2 class="sub-q">ينطبق عليه أي شي من هذه؟</h2>
+    <p class="note">اختار كل اللي ينطبق، أو لا تختار شي.</p>
+    <div class="checks" id="v-risk">
+      <label id="v-kid" hidden><input type="checkbox" value="unvax">لقاحات الطفل مو كاملة حسب الجدول، أو ما متأكدين</label>
+      <label id="v-hajj"><input type="checkbox" value="hajj">ناوي يروح حج أو عمرة (لو ويا أهله)</label>
+      <label><input type="checkbox" value="spleen">طحاله مشال أو ما يشتغل، أو عنده فقر الدم المنجلي</label>
+      <label><input type="checkbox" value="immuno">مناعته ضعيفة: علاج كيمياوي، أدوية تثبط المناعة، أو نقص مناعة</label>
+      <label><input type="checkbox" value="chronic">عنده مرض مزمن: قلب، رئة، كلى، كبد، أو سكري</label>
+    </div>
+    <p class="warn" id="v-msg" hidden>اختار العمر أولاً.</p>
+    <button type="button" id="v-go">شوف اللقاحات المناسبة</button>
+  </div>
+  <div id="v-result" class="result green" hidden></div>
+</section>
+
+</main>
+
+<footer>
+  <p class="credit">الفكرة: د. إيهاب مضر · البرمجة: د. ميثم الطعّان</p>
+  <p>هذا الموقع <b>أداة مساعدة للتوعية، مو أداة تشخيص</b>. يساعدك تقرر وين تروح، وما يغني عن الطبيب، وما يكدر يفرّق بين الفيروسي والبكتيري.</p>
+  <p>القواعد مبنية على: إرشادات منظمة الصحة العالمية لتشخيص وعلاج التهاب السحايا (2025)، وإرشادات NICE NG240 (2024).</p>
+  <p>ما نجمع أسماء أو أرقام تلفونات أو مواقع دقيقة. <a href="https://github.com/Maytham-altaan/meningitis-iq">الكود مفتوح</a></p>
+</footer>
+</div>
+
+<script src="triage.js?v=20261130i"></script>
+<script>
+const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://meningitis-iq-api.maytham-m-aljubori.workers.dev';
+const $ = s => document.querySelector(s);
+const nf = n => Number(n || 0).toLocaleString('ar-IQ');
+
+const WHY = {
+  rash: 'طفح جلدي ما يختفي بالضغط',
+  drowsy: 'نعاس شديد أو تشوّش أو ما يستجيب',
+  seizure: 'اختلاج (تشنّج)',
+  focal: 'ضعف بجهة من الجسم أو صعوبة بالكلام',
+  breath: 'صعوبة تنفس جديدة وشديدة',
+  infant: 'علامة خطر عند الرضيع (يافوخ منتفخ، رخاوة، أو بكاء غير طبيعي)',
+  neck: 'تيبّس الرقبة مع حرارة أو صداع',
+  young_infant_fever: 'حرارة (أو برودة الجسم) عند طفل عمره أقل من 3 أشهر',
+  infant_fever_feed: 'رضيع عنده حرارة وما يرضع',
+  neck_only: 'تيبّس أو ألم بالرقبة',
+  fever_headache: 'حرارة مع صداع',
+  fever_vomit_light: 'حرارة مع تقيؤ أو انزعاج من الضوء',
+  infant_fever: 'رضيع عنده حرارة',
+  infant_signs: 'رضيع ما يرضع أو متضايق طول الوقت',
+  contact_sym: 'مخالطة مريض سحايا مع وجود أعراض',
+  contact: 'مخالطة قريبة لمريض سحايا قد تحتاج علاج وقائي'
+};
+const LEVEL = {
+  red: { icon: '🔴', name: 'احتمال عالي', title: 'روح للطوارئ هسه',
+    body: '<p><b>لا تنتظر.</b> روح لأقرب طوارئ مستشفى فوراً، أو اتصل بالإسعاف. خلي أحد يرافق المريض، ولا تضيّع وقت بتجربة علاج بالبيت.</p><a class="cta call" href="tel:911">📞 اتصل بالإسعاف 911</a>' },
+  orange: { icon: '🟠', name: 'احتمال متوسط', title: 'راجع الطبيب اليوم',
+    body: '<p>راجع طبيب، أو مركز صحي، أو طوارئ <b>خلال ساعات، مو باچر</b>. إذا ما تكدر توصل لطبيب، روح للطوارئ.</p><p>إذا ظهرت أي علامة خطر (طفح ما يختفي، نعاس أو تشوّش، اختلاج، تيبّس رقبة مع حرارة) روح للطوارئ فوراً.</p>' },
+  // Dr Ihab Mudher's wording for the four "no danger" outcomes
+  contact: { title: 'لازم تروح تتشيك',
+    body: '<p>ما عندك أعراض هسه، بس لأنك خالطت مريض مشخّص بالتهاب السحايا، <b>لازم تروح للمركز الصحي أو الطبيب اليوم تتشيك</b>. هناك يقررون إذا تحتاج علاج وقائي، والتفاصيل تحت.</p><p>راقب نفسك 10 أيام. إذا طلعت حرارة أو صداع أو أي عرض، راجع الطبيب فوراً.</p>' },
+  well: { title: 'ما عندك مشكلة',
+    body: '<p>ما عندك أعراض، وما خالطت مريض سحايا، فما تحتاج تسوي شي هسه.</p><p>اغسل إيدك زين. وإذا ظهرت أعراض بعدين، افحص مرة ثانية.</p><p>إذا ناوي حج أو عمرة، أو عندك مرض مزمن أو مناعة ضعيفة، شوف <a href="#vaccine">هل أحتاج لقاح؟</a>.</p>' },
+  late: { title: 'ما عندك مشكلة',
+    body: '<p>مرّت أكثر من أسبوعين على المخالطة وما ظهرت عندك أعراض، فالاحتمال قليل وما تحتاج علاج وقائي.</p><p>بس إذا ظهرت حرارة أو صداع قوي أو أي علامة خطر، راجع الطبيب.</p>' },
+  watch: { title: 'انتبه لظهور الأعراض الأساسية',
+    body: '<p>ما عندك أعراض هسه، بس ما تعرف إذا خالطت مريض سحايا. انتبه بالأيام الجاية لظهور أي من هذه:</p>' +
+      '<ul><li>حرارة</li><li>صداع قوي</li><li>تيبّس الرقبة</li><li>تقيؤ أو انزعاج من الضوء</li><li>نعاس شديد أو تشوّش</li><li>طفح ما يختفي عند الضغط بالكلاص</li><li>عند الرضيع: يافوخ منتفخ، رخاوة، أو ما يرضع</li></ul>' +
+      '<p><b>إذا ظهر أي واحد منها، لازم تراجع الطبيب</b>، وافحص نفسك هنا مرة ثانية. وإذا عرفت إنك خالطت مريض مشخّص، روح للمركز الصحي تتشيك.</p>' },
+  green: { icon: '🟢', name: 'احتمال قليل', title: 'ما عندك أعراض خطرة: ابقَ تابع نفسك',
+    body: '<p>ارتاح واشرب سوائل كافية. للحرارة: باراسيتامول حسب العمر والوزن. لا تعطي أسبرين للأطفال.</p><p>تابع نفسك خلال اليومين الجايات. <b>إذا ظهر أي من هذه، لازم تراجع:</b></p>' +
+      '<ul><li>تيبّس الرقبة</li><li>صداع قوي ويا حرارة</li><li>تقيؤ أو انزعاج من الضوء</li><li>نعاس شديد أو تشوّش</li><li>طفح ما يختفي عند الضغط بالكلاص</li><li>اختلاج (تشنّج)</li></ul>' +
+      '<p>وإذا الحرارة استمرت أكثر من يومين، أو الأعراض تزيد، راجع الطبيب.</p>' }
+};
+
+// scroll so the current screen starts just under the sticky tabs (main is static; the tabs' own offsetTop moves while stuck)
+// smooth-scroll an element to just under the sticky tabs
+function glideTo(el) { scrollTo({ top: el.getBoundingClientRect().top + scrollY - $('#tabs').offsetHeight - 20, behavior: 'smooth' }); }
+function toTop() { const y = $('main').offsetTop - $('#tabs').offsetHeight - 8; if (scrollY > y) scrollTo(0, y); }
+
+/* ---------- tabs (hash routing; section ids differ from the hash so the page does not jump) ---------- */
+function route() {
+  const [tab, sub] = location.hash.slice(1).split('/');
+  const t = tab === 'learn' ? 'learn' : tab === 'vaccine' ? 'vaccine' : 'check';   // the site opens on the questions; #learn/<id> opens one section
+  for (const s of document.querySelectorAll('main > section')) s.hidden = s.id !== 's-' + t;
+  for (const a of document.querySelectorAll('#tabs a')) a.hash === '#' + t ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current');
+  const d = t === 'learn' && sub && document.getElementById(sub);
+  if (d) { d.open = true; glideTo(d); } else toTop();
+}
+addEventListener('hashchange', route);
+
+/* ---------- step-by-step check: age -> sex -> governorate -> chronic lung disease -> danger signs -> symptoms -> contact -> result ---------- */
+const STEPS = ['age', 'sex', 'chronic', 'has', 'symptoms', 'danger', 'contact', 'when', 'contactx', 'gov'];
+// governorate is the last question and only for people with symptoms; it is skipped when there are no symptoms
+let afterGov = null;
+const viaGov = fn => { if (st.has === 'yes' && !st.gov) { afterGov = fn; go('gov'); } else fn(); };
+const pathSteps = () => STEPS.filter(s => st.has !== 'no' || !['symptoms', 'danger', 'gov'].includes(s));
+let st = {}, hist = [], cur = null;
+$('#gov').insertAdjacentHTML('beforeend', GOVS.map(g => `<option>${g}</option>`).join(''));
+
+function go(step, back = false) {
+  if (!back && cur) hist.push(cur);
+  cur = step;
+  for (const s of document.querySelectorAll('.step')) s.hidden = s.dataset.step !== step;
+  const P = pathSteps(), n = P.indexOf(step) + 1;
+  $('#stepno').textContent = `${nf(n)} / ${nf(P.length)}`;
+  $('#pfill').style.width = n / P.length * 100 + '%';
+  $('#wizard').classList.toggle('back', back);
+  $('#back').hidden = !hist.length;
+  if (hist.length || back) glideTo($('#danger-banner').hidden ? $('#wizard') : $('#danger-banner'));
+}
+// no symptoms: contact -> when (no symptoms or danger-signs screens). symptoms yes: symptoms -> danger signs -> contact
+const nextOf = step => STEPS[STEPS.indexOf(step) + 1];
+// symptoms and signs by age band (display only: the scoring in triage.js is unchanged and nothing here lowers a result)
+const AGE_NOTES = {
+  baby: 'الرضيع ممكن ما يطلع عنده تيبّس الرقبة أو الصداع، فلا تنتظرها. انتبه إذا جلده شاحب أو مبقّع، أو يرفض الرضاعة.',
+  toddler: 'الطفل الصغير ممكن ما يكدر يگول إذا عنده صداع أو تيبّس. إذا خامل، ما يأكل أو يشرب، يبچي ويرفض أحد يحمله، أو يتضايق من الضوء، لا تنتظر وراجع طبيب.',
+  older: 'عند كبار السن ممكن ما تطلع حرارة أو تيبّس رقبة. التشوّش الجديد لوحده كافي حتى تراجع طبيب.'
+};
+function applyAgeBand(age) {
+  const baby = isInfant(age), older = age === '60+';
+  for (const l of document.querySelectorAll('.adult')) { l.hidden = baby; if (baby) l.querySelector('input').checked = false; }
+  $('#drowsy-label').textContent = older ? 'نعاس شديد، تشوّش أو نسيان جديد، تغيّر بالسلوك، أو صعب تگعّده وما يستجيب' : 'نعاس شديد، تشوّش، أو صعب تگعّده وما يستجيب';
+  $('#focal-label').textContent = older ? 'ضعف جديد بجهة من الجسم، سقطة، اعوجاج بالوجه، أو صعوبة بالكلام' : 'ضعف بجهة من الجسم، اعوجاج بالوجه، أو صعوبة بالكلام';
+  const n = baby ? AGE_NOTES.baby : age === '1-4' ? AGE_NOTES.toddler : older ? AGE_NOTES.older : '';
+  $('#age-note').textContent = n; $('#age-note').hidden = !n;
+}
+const picked = step => [...document.querySelectorAll(`[data-step=${step}] input:checked`)].map(c => c.value);
+const dangerShown = () => { $('#danger-banner').hidden = !picked('danger').filter(k => k !== 'other').length || !$('#result').hidden; };
+
+$('#back').onclick = () => { const p = hist.pop(); if (p) go(p, true); };
+
+for (const g of document.querySelectorAll('.big')) g.addEventListener('click', e => {
+  const b = e.target.closest('button');
+  if (!b) return;
+  st[g.dataset.name] = b.value;
+  for (const x of g.children) x.setAttribute('aria-pressed', x === b);
+  if (g.dataset.name === 'age') {
+    const inf = isInfant(b.value);
+    for (const l of document.querySelectorAll('.inf')) { l.hidden = !inf; if (!inf) l.querySelector('input').checked = false; }
+    $('#fever-label').textContent = inf ? 'حرارة، أو جسمه بارد بشكل غير طبيعي' : 'حرارة (سخونة)';
+    applyAgeBand(b.value);
+    dangerShown();
+    go('sex');
+  }
+  if (g.dataset.name === 'sex') go('chronic');
+  if (g.dataset.name === 'chronic') { $('#chronic-note').hidden = b.value !== 'yes'; $('#breath-paren').hidden = b.value === 'yes'; go('has'); }
+  if (g.dataset.name === 'has') {
+    if (b.value === 'no') {   // no symptoms: straight to contact (prophylaxis) and vaccine questions
+      for (const c of document.querySelectorAll('[data-step=danger] input, [data-step=symptoms] input')) c.checked = false;
+      dangerShown();
+    }
+    go(b.value === 'yes' ? 'symptoms' : 'contact');
+  }
+  if (g.dataset.name === 'contact') {
+    if (st.has === 'no' && b.value !== 'yes') return finishShort();   // no symptoms, no / unknown contact: answer now
+    // only "other" twice, then no / don't know: same as the no-symptom path, no vaccine or antibiotic questions
+    if (st.has === 'yes' && shortAfterOther(picked('danger'), picked('symptoms'), b.value)) return viaGov(() => finishShort(['other']));
+    if (b.value !== 'yes') return viaGov(finish);
+    go('when');
+  }
+  if (g.dataset.name === 'when') { if (b.value === 'old') return viaGov(finish); go('contactx'); }
+  if (g.dataset.name === 'pathogen') {
+    $('#home-child').hidden = b.value !== 'hib';
+    if (b.value !== 'hib') $('#home-child input').checked = false;
+  }
+});
+
+for (const s of document.querySelectorAll('.step')) {
+  s.querySelector('.next')?.addEventListener('click', () => go(nextOf(s.dataset.step)));
+  s.querySelector('.none')?.addEventListener('click', () => {
+    for (const c of s.querySelectorAll('input')) c.checked = false;
+    dangerShown();
+    go(nextOf(s.dataset.step));
+  });
+}
+document.querySelector('[data-step=danger]').addEventListener('change', dangerShown);
+$('#skip').onclick = () => viaGov(finish);   // a danger sign was ticked: no need to finish the questions
+
+$('#cx-next').onclick = () => {
+  const ok = picked('contactx').length > 0;
+  $('#cx-msg').hidden = ok;
+  if (!ok) return;
+  st.pathogen ||= 'unknown';
+  viaGov(finish);
+};
+
+const newId = () => crypto.randomUUID ? crypto.randomUUID() : Date.now().toString(36) + Math.random().toString(36).slice(2);
+function submitAndShow(a, short = false) {
+  showResult(triage(a), a, short);
+  if ($('#consent').checked) { queue(a); flush(); }
+}
+
+$('#gov-next').onclick = () => {
+  const g = $('#gov').value;
+  $('#gov-msg').hidden = !!g;
+  if (!g) return;
+  st.gov = g;
+  if (afterGov) { const f = afterGov; afterGov = null; f(); }
+};
+
+// governorate and sex were asked at the start; the chronic-lung answer only adds a note, it never changes the result
+function finish() {
+  const gov = st.gov || '';
+  const recent = st.contact === 'yes' && st.when !== 'old';
+  submitAndShow({
+    id: newId(), gov, age: st.age, sex: st.sex, contact: st.contact || 'na',
+    sym: [...new Set([...picked('danger'), ...picked('symptoms')])],
+    ...(st.contact === 'yes' ? { when: st.when || 'd7' } : {}),
+    ...(recent ? { pathogen: st.pathogen || 'unknown', ctype: picked('contactx') } : {}),
+    risk: []
+  });
+}
+
+// no symptoms and no / unknown contact: nothing more to ask
+function finishShort(sym = []) {
+  submitAndShow({ id: newId(), gov: st.gov || '', age: st.age, sex: st.sex, contact: st.contact, sym, risk: [] }, true);
+}
+
+// risk gauge: three arcs (low / medium / high) and a needle that swings to the level
+const NEEDLE = { green: -60, orange: 0, red: 60 };
+const gauge = lv => `<svg class="gauge" viewBox="0 0 200 112" aria-hidden="true">
+  <path class="seg${lv === 'green' ? ' on' : ''}" stroke="var(--green)" d="M20.05 97.21A80 80 0 0 1 57.61 32.16"/>
+  <path class="seg${lv === 'orange' ? ' on' : ''}" stroke="var(--orange)" d="M62.44 29.36A80 80 0 0 1 137.56 29.36"/>
+  <path class="seg${lv === 'red' ? ' on' : ''}" stroke="var(--red)" d="M142.39 32.16A80 80 0 0 1 179.95 97.21"/>
+  <g class="needle"><line x1="100" y1="100" x2="100" y2="40" stroke="var(--ink)" stroke-width="4.5" stroke-linecap="round"/><circle cx="100" cy="100" r="9" fill="var(--ink)"/><circle cx="100" cy="100" r="3.5" fill="var(--surface)"/></g>
+</svg><div class="gauge-labels" aria-hidden="true"><span>قليل</span><span>متوسط</span><span>عالي</span></div>`;
+
+const PEP = {
+  yes: ['💊 تحتاج علاج وقائي', 'راجع المركز الصحي <b>اليوم</b>، ويفضل خلال 24 ساعة من تشخيص المريض، حتى يصرفلك الطبيب مضاد حيوي وقائي (غالباً جرعة وحدة). لا تاخذه من نفسك.'],
+  ask: ['💊 ممكن تحتاج علاج وقائي', 'راجع المركز الصحي <b>اليوم</b> وخذ وياك معلومات المريض اللي خالطته. الطبيب أو دائرة الصحة يقررون حسب نوع السحايا ونوع المخالطة. لا تاخذ مضاد حيوي من نفسك.'],
+  viral: ['💊 ما تحتاج علاج وقائي', 'السحايا الفيروسي ما إله علاج وقائي. اغسل إيدك زين وراقب الأعراض 10 أيام.'],
+  pneumo: ['💊 ما تحتاج علاج وقائي', 'المكورات الرئوية ما تنتقل بالمخالطة، فالمخالط ما يحتاج علاج وقائي. راقب الأعراض 10 أيام.'],
+  late: ['💊 ما تحتاج علاج وقائي', 'مرّت أكثر من أسبوعين على المخالطة، فالعلاج الوقائي ما يفيد هسه. راقب الأعراض بس.'],
+  no: ['💊 ما تحتاج علاج وقائي', 'هذا النوع من المخالطة ما يحتاج علاج وقائي عادةً، إلا إذا دائرة الصحة قررت غير هيچ. راقب الأعراض 10 أيام.']
+};
+const VAX = {
+  child_schedule: 'كمّل لقاحات الطفل حسب جدول وزارة الصحة بالمركز الصحي (فيها لقاحات Hib والمكورات الرئوية وMMR وBCG).',
+  menacwy_hajj: 'لقاح السحايا الرباعي (ACWY) قبل السفر للحج أو العمرة بـ10 أيام على الأقل.',
+  menacwy_risk: 'لقاح المكورات السحائية، لأن الطحال أو المناعة ضعيفة. الطبيب يحدد النوع والجرعات.',
+  pcv: 'لقاح المكورات الرئوية: اسأل طبيبك إذا يناسبك (ينصح بيه لكبار السن واللي عندهم أمراض مزمنة أو مناعة ضعيفة).'
+};
+// prophylaxis and vaccine advice; skipped for a high result, where the only message is: go now
+function advice(r, a) {
+  if (r.level === 'red') return '';
+  const p = prophylaxis(a);
+  const pk = p === 'no' ? (a.when === 'old' ? 'late' : ['viral', 'pneumo'].includes(a.pathogen) ? a.pathogen : 'no') : p;
+  return (p ? `<div class="advice ${p}"><h3>${PEP[pk][0]}</h3><p>${PEP[pk][1]}</p><a href="#learn/pep">منو يحتاج العلاج الوقائي؟ ←</a></div>` : '') +
+    '';
+}
+
+function showResult(r, a, short = false) {
+  const contactOnly = r.level === 'orange' && r.why.length === 1 && r.why[0] === 'contact';
+  // no symptoms: not in contact -> no problem; don't know -> watch for the main symptoms
+  // the short ending after "other" twice (governorate and sex left blank) is the same as the no-symptom ending
+  const shortOther = r.level === 'green' && short && a.sym.length === 1 && a.sym[0] === 'other';
+  const noSym = r.level === 'green' && (!a.sym.length || shortOther);
+  const onlyOther = r.level === 'green' && a.sym.length === 1 && a.sym[0] === 'other' && !shortOther;
+  const key = contactOnly ? 'contact' : noSym ? ({ unsure: 'watch', yes: 'late' }[a.contact] || 'well') : null;
+  const L = { ...LEVEL[r.level], ...(key ? LEVEL[key] : {}) };
+  if (onlyOther) L.body = '<p>الأعراض اللي ذكرتها مو من علامات التهاب السحايا.</p>' + L.body;
+  const box = $('#result');
+  box.className = 'result ' + r.level;
+  box.innerHTML =
+    gauge(r.level) +
+    `<p class="lvl">${LEVEL[r.level].icon} ${LEVEL[r.level].name}</p><h2>${L.title}</h2>${L.body}` +
+    (r.why.length ? `<div class="why"><p><b>ليش هالنتيجة؟</b></p><ul>${r.why.map(k => `<li>${WHY[k]}</li>`).join('')}</ul></div>` : '') +
+    advice(r, a) +
+    (r.level === 'red'
+      ? '<p class="wish">🤲 نتمنى له السلامة والشفاء العاجل.</p>'
+      : '<p class="wish">💚 نتمنى لك الصحة والعافية.<br>وإذا ظهر عندك أي عرض بأي وقت، ارجع افحص هنا مرة ثانية.</p>') +
+    `<p class="disclaimer"><span>ℹ️</span><span>هذه <b>أداة مساعدة، مو تشخيص</b>. ما تكدر تفرّق بين الفيروسي والبكتيري، والقرار النهائي للطبيب. إذا تحس الحالة خطيرة روح للطوارئ حتى لو النتيجة غير هيچ.</span></p>` +
+    `<button type="button" class="ghost" id="again">فحص شخص ثاني</button>`;
+  $('#wizard').hidden = true;
+  box.hidden = false;
+  dangerShown();
+  box.focus();
+  box.scrollIntoView({ block: 'start' });
+  requestAnimationFrame(() => requestAnimationFrame(() => { box.querySelector('.needle').style.transform = `rotate(${NEEDLE[r.level]}deg)`; }));
+  $('#again').onclick = restart;
+}
+
+function restart() {
+  st = {}; hist = []; cur = null; afterGov = null;
+  for (const c of document.querySelectorAll('.step input[type=checkbox]:not(#consent)')) c.checked = false;   // keep the person's consent choice
+  for (const b of document.querySelectorAll('.big button')) b.removeAttribute('aria-pressed');
+  $('#gov').value = '';
+  $('#chronic-note').hidden = true; $('#breath-paren').hidden = false;
+  $('#home-child').hidden = true;
+  $('#result').hidden = true;
+  $('#wizard').hidden = false;
+  dangerShown();
+  go('age');
+  glideTo($('#wizard'));
+}
+
+/* ---------- sending answers: queued in localStorage so a dropped connection does not lose them ---------- */
+const QKEY = 'mq-pending';
+const pending = () => JSON.parse(localStorage.getItem(QKEY) || '[]');
+const queue = a => localStorage.setItem(QKEY, JSON.stringify([...pending(), a].slice(-50)));
+let flushing = false;
+async function flush() {
+  if (flushing) return;
+  flushing = true;
+  try {
+    // re-read the queue each round, so answers added while sending are sent too
+    for (let a; (a = pending()[0]);) {
+      const res = await fetch(API + '/submit', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(a) });
+      if (res.status === 429 || res.status >= 500) { setTimeout(flush, 60000); break; }   // busy: retry in a minute, or next visit
+      localStorage.setItem(QKEY, JSON.stringify(pending().filter(p => p.id !== a.id)));   // stored, or rejected for good
+    }
+  } catch { /* offline: keep the queue */ }
+  flushing = false;
+}
+
+/* ---------- separate vaccine check ("do I need a vaccine?"): not part of the symptom flow, nothing is sent ---------- */
+let vAge = null;
+$('#v-age').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  vAge = b.value; $('#v-msg').hidden = true;
+  for (const x of $('#v-age').children) x.setAttribute('aria-pressed', x === b);
+  const inf = isInfant(vAge);
+  $('#v-kid').hidden = !CHILD_AGES.includes(vAge);
+  $('#v-hajj').hidden = inf;
+  for (const l of [$('#v-kid'), $('#v-hajj')]) if (l.hidden) l.querySelector('input').checked = false;
+});
+$('#v-go').onclick = () => {
+  $('#v-msg').hidden = !!vAge; if (!vAge) return;
+  const v = vaccines({ age: vAge, risk: [...document.querySelectorAll('#v-risk input:checked')].map(c => c.value) });
+  const box = $('#v-result');
+  box.innerHTML = '<h2>💉 اللقاحات المناسبة</h2>' + (v.length ? `<ul>${v.map(k => `<li>${VAX[k]}</li>`).join('')}</ul>` : '<p>حسب إجاباتك ماكو لقاح إضافي نوصي بيه من هنا. إذا عندك سؤال، اسأل الطبيب أو المركز الصحي.</p>') +
+    '<p class="note">اللقاح للوقاية، مو علاج. وهذه الأداة مساعدة وما تغني عن الطبيب.</p><a href="#learn/vaccines">منو يحتاج لقاح؟ ←</a>';
+  box.hidden = false; box.scrollIntoView({ block: 'start' });
+};
+
+route();
+go('age');
+flush();
+</script>
+</body>
+</html>
