@@ -350,7 +350,7 @@
 </div>
 
 <dialog id="fontdlg" aria-label="رسم توضيحي لليافوخ">
-  <button type="button" id="fontclose" aria-label="سكّر الرسم">✕ سكّر</button>
+  <button type="button" id="fontclose" aria-label="سكّر">✕</button>
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-label="رسم توضيحي لليافوخ: الطبيعي مسطّح أو منخفض قليلاً، والمنتفخ بارز للأعلى وهذا علامة خطر" style="width:100%;height:auto;display:block;font-family:inherit">
 <rect width="960" height="560" rx="24" fill="#f6faf9"/>
 <line x1="480" y1="60" x2="480" y2="520" stroke="#e1e9e7" stroke-width="3"/>
@@ -363,10 +363,10 @@
 <style>
 #fontdlg{border:0;border-radius:16px;padding:12px;width:min(92vw,520px);max-height:90vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.35)}
 #fontdlg::backdrop{background:rgba(0,0,0,.5)}
-#fontclose{display:block;margin:0 0 8px auto;margin-inline-start:0;font:inherit;font-weight:700;padding:10px 16px;min-height:44px;border:0;border-radius:10px;background:#1f8a84;color:#fff;cursor:pointer}
+#fontclose{display:block;margin:0 0 8px auto;margin-inline-start:0;font:inherit;font-size:1.3rem;line-height:1;font-weight:700;padding:0;width:44px;height:44px;border:0;border-radius:10px;background:#1f8a84;color:#fff;cursor:pointer}
 .fontbtn{font:inherit;font-size:.85em;margin-inline-start:6px;padding:4px 10px;border:1px solid #1f8a84;border-radius:8px;background:#fff;color:#1f7a73;cursor:pointer}
 </style>
-<script src="triage.js?v=20261201f"></script>
+<script src="triage.js?v=20261201g"></script>
 <script>
 const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://meningitis-iq-api.maytham-m-aljubori.workers.dev';
 const $ = s => document.querySelector(s);
