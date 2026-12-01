@@ -108,7 +108,7 @@
       <p class="note">اختار كل اللي موجود.</p>
       <p class="note" id="age-note" hidden></p>
       <div class="checks">
-        <label><input type="checkbox" value="fever"><span id="fever-label">حرارة (سخونة)</span></label>
+        <label><input type="checkbox" value="fever"><span id="fever-label">حرارة 38 مئوية أو أكثر، أو إحساس بالسخونة مع قشعريرة. لا تختارها إذا الحرارة أقل من 38.</span></label>
         <label class="adult"><input type="checkbox" value="headache">صداع قوي</label>
         <label class="adult"><input type="checkbox" value="neck">تيبّس أو ألم بالرقبة: ما يكدر ينزّل حنكه لصدره</label>
         <label class="adult"><input type="checkbox" value="light">يتضايق من الضوء</label>
@@ -377,7 +377,7 @@
 </footer>
 </div>
 
-<script src="triage.js?v=20261201b"></script>
+<script src="triage.js?v=20261201c"></script>
 <script>
 const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://meningitis-iq-api.maytham-m-aljubori.workers.dev';
 const $ = s => document.querySelector(s);
@@ -479,6 +479,13 @@ function applyAgeBand(age) {
   const n = baby ? AGE_NOTES.baby : age === '1-4' ? AGE_NOTES.toddler : older ? AGE_NOTES.older : '';
   $('#age-note').textContent = n; $('#age-note').hidden = !n;
 }
+// fever wording by age (NHS fever pages and meningitis page, NICE NG143, Nelson): 38C for all; babies also get the cold line; 3-6 months urgent line is 39C
+const FEVER = {
+  '<3m': 'حرارة 38 مئوية أو أكثر، أو جسمه بارد (أقل من 36 مئوية). لا تختارها إذا الحرارة بالمقياس بين 36 و38.',
+  '3-11m': 'حرارة 38 مئوية أو أكثر (وعمر 3 إلى 6 أشهر: 39 مئوية أو أكثر)، أو جسمه بارد (أقل من 36). لا تختارها إذا الحرارة أقل من هذا.',
+  '1-4': 'حرارة 38 مئوية أو أكثر، أو جسمه بارد (أقل من 36). لا تختارها إذا الحرارة أقل من 38.',
+  adult: 'حرارة 38 مئوية أو أكثر، أو إحساس بالسخونة مع قشعريرة. لا تختارها إذا الحرارة أقل من 38.'
+};
 const picked = step => [...document.querySelectorAll(`[data-step=${step}] input[type=checkbox]:checked`)].map(c => c.value);
 const epilepsy = () => picked('danger').includes('seizure') && $('#sz-hx input[value=yes]').checked;
 const szHx = () => { const on = picked('danger').includes('seizure'); $('#sz-hx').hidden = !on; if (!on) $('#sz-hx input[value=no]').checked = true; };
@@ -497,7 +504,7 @@ for (const g of document.querySelectorAll('.big')) g.addEventListener('click', e
   if (g.dataset.name === 'age') {
     const inf = isInfant(b.value);
     for (const l of document.querySelectorAll('.inf')) { l.hidden = !inf; if (!inf) l.querySelector('input').checked = false; }
-    $('#fever-label').textContent = inf ? 'حرارة، أو جسمه بارد بشكل غير طبيعي' : 'حرارة (سخونة)';
+    $('#fever-label').textContent = FEVER[b.value] || FEVER.adult;
     applyAgeBand(b.value);
     dangerShown();
     go('sex');
