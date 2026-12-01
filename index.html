@@ -85,7 +85,7 @@
         </div>
         <label class="grown"><input type="checkbox" value="focal"><span id="focal-label">ضعف بجهة من الجسم، اعوجاج بالوجه، أو صعوبة بالكلام</span></label>
         <label><input type="checkbox" value="breath"><span>صعوبة بالغة في التنفس (ملاحظة: بشرط أن الشخص غير مصاب بمرض تنفسي مثل الربو وتضيق القصبات)</span></label>
-        <label class="inf"><input type="checkbox" value="fontanelle">اليافوخ منتفخ (المنطقة الرخوة بالراس)</label>
+        <label class="inf"><input type="checkbox" value="fontanelle"><span>اليافوخ منتفخ (المنطقة الرخوة بالراس) <button type="button" class="fontbtn" id="fontbtn">شوف الرسم</button></span></label>
         <label class="inf"><input type="checkbox" value="floppy">خامل، بكاء ضعيف</label>
         <label class="inf"><input type="checkbox" value="cry">يبكي أكثر من المعتاد</label>
         <label><input type="checkbox" value="rash">طفح جلدي (نقط حمر أو بنفسجية). شوف <a href="#learn/glasstest">فيديو فحص الكلاص</a> حتى تعرف الطفح الخطير</label>
@@ -349,7 +349,24 @@
 </footer>
 </div>
 
-<script src="triage.js?v=20261201e"></script>
+<dialog id="fontdlg" aria-label="رسم توضيحي لليافوخ">
+  <button type="button" id="fontclose" aria-label="سكّر الرسم">✕ سكّر</button>
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" role="img" aria-label="رسم توضيحي لليافوخ: الطبيعي مسطّح أو منخفض قليلاً، والمنتفخ بارز للأعلى وهذا علامة خطر" style="width:100%;height:auto;display:block;font-family:inherit">
+<rect width="960" height="560" rx="24" fill="#f6faf9"/>
+<line x1="480" y1="60" x2="480" y2="520" stroke="#e1e9e7" stroke-width="3"/>
+<text x="480" y="48" text-anchor="middle" font-size="30" font-weight="700" fill="#1d2b29" direction="rtl">اليافوخ (النقطة الطرية بأعلى الرأس)</text>
+<path d="M585,300 C585,215 640,183 675,177 C695,183 725,183 745,177 C790,183 835,215 835,300 C835,385 780,430 710,430 C640,430 585,385 585,300 Z" fill="#fbe3d0" stroke="#c98f6b" stroke-width="4" stroke-linejoin="round"/><path d="M675,177 C695,183 725,183 745,177" stroke="#1f8a84" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M618,300 q14,12 28,0" stroke="#7a5640" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="615" cy="338" r="14" fill="#f6b9a6" opacity=".7"/><path d="M588,345 q8,12 22,6" stroke="#c98f6b" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M780,290 q26,0 26,26 q0,26 -26,24" stroke="#c98f6b" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="600" y="455" width="220" height="56" rx="28" fill="#e2f3f1"/><text x="710" y="493" text-anchor="middle" font-size="30" font-weight="700" fill="#1f7a73" direction="rtl">طبيعي</text>
+<path d="M125,300 C125,215 180,183 215,177 C228,141 272,141 285,177 C330,183 375,215 375,300 C375,385 320,430 250,430 C180,430 125,385 125,300 Z" fill="#fbe3d0" stroke="#c98f6b" stroke-width="4" stroke-linejoin="round"/><path d="M215,177 C228,141 272,141 285,177 Z" fill="#fdecec"/><path d="M215,177 C228,141 272,141 285,177" fill="none" stroke="#d64545" stroke-width="5" stroke-linecap="round"/><path d="M232,127 l0,-22 m-7,8 l7,-8 l7,8" stroke="#d64545" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M250,127 l0,-22 m-7,8 l7,-8 l7,8" stroke="#d64545" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M268,127 l0,-22 m-7,8 l7,-8 l7,8" stroke="#d64545" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M158,300 q14,12 28,0" stroke="#7a5640" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="155" cy="338" r="14" fill="#f6b9a6" opacity=".7"/><path d="M128,345 q8,12 22,6" stroke="#c98f6b" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M320,290 q26,0 26,26 q0,26 -26,24" stroke="#c98f6b" stroke-width="4" fill="none" stroke-linecap="round"/><rect x="140" y="455" width="220" height="56" rx="28" fill="#fdecec"/><text x="250" y="493" text-anchor="middle" font-size="30" font-weight="700" fill="#b42d2d" direction="rtl">منتفخ (خطر)</text>
+</svg>
+  <p class="note" style="margin:8px 0 0;text-align:center">رسم توضيحي مبسّط، مو صورة طبية.</p>
+</dialog>
+<style>
+#fontdlg{border:0;border-radius:16px;padding:12px;width:min(92vw,520px);max-height:90vh;overflow:auto;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+#fontdlg::backdrop{background:rgba(0,0,0,.5)}
+#fontclose{display:block;margin:0 0 8px auto;margin-inline-start:0;font:inherit;font-weight:700;padding:10px 16px;min-height:44px;border:0;border-radius:10px;background:#1f8a84;color:#fff;cursor:pointer}
+.fontbtn{font:inherit;font-size:.85em;margin-inline-start:6px;padding:4px 10px;border:1px solid #1f8a84;border-radius:8px;background:#fff;color:#1f7a73;cursor:pointer}
+</style>
+<script src="triage.js?v=20261201f"></script>
 <script>
 const API = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? 'http://localhost:8788' : 'https://meningitis-iq-api.maytham-m-aljubori.workers.dev';
 const $ = s => document.querySelector(s);
@@ -668,6 +685,17 @@ $('#v-go').onclick = () => {
 route();
 go('age');
 flush();
+
+/* fontanelle illustration: opens when the option is ticked; closing keeps the page position and every answer */
+{
+  const dlg = $('#fontdlg'), box = document.querySelector('input[value=fontanelle]');
+  const openFont = () => { if (!dlg.open) dlg.showModal(); };
+  const closeFont = () => { dlg.close(); box.focus({ preventScroll: true }); };
+  box.addEventListener('change', () => { if (box.checked) openFont(); });
+  $('#fontbtn').addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); openFont(); });
+  $('#fontclose').addEventListener('click', closeFont);
+  dlg.addEventListener('click', e => { if (e.target === dlg) closeFont(); });
+}
 </script>
 </body>
 </html>
