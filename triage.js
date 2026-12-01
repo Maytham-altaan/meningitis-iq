@@ -27,13 +27,16 @@ const isInfant = age => age === '<3m' || age === '3-11m';
 const symSet = a => new Set((a.sym || []).filter(k => isInfant(a.age) || !INFANT_SIGNS.includes(k)));
 
 // a = { age, sym: [...SYMPTOMS], contact, when?, epilepsy? }  ->  { level: 'red'|'orange'|'green', why: [codes] }
-// Rule (Dr Ihab Mudher with a neurologist's advice; references NHS, Nelson, Pharmacotherapy):
-//   two or more signs                                         -> red
-//   one sign + contact with a diagnosed case (any timing)     -> red
-//   one sign alone (rash, confusion, first-time seizure too)  -> orange
+// Rule as the user specified it on WhatsApp, 1 Dec 2026 (7:49 and 7:51 PM); lowers the earlier "2+ signs = red", pending clinician review:
+//   two or more signs + contact with a diagnosed case          -> red
+//   two or more signs, no contact                              -> orange (see a doctor)
+//   one sign + contact                                         -> orange (red if it is a danger sign: rash, drowsy, seizure, focal, breath)
+//   one routine sign alone (fever, headache, neck, light, vomit, feed) -> green, low probability
+//   one danger sign alone (rash, drowsy, seizure, focal, breath)       -> orange, as before
 // 'other' is not a sign. A seizure with known epilepsy / earlier seizures is ignored completely
 // (NHS: a seizure for the FIRST time is the one to act on). Unknown seizure history counts as first-time.
-// Baby rules are kept as they were: a baby's own danger sign, fever under 3 months, and fever + not feeding stay red.
+// Baby rules are kept as they were: a baby's own danger sign (fontanelle, cry, floppy), fever under 3 months,
+// and fever + not feeding stay red.
 function triage(a) {
   const infant = isInfant(a.age);
   const s = symSet(a);
@@ -46,15 +49,18 @@ function triage(a) {
   if (INFANT_DANGER.some(has)) red.push('infant');
   if (a.age === '<3m' && has('fever')) red.push('young_infant_fever');
   if (infant && has('fever') && has('feed')) red.push('infant_fever_feed');
-  if (has('neck') && (has('fever') || has('headache'))) red.push('neck');
-  if (signs.length >= 2) red.push('two_signs');
-  else if (signs.length === 1 && recent) red.push('sign_contact');
+  const dangerSign = signs.some(k => DANGER.includes(k));
+  if (signs.length >= 2 && recent) red.push('two_signs', 'contact_sym');
+  else if (signs.length === 1 && recent && dangerSign) red.push('sign_contact');
   if (red.length) return { level: 'red', why: red };
 
-  if (signs.length === 1) orange.push(signs[0] === 'rash' ? 'rash_only' : 'one_sign');
+  if (signs.length >= 2) orange.push('two_signs');
+  else if (signs.length === 1 && dangerSign) orange.push(signs[0] === 'rash' ? 'rash_only' : 'one_sign');
+  else if (signs.length === 1 && recent) orange.push('sign_contact');
   // Dr Ihab Mudher: anyone in contact with a diagnosed case goes to get checked, with or without symptoms
-  if (recent) orange.push(s.size ? 'contact_sym' : 'contact');
+  if (recent && !orange.includes('sign_contact') && !orange.includes('two_signs')) orange.push(s.size ? 'contact_sym' : 'contact');
   if (orange.length) return { level: 'orange', why: orange };
+  if (signs.length === 1) return { level: 'green', why: ['one_sign_low'] };
 
   return { level: 'green', why: [] };
 }
