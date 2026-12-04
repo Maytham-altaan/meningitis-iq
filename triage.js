@@ -43,7 +43,7 @@ function triage(a) {
   if (a.epilepsy) s.delete('seizure');
   const has = k => s.has(k);
   const signs = [...s].filter(k => k !== 'other');
-  const recent = a.contact === 'yes';   // a contact counts whenever it happened; the over-2-weeks carve-out was removed (owner's call, flagged for Dr Ihab)
+  const recent = a.contact === 'yes';   // a contact counts whenever it happened; the over-2-weeks carve-out was removed (owner's call, flagged for medical review)
   const red = [], orange = [];
 
   if (INFANT_DANGER.some(has)) red.push('infant');
@@ -57,7 +57,7 @@ function triage(a) {
   if (signs.length >= 2) orange.push('two_signs');
   else if (signs.length === 1 && dangerSign) orange.push(signs[0] === 'rash' ? 'rash_only' : 'one_sign');
   else if (signs.length === 1 && recent) orange.push('sign_contact');
-  // Dr Ihab Mudher: anyone in contact with a diagnosed case goes to get checked, with or without symptoms
+  // Anyone in contact with a diagnosed case goes to get checked, with or without symptoms
   if (recent && !orange.includes('sign_contact') && !orange.includes('two_signs')) orange.push(s.size ? 'contact_sym' : 'contact');
   if (orange.length) return { level: 'orange', why: orange };
   if (signs.length === 1) return { level: 'green', why: ['one_sign_low'] };
@@ -104,4 +104,3 @@ function shortAfterOther(danger, symptoms, contact) {
 }
 
 if (typeof module === 'object') module.exports = { shortAfterOther, triage, whoSuspect, prophylaxis, vaccines, WHEN, PATHOGENS, CONTACT_DETAILS, RISKS, isInfant, SYMPTOMS, DANGER, INFANT_DANGER, MAIN, INFANT_MAIN, INFANT_SIGNS, AGES, SEXES, CONTACT, GOVS };
-
