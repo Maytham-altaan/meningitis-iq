@@ -16,7 +16,7 @@ A helping tool for public awareness, **not a diagnostic tool**. It cannot tell v
 
 ## Rules (`triage.js`, checked by `node triage.test.js`)
 Based on the WHO guidelines on meningitis diagnosis, treatment and care (2025, §1.5) and NICE NG240 (2024).
-- **High:** non-blanching rash, drowsiness/confusion, seizure, focal weakness or speech difficulty, breathing difficulty, infant bulging fontanelle / floppiness / abnormal cry, neck stiffness with fever or headache, any fever (or low temperature) under 3 months, infant with fever who is not feeding.
+- **High:** non-blanching rash, drowsiness/confusion, seizure, breathing difficulty, infant bulging fontanelle / floppiness / abnormal cry, neck stiffness with fever or headache, any fever (or low temperature) under 3 months, infant with fever who is not feeding.
 - **Medium:** neck stiffness alone, fever with headache, fever with vomiting or light sensitivity, fever in an infant, infant not feeding or irritable, contact with a case (prophylaxis advice).
 - **Low:** everything else, with home care and the danger signs to watch for.
 
