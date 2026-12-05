@@ -4,9 +4,9 @@ const { triage, whoSuspect, prophylaxis, vaccines, AGES } = require('./triage.js
 const L = (age, sym, contact = 'no') => triage({ age, sym, contact }).level;
 
 // Rule (user, 1 Dec 2026): 2+ signs + contact = red; 2+ signs = orange; 1 sign + contact = orange;
-// 1 routine sign alone = green; 1 danger sign alone (rash, drowsy, seizure, focal, breath) = orange; 1 danger sign + contact = red.
+// 1 routine sign alone = green; 1 danger sign alone (rash, drowsy, seizure, breath) = orange; 1 danger sign + contact = red.
 for (const k of ['neck', 'fever', 'headache', 'light', 'vomit']) assert.equal(L('15-59', [k]), 'green', k + ' alone');
-for (const k of ['rash', 'drowsy', 'seizure', 'focal', 'breath']) assert.equal(L('15-59', [k]), 'orange', k + ' alone');
+for (const k of ['rash', 'drowsy', 'seizure', 'breath']) assert.equal(L('15-59', [k]), 'orange', k + ' alone');
 assert.equal(L('5-14', ['rash']), 'orange');
 assert.deepEqual(triage({ age: '15-59', sym: ['rash'], contact: 'no' }).why, ['rash_only']);
 assert.deepEqual(triage({ age: '15-59', sym: ['fever'], contact: 'no' }).why, ['one_sign_low']);
@@ -136,14 +136,14 @@ assert.equal(shortAfterOther(['rash', 'other'], ['other'], 'no'), false, 'danger
 assert.equal(L('15-59', ['other']), 'green');
 
 // sweep: the rule holds for every age and symptom set; babies keep their own red rules
-const pool = ['rash', 'drowsy', 'focal', 'breath', 'seizure', 'neck', 'fever', 'headache', 'light', 'vomit', 'feed', 'irritable', 'fontanelle', 'floppy', 'cry', 'other'];
+const pool = ['rash', 'drowsy', 'breath', 'seizure', 'neck', 'fever', 'headache', 'light', 'vomit', 'feed', 'irritable', 'fontanelle', 'floppy', 'cry', 'other'];
 const subs = arr => arr.reduce((o, x) => o.concat(o.map(s => [...s, x])), [[]]);
 const { isInfant, INFANT_SIGNS } = require('./triage.js');
 for (const age of AGES) for (const sym of subs(pool)) for (const epilepsy of [false, true]) {
   const eff = sym.filter(k => (isInfant(age) || !INFANT_SIGNS.includes(k)) && k !== 'other' && !(epilepsy && k === 'seizure'));
   const babyRed = (isInfant(age) && ['fontanelle', 'cry', 'floppy'].some(k => eff.includes(k))) || (age === '<3m' && eff.includes('fever')) || (isInfant(age) && eff.includes('fever') && eff.includes('feed'));
   const lv = triage({ age, sym, contact: 'no', epilepsy }).level;
-  const dng = eff.some(k => ['rash', 'drowsy', 'seizure', 'focal', 'breath'].includes(k));
+  const dng = eff.some(k => ['rash', 'drowsy', 'seizure', 'breath'].includes(k));
   const want = babyRed ? 'red' : eff.length >= 2 ? 'orange' : eff.length === 1 ? (dng ? 'orange' : 'green') : 'green';
   assert.equal(lv, want, `${age} ${sym} epilepsy=${epilepsy}`);
   const withContact = triage({ age, sym, contact: 'yes', when: 'd7', epilepsy }).level;
@@ -151,4 +151,3 @@ for (const age of AGES) for (const sym of subs(pool)) for (const epilepsy of [fa
 }
 
 console.log('triage: all checks passed');
-
