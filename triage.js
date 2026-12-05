@@ -4,7 +4,7 @@
 // Sources: WHO guidelines on meningitis diagnosis, treatment and care (2025) §1.5 clinical presentation;
 // NICE NG240 (2024) red flags; WHO VPD surveillance standard for the suspected-case definition.
 
-const DANGER = ['rash', 'drowsy', 'seizure', 'focal', 'breath'];      // any age
+const DANGER = ['rash', 'drowsy', 'seizure', 'breath'];      // any age
 const INFANT_DANGER = ['fontanelle', 'cry', 'floppy'];                  // under 1 year
 const MAIN = ['fever', 'headache', 'neck', 'light', 'vomit'];
 const INFANT_MAIN = ['feed', 'irritable'];
@@ -30,9 +30,9 @@ const symSet = a => new Set((a.sym || []).filter(k => isInfant(a.age) || !INFANT
 // Rule as the user specified it on WhatsApp, 1 Dec 2026 (7:49 and 7:51 PM); lowers the earlier "2+ signs = red", pending clinician review:
 //   two or more signs + contact with a diagnosed case          -> red
 //   two or more signs, no contact                              -> orange (see a doctor)
-//   one sign + contact                                         -> orange (red if it is a danger sign: rash, drowsy, seizure, focal, breath)
+//   one sign + contact                                         -> orange (red if it is a danger sign: rash, drowsy, seizure, breath)
 //   one routine sign alone (fever, headache, neck, light, vomit, feed) -> green, low probability
-//   one danger sign alone (rash, drowsy, seizure, focal, breath)       -> orange, as before
+//   one danger sign alone (rash, drowsy, seizure, breath)       -> orange, as before
 // 'other' is not a sign. A seizure with known epilepsy / earlier seizures is ignored completely
 // (NHS: a seizure for the FIRST time is the one to act on). Unknown seizure history counts as first-time.
 // Baby rules are kept as they were: a baby's own danger sign (fontanelle, cry, floppy), fever under 3 months,
