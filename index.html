@@ -84,7 +84,6 @@
           <label><input type="radio" name="epilepsy" value="no" checked>لا، هاي أول مرة أو ما أعرف</label>
           <label><input type="radio" name="epilepsy" value="yes">نعم، عنده صرع مشخّص أو تشنّجات سابقة</label>
         </div>
-        <label class="grown"><input type="checkbox" value="focal"><span id="focal-label">ضعف بجهة من الجسم، اعوجاج بالوجه، أو صعوبة بالكلام</span></label>
         <label><input type="checkbox" value="breath"><span>ضيق نفس شديد (إذا الشخص مو مصاب بمرض بالصدر مثل الربو أو ضيق القصبات)</span></label>
         <label class="inf"><input type="checkbox" value="fontanelle"><span>اليافوخ منتفخ (الجزء الطري بالراس) <button type="button" class="fontbtn" id="fontbtn">شوف الرسم</button></span></label>
         <label class="inf"><input type="checkbox" value="floppy">خامل، بچي ضعيف</label>
@@ -151,7 +150,7 @@
       <li>يتضايق من الضوء</li>
       <li>نعاس شديد أو تشوّش</li>
       <li>طفح جلدي: نقط حمر أو بنفسجية</li>
-      <li>تشنّج (نوبة) لأول مرة، أو ضعف بجهة من الجسم</li>
+      <li>تشنّج (نوبة) لأول مرة</li>
     </ul>
     <h3>الرضّع والأطفال الصغار</h3>
     <ul>
@@ -182,7 +181,6 @@
       <li>طفح ما يختفي عند الضغط بالكلاص</li>
       <li>نعاس شديد، تشوّش، أو ما يستجيب</li>
       <li>تشنّج (نوبة) لأول مرة، مو الرجفة اللي تصير ويا السخونة. مريض الصرع المعروف اللي تجيه نوبته مثل كل مرة، هذا بحد ذاته مو علامة خطر.</li>
-      <li>ضعف بجهة من الجسم، اعوجاج بالوجه، أو صعوبة بالكلام</li>
       <li>صعوبة تنفس جديدة وشديدة (مو انسداد الأنف من الزكام، ومو ضيق النفس المعتاد عند مريض الربو)</li>
       <li>حرارة مع تيبّس الرقبة</li>
       <li>طفل عمره أقل من 3 أشهر عنده حرارة، أو جسمه بارد أكثر من الطبيعي</li>
@@ -396,7 +394,6 @@ const WHY = {
   one_sign: 'علامة وحدة فقط من علامات التهاب السحايا',
   one_sign_low: 'علامة وحدة فقط، واحتمال التهاب السحايا قليل',
   rash_only: 'طفح ما يختفي بالضغط، علامة وحدة',
-  focal: 'ضعف بجهة من الجسم أو صعوبة بالكلام',
   breath: 'صعوبة تنفس جديدة وشديدة',
   infant: 'علامة خطر عند الرضيع (يافوخ منتفخ، رخاوة، أو بچي مو طبيعي)',
   neck: 'تيبّس الرقبة مع حرارة أو صداع',
@@ -480,9 +477,7 @@ const AGE_NOTES = {
 function applyAgeBand(age) {
   const baby = isInfant(age), older = age === '60+', kid = !older && age !== '15-59';
   for (const l of document.querySelectorAll('.adult')) { l.hidden = baby; if (baby) l.querySelector('input').checked = false; }
-  for (const l of document.querySelectorAll('.grown')) { l.hidden = kid; if (kid) l.querySelector('input').checked = false; }   // one-sided weakness / face droop / speech difficulty: asked for adults only
   $('#drowsy-label').textContent = older ? 'نعاس شديد، تشوّش أو نسيان جديد، تغيّر بالسلوك، أو صعب تگعّده وما يستجيب' : kid ? 'ينام أكثر من المعتاد' : 'نعاس شديد، تشوّش، أو صعب تگعّده وما يستجيب';
-  $('#focal-label').textContent = older ? 'ضعف جديد بجهة من الجسم، سقطة، اعوجاج بالوجه، أو صعوبة بالكلام' : 'ضعف بجهة من الجسم، اعوجاج بالوجه، أو صعوبة بالكلام';
   const n = baby ? AGE_NOTES.baby : age === '1-4' ? AGE_NOTES.toddler : older ? AGE_NOTES.older : '';
   $('#age-note').textContent = n; $('#age-note').hidden = !n;
 }
@@ -727,4 +722,4 @@ flush();
 </script>
 <script src="ku.js?v=20261204a"></script>
 </body>
-      </html>
+  </html>
